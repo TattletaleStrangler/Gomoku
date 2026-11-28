@@ -3,6 +3,7 @@
 <resources>
     <string name="app_name">Gomoku</string>
 
+    <!-- Action buttons -->
     <string name="new_game">新しい対局</string>
     <string name="undo">元に戻す</string>
     <string name="resign">投了</string>
@@ -10,6 +11,7 @@
     <string name="close">閉じる</string>
     <string name="clear">クリア</string>
 
+    <!-- Settings screen -->
     <string name="settings_title">設定</string>
     <string name="apply">適用</string>
     <string name="cancel">キャンセル</string>
@@ -29,9 +31,11 @@
     <string name="theme_dark">ダーク</string>
     <string name="theme_warm">ウォーム</string>
 
+    <!-- Language choice; the language names live in the default resources. -->
     <string name="language">言語</string>
     <string name="language_system">システムの言語</string>
 
+    <!-- Game mode -->
     <string name="game_mode">対局モード</string>
     <string name="mode_none">時間制限なし</string>
     <string name="mode_classic">クラシカル</string>
@@ -39,6 +43,7 @@
     <string name="mode_blitz">ブリッツ</string>
     <string name="mode_timing">%1$s — %2$d分 + %3$d秒</string>
 
+    <!-- Statistics -->
     <string name="stats_title">戦績</string>
     <string name="stats_level">レベル</string>
     <string name="stats_wins">勝ち</string>
@@ -50,6 +55,7 @@
     <string name="reset_stats_message">両方の難易度の勝ち、負け、引き分けが消去されます。</string>
     <string name="reset">リセット</string>
 
+    <!-- Move history -->
     <string name="history_title">手の履歴</string>
     <string name="history_moves_count">手数: %1$d</string>
     <string name="history_selected">%1$d手目: %2$s、%3$s</string>
@@ -60,6 +66,7 @@
     <string name="side_black">黒</string>
     <string name="side_white">白</string>
 
+    <!-- Status -->
     <string name="your_turn">あなたの手番</string>
     <string name="computer_turn">コンピュータの手番…</string>
     <string name="computer_thinking">コンピュータが考えています…</string>
@@ -70,9 +77,11 @@
     <string name="time_loss">時間切れ — コンピュータの勝ち</string>
     <string name="clock_format">%1$d:%2$02d</string>
 
+    <!-- Difficulty header -->
     <string name="difficulty_label">難易度: %1$s</string>
     <string name="engine_fallback_suffix"> · 内蔵</string>
 
+    <!-- Crash journal -->
     <string name="crash_log">クラッシュログ</string>
     <string name="crash_log_with_count">%1$s (%2$d)</string>
     <string name="crash_log_summary">レポート: %1$d</string>
@@ -83,6 +92,7 @@
     <string name="crash_log_clear_title">ログを消去しますか？</string>
     <string name="crash_log_clear_message">保存されたクラッシュレポートはすべて削除されます。</string>
 
+    <!-- Online play -->
     <string name="online">オンライン</string>
     <string name="account_title">アカウント</string>
     <string name="account_nickname">ニックネーム</string>
@@ -111,9 +121,9 @@
     <string name="online_color_any">おまかせ（相手が選びます）</string>
     <string name="online_join_color">空いていればあなたの色</string>
     <string name="online_time_control">持ち時間</string>
-    <string name="online_create_action">作成</string>
+    <string name="online_create_action">友達と対局</string>
     <string name="online_join">コードで参加</string>
-    <string name="online_quick">対戦相手を探す</string>
+    <string name="online_quick">レーティング対局</string>
     <string name="online_lobby">募集中の対局</string>
     <string name="online_lobby_refresh">更新</string>
     <string name="online_lobby_empty">募集中の対局はありません — 部屋を作るか対戦相手を探してください</string>
@@ -128,8 +138,7 @@
     <string name="leaderboard_rank">#%1$d %2$s</string>
     <string name="leaderboard_record">勝/負/分: %1$d/%2$d/%3$d</string>
     <string name="online_rematch">もう一局</string>
-    <string name="online_rematch_accept">再戦を受ける</string>
-    <string name="online_block">この相手と対戦しない</string>
+    <string name="online_block">相手をブロック</string>
     <string name="online_block_done">この相手とは組み合わせられません</string>
     <string name="online_report">通報</string>
     <string name="online_report_title">相手を通報</string>
@@ -158,13 +167,11 @@
     <string name="block_confirm_title">この相手をブロックしますか？</string>
     <string name="block_confirm_text">%1$s はクイックマッチと募集中の対局に表示されなくなります。オンライン → ブロックした相手 から解除できます。</string>
     <string name="block_confirm_text_generic">このプレイヤーはクイックマッチと募集中の対局に表示されなくなります。オンライン → ブロックした相手 から解除できます。</string>
-    <string name="block_confirm_action">ブロック</string>
     <string name="online_code">部屋コード</string>
     <string name="online_join_action">参加</string>
     <string name="online_waiting">相手を待っています</string>
     <string name="online_waiting_hint">このコードを相手に伝えてください。</string>
     <string name="online_cancel_room">部屋を閉じる</string>
-    <string name="online_return_to_game">対局に戻る</string>
     <string name="online_signed_out">オンラインで対局するにはサインインしてください。</string>
     <string name="online_time_untimed">時間制限なし</string>
     <string name="online_time_classic">クラシカル 30 + 30</string>
@@ -189,8 +196,6 @@
     <string name="online_undo">元に戻す（%1$d）</string>
     <string name="online_undo_request_text">相手が手を戻すよう求めています</string>
     <string name="online_game_over">対局終了</string>
-    <string name="online_undo_accept">承諾</string>
-    <string name="online_undo_decline">拒否</string>
     <string name="online_undo_accepted">手を戻しました</string>
     <string name="online_undo_declined">断りました</string>
     <string name="online_undo_seconds">%1$d秒</string>
@@ -199,6 +204,7 @@
     <string name="online_clock_opponent">相手</string>
     <string name="online_back">戻る</string>
 
+    <!-- API error codes -->
     <string name="error_network">サーバーに接続できません。接続を確認してください。</string>
     <string name="error_timeout">サーバーが時間内に応答しませんでした。</string>
     <string name="error_malformed">サーバーから予期しない応答が返りました。</string>
@@ -229,4 +235,42 @@
     <string name="error_rate_limited">リクエストが多すぎます。1分待ってください。</string>
     <string name="error_internal">サーバーエラーです。しばらくしてからお試しください。</string>
     <string name="error_unknown">問題が発生しました。</string>
+
+    <!-- In-game overlays -->
+    <string name="yes">はい</string>
+    <string name="no">いいえ</string>
+    <string name="resign_confirm_title">投了しますか？</string>
+    <string name="rematch_offered">相手が再戦を申し込んでいます</string>
+    <string name="rematch_waiting">相手の返答を待っています</string>
+    <string name="rematch_declined">相手が再戦を断りました</string>
+    <string name="rematch_timeout">相手から返答がありません</string>
+    <string name="rematch_cancel_title">再戦の申し込みを取り消しますか？</string>
+    <string name="error_rematch_not_requested">再戦の申し込みはありません</string>
+    <string name="error_rematch_limit">再戦の申し込みはもうできません</string>
+
+    <!-- How a finished game is announced -->
+    <string name="result_win">勝利！</string>
+    <string name="result_loss">敗北</string>
+    <string name="result_draw">引き分け</string>
+    <string name="result_win_resign">相手が投了しました</string>
+    <string name="result_win_five">五連</string>
+    <string name="result_win_timeout">相手が時間切れ</string>
+    <string name="result_win_forbidden">相手が禁じ手</string>
+    <string name="result_win_abandon">相手が退出しました</string>
+    <string name="result_loss_resign">あなたが投了しました</string>
+    <string name="result_loss_five">相手が五連</string>
+    <string name="result_loss_timeout">あなたが時間切れ</string>
+    <string name="result_loss_forbidden">禁じ手</string>
+    <string name="result_draw_agree">合意による</string>
+
+    <!-- History: the result leads the row -->
+    <string name="history_result_win">勝ち</string>
+    <string name="history_result_loss">負け</string>
+    <string name="history_result_draw">引き分け</string>
+    <string name="history_no_rating">レーティングなし</string>
+    <string name="history_moves">手数: %1$d</string>
+
+    <!-- Waiting room -->
+    <string name="online_waiting_friend">コード %1$s の友達を待っています · %2$s</string>
+    <string name="online_waiting_ranked">ランダムな相手を探しています · %1$s</string>
 </resources>

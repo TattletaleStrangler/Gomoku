@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
+import android.view.View
 import android.widget.SeekBar
 import android.widget.Toast
 import androidx.activity.viewModels
@@ -12,12 +13,11 @@ import androidx.appcompat.app.AppCompatActivity
 import com.oldmermaidman.gomoku.R
 import com.oldmermaidman.gomoku.databinding.ActivityOnlineReplayBinding
 import com.oldmermaidman.gomoku.model.Coordinates
-import com.oldmermaidman.gomoku.model.Stone
 import com.oldmermaidman.gomoku.online.OnlineReplayUi
 import com.oldmermaidman.gomoku.online.OnlineReplayViewModel
+import com.oldmermaidman.gomoku.online.buildHistoryRow
 import com.oldmermaidman.gomoku.online.opponentNickname
 import com.oldmermaidman.gomoku.prefs.AppSettings
-import kotlin.math.abs
 
 /**
  * Steps through a finished online game (FEATURES.md, B2): the same board as the live
@@ -55,7 +55,7 @@ class OnlineReplayActivity : AppCompatActivity() {
         AlertDialog.Builder(this)
             .setTitle(R.string.block_confirm_title)
             .setMessage(text)
-            .setPositiveButton(R.string.block_confirm_action) { _, _ -> viewModel.blockOpponent() }
+            .setPositiveButton(R.string.yes) { _, _ -> viewModel.blockOpponent() }
             .setNegativeButton(R.string.cancel, null)
             .show()
     }
@@ -104,15 +104,23 @@ class OnlineReplayActivity : AppCompatActivity() {
         current = ui
         if (ui.snapshot == null) {
             binding.tvReplayMove.text = ui.error ?: getString(R.string.online_lobby_loading)
-            binding.tvReplayResult.text = ""
+            binding.replayResultBar.visibility = View.GONE
             binding.seekMove.isEnabled = false
             return
         }
+        binding.replayResultBar.visibility = View.VISIBLE
         binding.seekMove.isEnabled = true
         binding.seekMove.max = ui.moves.size
         binding.seekMove.progress = ui.moves.size
         renderPosition(ui.moves.size)
-        binding.tvReplayResult.text = resultText(ui)
+        // The same row the history list draws, so the two read identically.
+        val row = buildHistoryRow(ui.snapshot)
+        bindHistoryRow(binding.replayResultRow, row, theme)
+        // The board is a replay of one game; naming it is what a screen reader needs.
+        binding.replayBoard.contentDescription = getString(
+            R.string.online_replay_vs,
+            if (row.opponentDeleted) getString(R.string.blocks_deleted) else row.opponentName,
+        )
     }
 
     /**
@@ -148,22 +156,6 @@ class OnlineReplayActivity : AppCompatActivity() {
         }
     }
 
-    /** "vs ann · 1216 · You win · rating +16 · Moves: 24". */
-    private fun resultText(ui: OnlineReplayUi): String {
-        val snapshot = ui.snapshot ?: return ""
-        val opponent = if (ui.you == Stone.BLACK) snapshot.white else snapshot.black
-        val me = if (ui.you == Stone.BLACK) snapshot.black else snapshot.white
-        return listOfNotNull(
-            getString(R.string.online_replay_vs, opponent?.nickname.orEmpty()),
-            opponent?.rating?.toString(),
-            getString(resultName(snapshot.result, ui.you)),
-            me?.ratingDelta?.let { delta ->
-                getString(R.string.online_rating_delta, if (delta >= 0) "+" else "−", abs(delta))
-            },
-            getString(R.string.history_moves_count, ui.moves.size),
-        ).joinToString(" · ")
-    }
-
     private fun applyTheme() {
         theme = Themes.byId(AppSettings(this).theme)
         ThemeSupport.applySystemBarInsets(binding.root)
@@ -173,7 +165,6 @@ class OnlineReplayActivity : AppCompatActivity() {
         binding.replayTopBar.setBackgroundColor(theme.background)
         binding.tvReplayTitle.setTextColor(theme.statusText)
         binding.tvReplayMove.setTextColor(theme.statusText)
-        binding.tvReplayResult.setTextColor(theme.statusText)
         binding.btnReplayBack.imageTintList = ColorStateList.valueOf(theme.statusText)
 
         binding.replayBoard.theme = theme

@@ -116,9 +116,9 @@
     <string name="online_color_any">कोई भी (प्रतिद्वंद्वी चुनेगा)</string>
     <string name="online_join_color">आपका रंग, अगर रूम में विकल्प खुला हो</string>
     <string name="online_time_control">समय नियंत्रण</string>
-    <string name="online_create_action">बनाएँ</string>
+    <string name="online_create_action">मित्र के साथ खेलें</string>
     <string name="online_join">कोड से जुड़ें</string>
-    <string name="online_quick">प्रतिद्वंद्वी खोजें</string>
+    <string name="online_quick">रैंक्ड खेलें</string>
     <string name="online_lobby">खुली गेम</string>
     <string name="online_lobby_refresh">रीफ़्रेश करें</string>
     <string name="online_lobby_empty">कोई खुली गेम नहीं — रूम बनाएँ या प्रतिद्वंद्वी खोजें</string>
@@ -133,8 +133,7 @@
     <string name="leaderboard_rank">#%1$d %2$s</string>
     <string name="leaderboard_record">जी/हा/ड्रॉ: %1$d/%2$d/%3$d</string>
     <string name="online_rematch">फिर खेलें</string>
-    <string name="online_rematch_accept">रीमैच स्वीकारें</string>
-    <string name="online_block">इस प्रतिद्वंद्वी के साथ नहीं</string>
+    <string name="online_block">प्रतिद्वंद्वी को ब्लॉक करें</string>
     <string name="online_block_done">इस प्रतिद्वंद्वी से आपका सामना नहीं होगा</string>
     <string name="online_report">शिकायत करें</string>
     <string name="online_report_title">प्रतिद्वंद्वी की शिकायत</string>
@@ -163,13 +162,11 @@
     <string name="block_confirm_title">इस प्रतिद्वंद्वी को ब्लॉक करें?</string>
     <string name="block_confirm_text">%1$s अब त्वरित मैच या खुली गेम की सूची में नहीं दिखेंगे। आप उन्हें ऑनलाइन → ब्लॉक किए गए खिलाड़ी में वापस ला सकते हैं।</string>
     <string name="block_confirm_text_generic">यह खिलाड़ी अब त्वरित मैच या खुली गेम की सूची में नहीं दिखेगा। आप उसे ऑनलाइन → ब्लॉक किए गए खिलाड़ी में वापस ला सकते हैं।</string>
-    <string name="block_confirm_action">ब्लॉक करें</string>
     <string name="online_code">रूम कोड</string>
     <string name="online_join_action">जुड़ें</string>
     <string name="online_waiting">प्रतिद्वंद्वी की प्रतीक्षा</string>
     <string name="online_waiting_hint">यह कोड अपने प्रतिद्वंद्वी को दें।</string>
     <string name="online_cancel_room">रूम बंद करें</string>
-    <string name="online_return_to_game">गेम पर लौटें</string>
     <string name="online_signed_out">ऑनलाइन खेलने के लिए साइन इन करें।</string>
     <string name="online_time_untimed">बिना घड़ी</string>
     <string name="online_time_classic">क्लासिकल 30 + 30</string>
@@ -194,8 +191,6 @@
     <string name="online_undo">पूर्ववत (%1$d)</string>
     <string name="online_undo_request_text">आपका प्रतिद्वंद्वी चाल वापस लेने का अनुरोध करता है</string>
     <string name="online_game_over">गेम समाप्त</string>
-    <string name="online_undo_accept">स्वीकारें</string>
-    <string name="online_undo_decline">अस्वीकारें</string>
     <string name="online_undo_accepted">चाल वापस ली गई</string>
     <string name="online_undo_declined">अनुरोध अस्वीकार किया गया</string>
     <string name="online_undo_seconds">%1$d सेकंड</string>
@@ -235,4 +230,38 @@
     <string name="error_rate_limited">बहुत अधिक अनुरोध। एक मिनट प्रतीक्षा करें।</string>
     <string name="error_internal">सर्वर त्रुटि। बाद में कोशिश करें।</string>
     <string name="error_unknown">कुछ गड़बड़ हो गई।</string>
+
+    <string name="yes">हाँ</string>
+    <string name="no">नहीं</string>
+    <string name="resign_confirm_title">क्या आप हार मानते हैं?</string>
+    <string name="rematch_offered">प्रतिद्वंद्वी रीमैच का प्रस्ताव दे रहा है</string>
+    <string name="rematch_waiting">प्रतिद्वंद्वी की प्रतीक्षा</string>
+    <string name="rematch_declined">प्रतिद्वंद्वी ने रीमैच अस्वीकार किया</string>
+    <string name="rematch_timeout">प्रतिद्वंद्वी ने उत्तर नहीं दिया</string>
+    <string name="rematch_cancel_title">रीमैच अनुरोध रद्द करें?</string>
+    <string name="error_rematch_not_requested">कोई रीमैच प्रस्ताव नहीं है</string>
+    <string name="error_rematch_limit">रीमैच प्रस्ताव की सीमा समाप्त</string>
+
+    <string name="result_win">जीत!</string>
+    <string name="result_loss">हार</string>
+    <string name="result_draw">ड्रॉ</string>
+    <string name="result_win_resign">प्रतिद्वंद्वी ने हार मानी</string>
+    <string name="result_win_five">एक पंक्ति में पाँच</string>
+    <string name="result_win_timeout">प्रतिद्वंद्वी का समय समाप्त</string>
+    <string name="result_win_forbidden">प्रतिद्वंद्वी ने नियम तोड़ा</string>
+    <string name="result_win_abandon">प्रतिद्वंद्वी गेम छोड़ गया</string>
+    <string name="result_loss_resign">आपने हार मानी</string>
+    <string name="result_loss_five">प्रतिद्वंद्वी के एक पंक्ति में पाँच</string>
+    <string name="result_loss_timeout">आपका समय समाप्त</string>
+    <string name="result_loss_forbidden">निषिद्ध चाल</string>
+    <string name="result_draw_agree">आपसी सहमति से</string>
+
+    <string name="history_result_win">जीत</string>
+    <string name="history_result_loss">हार</string>
+    <string name="history_result_draw">ड्रॉ</string>
+    <string name="history_no_rating">रेटिंग नहीं</string>
+    <string name="history_moves">चालें: %1$d</string>
+
+    <string name="online_waiting_friend">कोड %1$s वाले मित्र की प्रतीक्षा · %2$s</string>
+    <string name="online_waiting_ranked">रैंडम प्रतिद्वंद्वी की खोज · %1$s</string>
 </resources>

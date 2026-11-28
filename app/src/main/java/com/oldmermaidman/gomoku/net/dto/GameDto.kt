@@ -136,6 +136,10 @@ data class BlockedPlayerDto(
 @Serializable
 data class DrawDecisionRequest(val accept: Boolean)
 
+/** The opponent's answer to a rematch offer (FEATURES.md). */
+@Serializable
+data class RematchDecisionRequest(val accept: Boolean)
+
 /**
  * A pending draw offer: who asked (as a colour) and until when the opponent must answer
  * (server time). Unlike an undo there is no move at stake.
@@ -202,4 +206,10 @@ data class GameSnapshotDto(
     val drawRemaining: Int = 0,
     /** The pending draw offer, or null when none is pending. */
     val draw: DrawDto? = null,
+    /** Who offered a rematch (as a colour), or null when no offer is pending. */
+    val rematchRequestedBy: String? = null,
+    /** Until when the rematch offer counts, or null when none is pending. */
+    val rematchDeadline: String? = null,
+    /** How many rematch offers the viewer still has in this game. */
+    val rematchRemaining: Int = 0,
 )

@@ -16,6 +16,7 @@ import com.oldmermaidman.gomoku.net.dto.LobbyGameDto
 import com.oldmermaidman.gomoku.net.dto.MoveRequest
 import com.oldmermaidman.gomoku.net.dto.ProfileDto
 import com.oldmermaidman.gomoku.net.dto.QuickGameRequest
+import com.oldmermaidman.gomoku.net.dto.RematchDecisionRequest
 import com.oldmermaidman.gomoku.net.dto.ReportRequest
 import com.oldmermaidman.gomoku.net.dto.RefreshTokenRequest
 import com.oldmermaidman.gomoku.net.dto.TokenDto
@@ -229,6 +230,17 @@ class ApiClient(
     /** The opponent's answer to a draw offer. */
     suspend fun drawDecision(id: String, accept: Boolean): GameSnapshotDto =
         decode(call("POST", url("games/$id/draw-decision"), json.encodeToString(DrawDecisionRequest(accept))))
+
+    /**
+     * The opponent's answer to a rematch offer. Accepting returns the new game, the same
+     * way the room of a rematch is returned; refusing returns the finished one.
+     */
+    suspend fun decideRematch(id: String, accept: Boolean): GameSnapshotDto =
+        decode(call("POST", url("games/$id/rematch-decision"), json.encodeToString(RematchDecisionRequest(accept))))
+
+    /** Withdraws the viewer's own rematch offer; the opponent's panel disappears. */
+    suspend fun cancelRematch(id: String): GameSnapshotDto =
+        decode(call("POST", url("games/$id/rematch-cancel")))
 
     // ----------------------------------------------------------------- session
 

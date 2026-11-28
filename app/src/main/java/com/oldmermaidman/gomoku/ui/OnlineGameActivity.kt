@@ -5,9 +5,11 @@ import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.View
+import androidx.activity.addCallback
 import androidx.activity.viewModels
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.oldmermaidman.gomoku.R
 import com.oldmermaidman.gomoku.databinding.ActivityOnlineGameBinding
@@ -28,13 +30,20 @@ import com.oldmermaidman.gomoku.prefs.AppSettings
  * differs. The server owns the rules and the result, so the screen never judges a
  * position — it replays the snapshot's moves and draws what the server says.
  *
- * The undo request is a panel over the board rather than a dialog: the project keeps
- * the game free of modal windows (FEATURES.md, "Undo in an online game").
+ * Every question this screen asks — an undo request, a draw or rematch offer, a
+ * resignation or block confirmation — is a panel over the board rather than a dialog:
+ * the project keeps the game free of modal windows (FEATURES.md).
  */
 class OnlineGameActivity : AppCompatActivity() {
 
     companion object {
         private const val EXTRA_GAME_ID = "game_id"
+
+        /** How long the result of a finished game stays over the board. */
+        private const val RESULT_MS = 3_000L
+
+        /** How long a message stays on the panel before the screen goes back. */
+        private const val EXIT_MS = 1_500L
 
         fun intent(context: Context, gameId: String): Intent =
             Intent(context, OnlineGameActivity::class.java).putExtra(EXTRA_GAME_ID, gameId)
@@ -53,6 +62,20 @@ class OnlineGameActivity : AppCompatActivity() {
     private var clock = OnlineClockUi()
     private var flash: String? = null
 
+    /** The question the panel is asking right now, if any; see [renderOverlay]. */
+    private var ask: Ask? = null
+
+    /** True when a confirmed resignation must also leave the screen (the back arrow). */
+    private var exitAfterResign = false
+
+    /** The outcome already announced in large type, so it is shown once per game. */
+    private var announced: OnlineOutcome? = null
+
+    private val handler = Handler(Looper.getMainLooper())
+
+    /** The questions with no server deadline: they simply wait for an answer. */
+    private enum class Ask { RESIGN, BLOCK, CANCEL_REMATCH }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (gameId.isEmpty()) {
@@ -68,16 +91,19 @@ class OnlineGameActivity : AppCompatActivity() {
         // look live just because the layout enables it by default.
         binding.btnUndo.isEnabled = false
 
-        binding.btnGameBack.setOnClickListener { finish() }
+        binding.btnGameBack.setOnClickListener { leaveGame() }
         binding.boardView.onCellTapped = { x, y -> viewModel.move(x, y) }
         binding.btnUndo.setOnClickListener { viewModel.requestUndo() }
         binding.btnDraw.setOnClickListener { viewModel.offerDraw() }
-        binding.btnResign.setOnClickListener { viewModel.resign() }
+        // Resigning and blocking are one tap away from the game: ask before doing either.
+        binding.btnResign.setOnClickListener { askFor(Ask.RESIGN, exitAfter = false) }
         binding.btnRematch.setOnClickListener { viewModel.rematch() }
-        binding.btnBlock.setOnClickListener { confirmBlock() }
+        binding.btnBlock.setOnClickListener { askFor(Ask.BLOCK, exitAfter = false) }
         // The same panel answers whichever request is waiting.
-        binding.btnUndoAccept.setOnClickListener { decide(true) }
-        binding.btnUndoDecline.setOnClickListener { decide(false) }
+        binding.btnAskAccept.setOnClickListener { decide(true) }
+        binding.btnAskDecline.setOnClickListener { decide(false) }
+        // The system back gesture behaves like the arrow in the top bar.
+        onBackPressedDispatcher.addCallback(this) { leaveGame() }
 
         viewModel.state.observe(this) { state ->
             current = state
@@ -92,6 +118,12 @@ class OnlineGameActivity : AppCompatActivity() {
         viewModel.flash.observe(this) { message ->
             flash = message
             renderOverlay()
+        }
+        // How an offer of ours ended when it was not accepted: say so, then go back.
+        viewModel.rematchAnswer.observe(this) { res ->
+            if (res == null) return@observe
+            viewModel.consumeRematchAnswer()
+            say(getString(res), leaveAfterMs = EXIT_MS)
         }
         viewModel.gone.observe(this) { gone ->
             if (gone) finish()
@@ -121,6 +153,12 @@ class OnlineGameActivity : AppCompatActivity() {
         // Leaving the screen does not stop the game: the server keeps the clocks running.
         viewModel.onScreenStopped()
         super.onStop()
+    }
+
+    override fun onDestroy() {
+        // The result panel hides itself on a delayed message; it must not outlive the screen.
+        handler.removeCallbacksAndMessages(null)
+        super.onDestroy()
     }
 
     // ---- rendering --------------------------------------------------------
@@ -154,7 +192,14 @@ class OnlineGameActivity : AppCompatActivity() {
         binding.btnUndo.visibility = if (finished) View.GONE else View.VISIBLE
         binding.btnDraw.visibility = if (finished) View.GONE else View.VISIBLE
         binding.btnResign.visibility = if (finished) View.GONE else View.VISIBLE
-        binding.btnRematch.visibility = if (finished) View.VISIBLE else View.GONE
+        // While an offer is pending the panel is the way to answer it; with no attempts
+        // left there is nothing left to offer.
+        binding.btnRematch.visibility =
+            if (finished && state.pendingRematch == null && state.rematchRemaining > 0) {
+                View.VISIBLE
+            } else {
+                View.GONE
+            }
         binding.btnBlock.visibility = if (finished) View.VISIBLE else View.GONE
         binding.btnRematch.isEnabled = !state.busy
         binding.btnBlock.isEnabled = !state.busy
@@ -163,9 +208,7 @@ class OnlineGameActivity : AppCompatActivity() {
             state.pendingUndo == null &&
             state.pendingDraw == null &&
             state.drawRemaining > 0
-        binding.btnRematch.text = getString(
-            if (state.rematchOffered) R.string.online_rematch_accept else R.string.online_rematch,
-        )
+        binding.btnRematch.text = getString(R.string.online_rematch)
 
         val connected = state.socket == SocketState.OPEN
         binding.tvConnection.visibility = if (connected) View.GONE else View.VISIBLE
@@ -207,60 +250,190 @@ class OnlineGameActivity : AppCompatActivity() {
 
     private fun renderOverlay() {
         val state = current
+        val question = ask
         val message = flash
         when {
+            question != null -> {
+                binding.askOverlay.visibility = View.VISIBLE
+                binding.tvAskText.text = askText(question)
+                binding.tvAskCountdown.text = ""
+                binding.askButtons.visibility = View.VISIBLE
+            }
             message != null -> {
-                binding.undoOverlay.visibility = View.VISIBLE
-                binding.tvUndoText.text = message
-                binding.tvUndoCountdown.text = ""
-                binding.undoButtons.visibility = View.GONE
+                binding.askOverlay.visibility = View.VISIBLE
+                binding.tvAskText.text = message
+                binding.tvAskCountdown.text = ""
+                binding.askButtons.visibility = View.GONE
             }
             state?.pendingUndo != null -> {
-                binding.undoOverlay.visibility = View.VISIBLE
+                binding.askOverlay.visibility = View.VISIBLE
                 // FEATURES.md: both sides see the same text; only the asked side decides.
-                binding.tvUndoText.text = getString(R.string.online_undo_request_text)
-                binding.tvUndoCountdown.text = clock.undoSeconds
+                binding.tvAskText.text = getString(R.string.online_undo_request_text)
+                binding.tvAskCountdown.text = clock.undoSeconds
                     ?.let { getString(R.string.online_undo_seconds, it) }
                     .orEmpty()
-                binding.undoButtons.visibility =
+                binding.askButtons.visibility =
                     if (state.pendingUndo.requestedByMe) View.GONE else View.VISIBLE
             }
             state?.pendingDraw != null -> {
-                binding.undoOverlay.visibility = View.VISIBLE
-                binding.tvUndoText.text = getString(R.string.online_draw_offered)
-                binding.tvUndoCountdown.text = clock.drawSeconds
+                binding.askOverlay.visibility = View.VISIBLE
+                binding.tvAskText.text = getString(R.string.online_draw_offered)
+                binding.tvAskCountdown.text = clock.drawSeconds
                     ?.let { getString(R.string.online_undo_seconds, it) }
                     .orEmpty()
-                binding.undoButtons.visibility =
+                binding.askButtons.visibility =
                     if (state.pendingDraw.requestedByMe) View.GONE else View.VISIBLE
             }
-            else -> binding.undoOverlay.visibility = View.GONE
+            state?.pendingRematch != null -> {
+                binding.askOverlay.visibility = View.VISIBLE
+                // The one who asked watches the clock; the other one answers.
+                binding.tvAskText.text = getString(
+                    if (state.pendingRematch.requestedByMe) {
+                        R.string.rematch_waiting
+                    } else {
+                        R.string.rematch_offered
+                    }
+                )
+                binding.tvAskCountdown.text = clock.rematchSeconds
+                    ?.let { getString(R.string.online_undo_seconds, it) }
+                    .orEmpty()
+                binding.askButtons.visibility =
+                    if (state.pendingRematch.requestedByMe) View.GONE else View.VISIBLE
+            }
+            else -> binding.askOverlay.visibility = View.GONE
+        }
+        renderResult(state)
+    }
+
+    /** The wording of the question the panel is asking. */
+    private fun askText(question: Ask): String = when (question) {
+        Ask.RESIGN -> getString(R.string.resign_confirm_title)
+        Ask.CANCEL_REMATCH -> getString(R.string.rematch_cancel_title)
+        Ask.BLOCK -> {
+            val nickname = current?.opponent.orEmpty()
+            if (nickname.isBlank()) {
+                getString(R.string.block_confirm_text_generic)
+            } else {
+                getString(R.string.block_confirm_text, nickname)
+            }
         }
     }
 
     /**
-     * Blocking lasts until the player finds the block list, and the button sits next to
-     * a rematch on a screen the player is in a hurry to leave: ask first, and say where
-     * the way back is.
+     * Announces the result of a finished game in large type and takes it away after a few
+     * seconds, so the board stays there to be looked at. One announcement per game.
      */
-    private fun confirmBlock() {
-        val nickname = current?.opponent.orEmpty()
-        val text = if (nickname.isBlank()) {
-            getString(R.string.block_confirm_text_generic)
-        } else {
-            getString(R.string.block_confirm_text, nickname)
+    private fun renderResult(state: OnlineGameUi?) {
+        if (state == null || !state.finished || state.outcome == OnlineOutcome.NONE) {
+            announced = null
+            binding.resultOverlay.visibility = View.GONE
+            return
         }
-        AlertDialog.Builder(this)
-            .setTitle(R.string.block_confirm_title)
-            .setMessage(text)
-            .setPositiveButton(R.string.block_confirm_action) { _, _ -> viewModel.blockOpponent() }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
+        if (announced == state.outcome) return
+
+        announced = state.outcome
+        binding.tvResultTitle.text = getString(
+            when (state.outcome) {
+                OnlineOutcome.YOU_WIN -> R.string.result_win
+                OnlineOutcome.YOU_LOSE -> R.string.result_loss
+                else -> R.string.result_draw
+            }
+        )
+        binding.tvResultTitle.setTextColor(
+            when (state.outcome) {
+                OnlineOutcome.YOU_WIN -> theme.win
+                OnlineOutcome.YOU_LOSE -> theme.loss
+                else -> theme.draw
+            }
+        )
+        binding.tvResultReason.text = resultReason(state)
+        binding.tvResultReason.setTextColor(theme.statusText)
+        binding.resultOverlay.visibility = View.VISIBLE
+
+        handler.removeCallbacksAndMessages(null)
+        handler.postDelayed({ binding.resultOverlay.visibility = View.GONE }, RESULT_MS)
     }
 
-    /** The panel's "yes" and "no" answer whichever request is on it. */
-    private fun decide(accept: Boolean) {        val state = current ?: return
-        if (state.pendingDraw != null) {
+    /** The second line of the result: what exactly happened, from this side of the board. */
+    private fun resultReason(state: OnlineGameUi): String {
+        val won = state.outcome == OnlineOutcome.YOU_WIN
+        val reason = when (state.finish) {
+            OnlineFinish.FIVE -> if (won) R.string.result_win_five else R.string.result_loss_five
+            OnlineFinish.FORBIDDEN ->
+                if (won) R.string.result_win_forbidden else R.string.result_loss_forbidden
+            OnlineFinish.TIMEOUT ->
+                if (won) R.string.result_win_timeout else R.string.result_loss_timeout
+            OnlineFinish.RESIGN ->
+                if (won) R.string.result_win_resign else R.string.result_loss_resign
+            // Leaving is only ever seen from the side that stayed in the game.
+            OnlineFinish.ABANDON ->
+                if (won) R.string.result_win_abandon else R.string.online_finish_abandon
+            OnlineFinish.AGREE -> R.string.result_draw_agree
+            OnlineFinish.NONE -> return ""
+        }
+        return getString(reason)
+    }
+
+    /**
+     * The way out of the screen. An unfinished game is not left by a tap on the arrow —
+     * the player is asked whether they resign; a finished game simply returns to the
+     * online screen (the player cannot wander off in the middle of a game).
+     */
+    private fun leaveGame() {
+        val state = current
+        // Waiting for an answer to an offer of our own: the way out is to withdraw it.
+        if (state?.pendingRematch?.requestedByMe == true) {
+            askFor(Ask.CANCEL_REMATCH, exitAfter = false)
+            return
+        }
+        if (state != null && !state.finished) {
+            askFor(Ask.RESIGN, exitAfter = true)
+            return
+        }
+        finish()
+    }
+
+    /** Puts a message on the panel and, when asked, leaves the screen after a moment. */
+    private fun say(text: String, leaveAfterMs: Long? = null) {
+        flash = text
+        renderOverlay()
+        if (leaveAfterMs != null) {
+            handler.postDelayed({ finish() }, leaveAfterMs)
+        }
+    }
+
+    /** Puts a question on the panel; [exitAfter] also leaves the screen on a "yes". */
+    private fun askFor(question: Ask, exitAfter: Boolean) {
+        ask = question
+        exitAfterResign = exitAfter
+        renderOverlay()
+    }
+
+    /** The panel's "yes" and "no" answer whichever question is on it. */
+    private fun decide(accept: Boolean) {
+        val question = ask
+        if (question != null) {
+            ask = null
+            val leave = exitAfterResign
+            exitAfterResign = false
+            if (accept) {
+                when (question) {
+                    Ask.RESIGN -> {
+                        viewModel.resign()
+                        if (leave) finish()
+                    }
+                    Ask.BLOCK -> viewModel.blockOpponent()
+                    Ask.CANCEL_REMATCH -> viewModel.cancelRematch()
+                }
+            }
+            renderOverlay()
+            return
+        }
+
+        val state = current ?: return
+        if (state.pendingRematch != null) {
+            viewModel.decideRematch(accept)
+        } else if (state.pendingDraw != null) {
             viewModel.decideDraw(accept)
         } else {
             viewModel.decideUndo(accept)
@@ -323,14 +496,18 @@ class OnlineGameActivity : AppCompatActivity() {
         binding.tvGameStatus.setTextColor(theme.statusText)
         binding.btnGameBack.imageTintList = ColorStateList.valueOf(theme.statusText)
 
-        // The undo request is a rounded panel in the theme's colours, not a dialog.
+        // The ask panel and the result are rounded panels in the theme's colours, not dialogs.
         val density = resources.displayMetrics.density
-        binding.undoOverlay.background = GradientDrawable().apply {
-            cornerRadius = 20f * density
-            setColor(theme.panelBackground)
-            setStroke((1.5f * density).toInt(), theme.boardLine)
-        }
+        binding.askOverlay.background = panel(density)
+        binding.resultOverlay.background = panel(density)
 
         binding.boardView.theme = theme
+    }
+
+    /** A rounded panel in the colours of the current theme. */
+    private fun panel(density: Float): GradientDrawable = GradientDrawable().apply {
+        cornerRadius = 20f * density
+        setColor(theme.panelBackground)
+        setStroke((1.5f * density).toInt(), theme.boardLine)
     }
 }

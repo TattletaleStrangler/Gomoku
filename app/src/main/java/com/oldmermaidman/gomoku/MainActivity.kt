@@ -7,12 +7,19 @@ import android.widget.Button
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.oldmermaidman.gomoku.databinding.ActivityMainBinding
 import com.oldmermaidman.gomoku.model.SoundVolume
+import com.oldmermaidman.gomoku.net.ApiException
+import com.oldmermaidman.gomoku.prefs.OnlineStateStore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import com.oldmermaidman.gomoku.ui.AccountActivity
 import com.oldmermaidman.gomoku.ui.GomokuTheme
 import com.oldmermaidman.gomoku.ui.HistoryActivity
 import com.oldmermaidman.gomoku.ui.OnlineActivity
+import com.oldmermaidman.gomoku.ui.OnlineGameActivity
 import com.oldmermaidman.gomoku.ui.SettingsActivity
 import com.oldmermaidman.gomoku.ui.SoundPlayer
 import com.oldmermaidman.gomoku.ui.ThemeSupport
@@ -75,6 +82,10 @@ class MainActivity : AppCompatActivity() {
 
         ThemeSupport.applySystemBarInsets(binding.root)
 
+        // A game that is still running is opened straight away: the screens offer no way
+        // back into it on purpose, so a restart must not strand the player here.
+        reopenRunningGame()
+
         binding.boardView.onCellTapped = { x, y -> viewModel.onBoardTapped(x, y) }
         binding.btnNew.setOnClickListener { viewModel.startNewGame() }
         binding.btnUndo.setOnClickListener { viewModel.undo() }
@@ -128,6 +139,30 @@ class MainActivity : AppCompatActivity() {
         viewModel.onScreenStarted()
     }
 
+    /**
+     * Opens the game the player is in the middle of, if there is one. The server decides
+     * whether it is still running: a waiting room leads to the online screen, an active
+     * game straight to the board, and anything finished is forgotten.
+     */
+    private fun reopenRunningGame() {
+        val app = application as GomokuApp
+        if (!app.net.tokens.hasSession()) return
+        val store = OnlineStateStore(this)
+        val id = store.gameId ?: return
+        lifecycleScope.launch {
+            val game = try {
+                withContext(Dispatchers.IO) { app.net.api.game(id) }
+            } catch (e: ApiException) {
+                store.clear()
+                return@launch
+            }
+            when (game.status) {
+                "ACTIVE" -> startActivity(OnlineGameActivity.intent(this@MainActivity, game.gameId))
+                "WAITING" -> startActivity(OnlineActivity.intent(this@MainActivity))
+                else -> store.clear()
+            }
+        }
+    }
     override fun onStop() {
         // Time spent off screen is not thinking time: the clock freezes, and what is
         // left of it is stored with the game.

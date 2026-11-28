@@ -34,6 +34,12 @@ data class PendingDraw(
     val deadlineMs: Long,
 )
 
+/** A pending rematch offer, with the server deadline converted to epoch milliseconds. */
+data class PendingRematch(
+    val requestedByMe: Boolean,
+    val deadlineMs: Long,
+)
+
 /**
  * Everything the online game screen draws, derived from one server snapshot.
  *
@@ -63,6 +69,10 @@ data class OnlineGameUi(
     val pendingDraw: PendingDraw?,
     /** How many draw offers the viewer still has. */
     val drawRemaining: Int,
+    /** The pending rematch offer, or null; the panel shows it like an undo request. */
+    val pendingRematch: PendingRematch?,
+    /** How many rematch offers the viewer still has. */
+    val rematchRemaining: Int,
     val socket: SocketState,
     /** True while a command is on its way; the board ignores taps then. */
     val busy: Boolean,
@@ -193,6 +203,15 @@ fun buildOnlineGameUi(
         )
     }
 
+    val pendingRematch = snapshot.rematchRequestedBy?.let { by ->
+        val deadline = instantOf(snapshot.rematchDeadline)?.toEpochMilli()
+        if (deadline == null) {
+            null
+        } else {
+            PendingRematch(requestedByMe = stoneOf(by) == you, deadlineMs = deadline)
+        }
+    }
+
     return OnlineGameUi(
         snapshot = snapshot,
         board = board,
@@ -214,6 +233,8 @@ fun buildOnlineGameUi(
         pendingUndo = pending,
         pendingDraw = pendingDraw,
         drawRemaining = snapshot.drawRemaining.coerceAtLeast(0),
+        pendingRematch = pendingRematch,
+        rematchRemaining = snapshot.rematchRemaining.coerceAtLeast(0),
         socket = socket,
         busy = busy,
     )

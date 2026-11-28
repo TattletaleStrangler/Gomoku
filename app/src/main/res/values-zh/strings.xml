@@ -122,9 +122,9 @@
     <string name="online_color_any">任意（由对手选择）</string>
     <string name="online_join_color">你的颜色（若房间允许选择）</string>
     <string name="online_time_control">时间控制</string>
-    <string name="online_create_action">创建</string>
+    <string name="online_create_action">与好友对局</string>
     <string name="online_join">按代码加入</string>
-    <string name="online_quick">寻找对手</string>
+    <string name="online_quick">排位对局</string>
     <string name="online_lobby">公开对局</string>
     <string name="online_lobby_refresh">刷新</string>
     <string name="online_lobby_empty">没有公开对局 — 创建房间或寻找对手</string>
@@ -139,8 +139,7 @@
     <string name="leaderboard_rank">#%1$d %2$s</string>
     <string name="leaderboard_record">胜/负/和：%1$d/%2$d/%3$d</string>
     <string name="online_rematch">再来一局</string>
-    <string name="online_rematch_accept">接受再战</string>
-    <string name="online_block">不再与此人配对</string>
+    <string name="online_block">屏蔽对手</string>
     <string name="online_block_done">不会再与该对手配对</string>
     <string name="online_report">举报</string>
     <string name="online_report_title">举报对手</string>
@@ -169,13 +168,11 @@
     <string name="block_confirm_title">屏蔽该对手？</string>
     <string name="block_confirm_text">%1$s 将不再出现在快速匹配和公开对局列表中。你可以在「联网」→「已屏蔽玩家」中恢复。</string>
     <string name="block_confirm_text_generic">该玩家将不再出现在快速匹配和公开对局列表中。你可以在「联网」→「已屏蔽玩家」中恢复。</string>
-    <string name="block_confirm_action">屏蔽</string>
     <string name="online_code">房间代码</string>
     <string name="online_join_action">加入</string>
     <string name="online_waiting">等待对手</string>
     <string name="online_waiting_hint">把这个代码告诉对手。</string>
     <string name="online_cancel_room">关闭房间</string>
-    <string name="online_return_to_game">返回对局</string>
     <string name="online_signed_out">登录后才能联网对局。</string>
     <string name="online_time_untimed">不限时</string>
     <string name="online_time_classic">慢棋 30 + 30</string>
@@ -200,8 +197,6 @@
     <string name="online_undo">悔棋（%1$d）</string>
     <string name="online_undo_request_text">对手请求撤销这一手</string>
     <string name="online_game_over">对局结束</string>
-    <string name="online_undo_accept">接受</string>
-    <string name="online_undo_decline">拒绝</string>
     <string name="online_undo_accepted">该手已撤销</string>
     <string name="online_undo_declined">请求已被拒绝</string>
     <string name="online_undo_seconds">%1$d 秒</string>
@@ -241,4 +236,42 @@
     <string name="error_rate_limited">请求过多，请等一分钟。</string>
     <string name="error_internal">服务器错误，请稍后再试。</string>
     <string name="error_unknown">出了点问题。</string>
+
+    <!-- In-game overlays -->
+    <string name="yes">是</string>
+    <string name="no">否</string>
+    <string name="resign_confirm_title">确定认输？</string>
+    <string name="rematch_offered">对手提出再战</string>
+    <string name="rematch_waiting">等待对手回应</string>
+    <string name="rematch_declined">对手拒绝了再战</string>
+    <string name="rematch_timeout">对手没有回应</string>
+    <string name="rematch_cancel_title">取消再战请求？</string>
+    <string name="error_rematch_not_requested">没有再战提议</string>
+    <string name="error_rematch_limit">再战提议次数已用完</string>
+
+    <!-- How a finished game is announced -->
+    <string name="result_win">胜利！</string>
+    <string name="result_loss">失败</string>
+    <string name="result_draw">和棋</string>
+    <string name="result_win_resign">对手认输</string>
+    <string name="result_win_five">五子连珠</string>
+    <string name="result_win_timeout">对手超时</string>
+    <string name="result_win_forbidden">对手违规</string>
+    <string name="result_win_abandon">对手离开了对局</string>
+    <string name="result_loss_resign">你已认输</string>
+    <string name="result_loss_five">对手五子连珠</string>
+    <string name="result_loss_timeout">你超时了</string>
+    <string name="result_loss_forbidden">禁手</string>
+    <string name="result_draw_agree">协议和棋</string>
+
+    <!-- History: the result leads the row -->
+    <string name="history_result_win">胜</string>
+    <string name="history_result_loss">负</string>
+    <string name="history_result_draw">和</string>
+    <string name="history_no_rating">无等级分</string>
+    <string name="history_moves">手数：%1$d</string>
+
+    <!-- Waiting room -->
+    <string name="online_waiting_friend">等待好友，代码 %1$s · %2$s</string>
+    <string name="online_waiting_ranked">正在寻找随机对手 · %1$s</string>
 </resources>

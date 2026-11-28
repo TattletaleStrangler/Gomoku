@@ -70,7 +70,6 @@ class OnlineActivity : AppCompatActivity() {
             viewModel.joinRoom(binding.etCode.text.toString(), selectedJoinColor())
         }
         binding.btnCloseRoom.setOnClickListener { viewModel.leaveWaitingRoom() }
-        binding.btnResume.setOnClickListener { viewModel.openResume() }
         binding.btnHistory.setOnClickListener {
             startActivity(OnlineHistoryActivity.intent(this))
         }
@@ -96,6 +95,18 @@ class OnlineActivity : AppCompatActivity() {
         R.id.rbRapid -> "RAPID"
         R.id.rbBlitz -> "BLITZ"
         else -> "UNTIMED"
+    }
+
+    /** "Renju, Blitz": the rule and the clock a waiting room is set up for. */
+    private fun waitingSettings(rule: String, timeControl: String): String {
+        val ruleRes = if (rule == "RENJU") R.string.online_rule_renju else R.string.online_rule_freestyle
+        val timeRes = when (timeControl) {
+            "CLASSIC" -> R.string.mode_classic
+            "RAPID" -> R.string.mode_rapid
+            "BLITZ" -> R.string.mode_blitz
+            else -> R.string.mode_none
+        }
+        return getString(ruleRes) + ", " + getString(timeRes)
     }
 
     /** The creator's colour: black by default, or ANY to let the joiner choose. */
@@ -155,9 +166,19 @@ class OnlineActivity : AppCompatActivity() {
         binding.groupWaiting.visibility = if (waiting != null) View.VISIBLE else View.GONE
         binding.groupForm.visibility = if (waiting == null) View.VISIBLE else View.GONE
 
-        if (waiting != null) binding.tvWaitingCode.text = waiting.code
-
-        binding.btnResume.visibility = if (ui.resume != null) View.VISIBLE else View.GONE
+        if (waiting != null) {
+            binding.tvWaitingCode.text = waiting.code
+            // A room by code waits for a friend and shows the code to pass on; a ranked
+            // room waits for whoever comes first, and a code there would only confuse.
+            val settings = waitingSettings(waiting.rule, waiting.timeControl)
+            binding.tvWaitingTitle.text = if (waiting.ranked) {
+                getString(R.string.online_waiting_ranked, settings)
+            } else {
+                getString(R.string.online_waiting_friend, waiting.code, settings)
+            }
+            binding.tvWaitingCode.visibility = if (waiting.ranked) View.GONE else View.VISIBLE
+            binding.tvWaitingHint.visibility = View.GONE
+        }
 
         val busy = ui.busy
         binding.btnCreate.isEnabled = !busy && ui.signedIn

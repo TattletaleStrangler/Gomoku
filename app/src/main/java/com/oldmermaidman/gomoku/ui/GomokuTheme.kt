@@ -23,6 +23,10 @@ data class GomokuTheme(
     @param:ColorInt val lastMoveRing: Int,
     /** Used for the player's clock in its last seconds. */
     @param:ColorInt val timeLow: Int,
+    /** The result of a game: a win, a loss, a draw (history badges, result panel). */
+    @param:ColorInt val win: Int,
+    @param:ColorInt val loss: Int,
+    @param:ColorInt val draw: Int,
     val isDark: Boolean
 )
 
@@ -43,6 +47,9 @@ object Themes {
         numberOnWhiteStone = "#1A1A1A".toColorInt(),
         lastMoveRing = "#4A90D9".toColorInt(),
         timeLow = "#D32F2F".toColorInt(),
+        win = "#2E7D32".toColorInt(),
+        loss = "#D32F2F".toColorInt(),
+        draw = "#757575".toColorInt(),
         isDark = false
     )
 
@@ -61,6 +68,9 @@ object Themes {
         numberOnWhiteStone = "#E5E5E5".toColorInt(),
         lastMoveRing = "#5AC8FA".toColorInt(),
         timeLow = "#FF6B6B".toColorInt(),
+        win = "#66BB6A".toColorInt(),
+        loss = "#FF6B6B".toColorInt(),
+        draw = "#AEAEB2".toColorInt(),
         isDark = true
     )
 
@@ -79,6 +89,9 @@ object Themes {
         numberOnWhiteStone = "#2B2118".toColorInt(),
         lastMoveRing = "#C0693E".toColorInt(),
         timeLow = "#C0392B".toColorInt(),
+        win = "#3E7A3E".toColorInt(),
+        loss = "#C0392B".toColorInt(),
+        draw = "#8A7A66".toColorInt(),
         isDark = false
     )
 

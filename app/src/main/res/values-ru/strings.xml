@@ -145,9 +145,9 @@
     <string name="online_color_any">Любой (выберет соперник)</string>
     <string name="online_join_color">Ваш цвет, если комната оставляет выбор</string>
     <string name="online_time_control">Контроль времени</string>
-    <string name="online_create_action">Создать</string>
+    <string name="online_create_action">Играть с другом</string>
     <string name="online_join">Войти по коду</string>
-    <string name="online_quick">Найти соперника</string>
+    <string name="online_quick">Играть рейтинг</string>
     <string name="online_lobby">Открытые игры</string>
     <string name="online_lobby_refresh">Обновить</string>
     <string name="online_lobby_empty">Открытых игр нет — создайте комнату или найдите соперника</string>
@@ -162,8 +162,7 @@
     <string name="leaderboard_rank">#%1$d %2$s</string>
     <string name="leaderboard_record">В/П/Н: %1$d/%2$d/%3$d</string>
     <string name="online_rematch">Сыграть ещё</string>
-    <string name="online_rematch_accept">Принять реванш</string>
-    <string name="online_block">Больше не играть</string>
+    <string name="online_block">Заблокировать соперника</string>
     <string name="online_block_done">Больше не попадётесь друг другу</string>
     <string name="online_report">Пожаловаться</string>
     <string name="online_report_title">Жалоба на соперника</string>
@@ -192,13 +191,11 @@
     <string name="block_confirm_title">Заблокировать соперника?</string>
     <string name="block_confirm_text">%1$s больше не будет попадаться вам в быстром подборе и в списке открытых игр. Разблокировать его можно в разделе «Онлайн» → «Заблокированные».</string>
     <string name="block_confirm_text_generic">Этот игрок больше не будет попадаться вам в быстром подборе и в списке открытых игр. Разблокировать его можно в разделе «Онлайн» → «Заблокированные».</string>
-    <string name="block_confirm_action">Заблокировать</string>
     <string name="online_code">Код комнаты</string>
     <string name="online_join_action">Войти</string>
     <string name="online_waiting">Ожидание соперника</string>
     <string name="online_waiting_hint">Передайте этот код сопернику.</string>
     <string name="online_cancel_room">Закрыть комнату</string>
-    <string name="online_return_to_game">Вернуться в партию</string>
     <string name="online_signed_out">Войдите, чтобы играть онлайн.</string>
     <string name="online_time_untimed">Без таймера</string>
     <string name="online_time_classic">Классика 30 + 30</string>
@@ -223,8 +220,6 @@
     <string name="online_undo">Отмена (%1$d)</string>
     <string name="online_undo_request_text">Соперник просит отменить ход</string>
     <string name="online_game_over">Партия завершена</string>
-    <string name="online_undo_accept">Да</string>
-    <string name="online_undo_decline">Нет</string>
     <string name="online_undo_accepted">Ход отменён</string>
     <string name="online_undo_declined">Отказано</string>
     <string name="online_undo_seconds">%1$d с</string>
@@ -264,4 +259,45 @@
     <string name="error_rate_limited">Слишком много запросов. Подождите минуту.</string>
     <string name="error_internal">Ошибка сервера. Попробуйте позже.</string>
     <string name="error_unknown">Что-то пошло не так.</string>
+
+    <!--
+        Оверлеи внутри партии: та же форма, что у просьбы об отмене хода, — панель поверх
+        доски с обратным отсчётом и двумя ответами. Системных диалогов в игре нет.
+    -->
+    <string name="yes">Да</string>
+    <string name="no">Нет</string>
+    <string name="resign_confirm_title">Вы сдаётесь?</string>
+    <string name="rematch_offered">Соперник предлагает реванш</string>
+    <string name="rematch_waiting">Ждём ответа соперника</string>
+    <string name="rematch_declined">Соперник отказался от реванша</string>
+    <string name="rematch_timeout">Соперник не ответил</string>
+    <string name="rematch_cancel_title">Отменить просьбу реванша?</string>
+    <string name="error_rematch_not_requested">Просьбы о реванше нет</string>
+    <string name="error_rematch_limit">Больше нельзя предложить реванш</string>
+
+    <!-- Итог партии: сначала результат, потом что именно произошло. -->
+    <string name="result_win">ПОБЕДА!</string>
+    <string name="result_loss">ПОРАЖЕНИЕ</string>
+    <string name="result_draw">НИЧЬЯ</string>
+    <string name="result_win_resign">Ваш соперник сдался</string>
+    <string name="result_win_five">Пять в ряд</string>
+    <string name="result_win_timeout">У соперника вышло время</string>
+    <string name="result_win_forbidden">Соперник нарушил правило</string>
+    <string name="result_win_abandon">Соперник вышел из партии</string>
+    <string name="result_loss_resign">Вы сдались</string>
+    <string name="result_loss_five">Пять в ряд у соперника</string>
+    <string name="result_loss_timeout">У вас вышло время</string>
+    <string name="result_loss_forbidden">Запрещённый ход</string>
+    <string name="result_draw_agree">По согласию</string>
+
+    <!-- История: строку начинает результат, цветной плашкой. -->
+    <string name="history_result_win">Победа</string>
+    <string name="history_result_loss">Поражение</string>
+    <string name="history_result_draw">Ничья</string>
+    <string name="history_no_rating">без рейтинга</string>
+    <string name="history_moves">ходов: %1$d</string>
+
+    <!-- Комната ожидания говорит, чего именно ждём. -->
+    <string name="online_waiting_friend">Ждём друга с кодом %1$s · %2$s</string>
+    <string name="online_waiting_ranked">Ищем случайного соперника · %1$s</string>
 </resources>

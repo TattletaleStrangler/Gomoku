@@ -11,6 +11,7 @@ import com.oldmermaidman.gomoku.net.dto.LeaderboardRowDto
 import com.oldmermaidman.gomoku.net.dto.LobbyGameDto
 import com.oldmermaidman.gomoku.net.dto.MoveRequest
 import com.oldmermaidman.gomoku.net.dto.QuickGameRequest
+import com.oldmermaidman.gomoku.net.dto.RematchDecisionRequest
 import com.oldmermaidman.gomoku.net.dto.ReportRequest
 import com.oldmermaidman.gomoku.net.dto.UndoDecisionRequest
 import org.junit.Assert.assertEquals
@@ -222,5 +223,40 @@ class DtoSerializationTest {
         val snapshot = json.decodeFromString<GameSnapshotDto>("""{"gameId":"g","newField":42}""")
         assertEquals("g", snapshot.gameId)
         assertEquals("NONE", snapshot.result)
+    }
+
+    /** A finished game with a rematch on the table: who asked, until when, and how many are left. */
+    @Test
+    fun aPendingRematchOfferIsDecoded() {
+        val wire = """
+            {
+              "gameId": "6f1c",
+              "code": "K7M2QP",
+              "rule": "RENJU",
+              "timeControl": "RAPID",
+              "status": "FINISHED",
+              "you": "BLACK",
+              "result": "BLACK_WIN",
+              "finishReason": "FIVE",
+              "rematchGameId": "9a2b",
+              "rematchRequestedBy": "BLACK",
+              "rematchDeadline": "2026-11-21T03:20:21.482Z",
+              "rematchRemaining": 2
+            }
+        """.trimIndent()
+
+        val snapshot = json.decodeFromString<GameSnapshotDto>(wire)
+
+        assertEquals("9a2b", snapshot.rematchGameId)
+        assertEquals("BLACK", snapshot.rematchRequestedBy)
+        assertEquals("2026-11-21T03:20:21.482Z", snapshot.rematchDeadline)
+        assertEquals(2, snapshot.rematchRemaining)
+    }
+
+    /** The answer to a rematch offer: the body the server expects. */
+    @Test
+    fun aRematchDecisionIsEncoded() {
+        assertEquals("""{"accept":true}""", json.encodeToString(RematchDecisionRequest(true)))
+        assertEquals("""{"accept":false}""", json.encodeToString(RematchDecisionRequest(false)))
     }
 }

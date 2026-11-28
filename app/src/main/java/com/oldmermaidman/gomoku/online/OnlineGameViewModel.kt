@@ -36,6 +36,8 @@ data class OnlineClockUi(
     val undoSeconds: Int? = null,
     /** Seconds left for the opponent to answer a draw offer, or null. */
     val drawSeconds: Int? = null,
+    /** Seconds left for the opponent to answer a rematch offer, or null. */
+    val rematchSeconds: Int? = null,
     /** True during the two seconds after our own move when an undo may be asked for. */
     val canUndo: Boolean = false,
 )
@@ -95,6 +97,13 @@ class OnlineGameViewModel(
     private val _rematch = MutableLiveData<GameSnapshotDto?>()
     val rematchGame: LiveData<GameSnapshotDto?> = _rematch
 
+    /**
+     * How an offer of ours ended when it was not accepted: [R.string.rematch_declined] or
+     * [R.string.rematch_timeout]. The screen shows it and goes back to the online section.
+     */
+    private val _rematchAnswer = MutableLiveData<Int?>()
+    val rematchAnswer: LiveData<Int?> = _rematchAnswer
+
     init {
         viewModelScope.launch {
             socket.events.collect { onSocketEvent(it) }
@@ -135,9 +144,10 @@ class OnlineGameViewModel(
     }
 
     /**
-     * Offers a rematch of this finished game, or accepts the one already offered
-     * (FEATURES.md). The room belongs to another game, so the snapshot is not applied
-     * here: the screen opens it and closes this one.
+     * Offers a rematch of this finished game (FEATURES.md). The answer is a snapshot: a
+     * room means the opponent had already offered and this call accepted it — the screen
+     * opens it and closes this one; the finished game itself means the offer is pending
+     * now, and the panel waits for the opponent with a countdown.
      */
     fun rematch() {
         val screen = ui ?: return
@@ -148,10 +158,64 @@ class OnlineGameViewModel(
             try {
                 val next = withContext(Dispatchers.IO) { net.api.rematch(gameId) }
                 busy = false
+                if (next.gameId != gameId) {
+                    // The room of the rematch: remember it, so the online screen can resume.
+                    store.save(next.gameId, next.code)
+                    _rematch.value = next
+                } else {
+                    applySnapshot(next)
+                }
                 publishUi()
-                // Remember the new game, so the room screen can resume into it.
-                store.save(next.gameId, next.code)
-                _rematch.value = next
+            } catch (e: ApiException) {
+                busy = false
+                publishUi()
+                flash(e)
+            }
+        }
+    }
+
+    /**
+     * The opponent's answer to a rematch offer. Accepting returns the new game, which the
+     * screen opens in place of this one; refusing returns the finished game.
+     */
+    fun decideRematch(accept: Boolean) {
+        val screen = ui ?: return
+        val pending = screen.pendingRematch ?: return
+        if (busy || pending.requestedByMe) return
+        busy = true
+        publishUi()
+        viewModelScope.launch {
+            try {
+                val next = withContext(Dispatchers.IO) { net.api.decideRematch(gameId, accept) }
+                busy = false
+                if (next.gameId != gameId) {
+                    store.save(next.gameId, next.code)
+                    _rematch.value = next
+                } else {
+                    applySnapshot(next)
+                }
+                publishUi()
+            } catch (e: ApiException) {
+                busy = false
+                publishUi()
+                flash(e)
+            }
+        }
+    }
+
+    /** Withdraws the viewer's own rematch offer; the opponent's panel disappears. */
+    fun cancelRematch() {
+        val screen = ui ?: return
+        val pending = screen.pendingRematch ?: return
+        if (busy || !pending.requestedByMe) return
+        busy = true
+        publishUi()
+        viewModelScope.launch {
+            try {
+                val next = withContext(Dispatchers.IO) { net.api.cancelRematch(gameId) }
+                busy = false
+                applySnapshot(next)
+                publishUi()
             } catch (e: ApiException) {
                 busy = false
                 publishUi()
@@ -164,6 +228,12 @@ class OnlineGameViewModel(
     fun consumeRematch() {
         if (_rematch.value == null) return
         _rematch.value = null
+    }
+
+    /** The screen has shown the answer to a refused offer; forget it. */
+    fun consumeRematchAnswer() {
+        if (_rematchAnswer.value == null) return
+        _rematchAnswer.value = null
     }
 
     /**
@@ -310,8 +380,44 @@ class OnlineGameViewModel(
 
     private fun publishUi() {
         val game = snapshot ?: return
+        val previous = ui
         ui = buildOnlineGameUi(game, socketState, busy)
         _state.value = ui
+        noticeRematchGone(previous, ui)
+    }
+
+    /**
+     * An offer of ours that has just disappeared was either refused or left unanswered for
+     * the ten seconds the server allows. The room the offer had opened tells which: joined
+     * means the opponent took it — the screen moves there — and abandoned means the offer
+     * ended, with the deadline saying whether anybody refused it or simply did not answer.
+     */
+    private fun noticeRematchGone(previous: OnlineGameUi?, next: OnlineGameUi?) {
+        val asked = previous?.pendingRematch?.requestedByMe == true
+        val stillPending = next?.pendingRematch?.requestedByMe == true
+        if (!asked || stillPending) return
+
+        val deadline = previous?.pendingRematch?.deadlineMs ?: return
+        val roomId = next?.snapshot?.rematchGameId
+        viewModelScope.launch {
+            if (roomId != null) {
+                val room = try {
+                    withContext(Dispatchers.IO) { net.api.game(roomId) }
+                } catch (e: ApiException) {
+                    null
+                }
+                if (room != null && (room.status == "ACTIVE" || room.status == "WAITING")) {
+                    store.save(room.gameId, room.code)
+                    _rematch.value = room
+                    return@launch
+                }
+            }
+            _rematchAnswer.value = if (System.currentTimeMillis() > deadline) {
+                R.string.rematch_timeout
+            } else {
+                R.string.rematch_declined
+            }
+        }
     }
 
     private fun publishClock(now: Long = SystemClock.elapsedRealtime()) {
@@ -331,6 +437,12 @@ class OnlineGameViewModel(
         } else {
             null
         }
+        val rematchDeadline = instantOf(game.rematchDeadline)?.toEpochMilli()
+        val rematchSeconds = if (rematchDeadline != null) {
+            ((rematchDeadline - clock.serverNowMs(now) + 999) / 1_000).coerceAtLeast(0).toInt()
+        } else {
+            null
+        }
 
         _clock.value = OnlineClockUi(
             timed = clock.timed,
@@ -339,6 +451,7 @@ class OnlineGameViewModel(
             running = clock.running,
             undoSeconds = undoSeconds,
             drawSeconds = drawSeconds,
+            rematchSeconds = rematchSeconds,
             canUndo = canRequestUndo(screen, now, undoWindowUntilMs),
         )
     }

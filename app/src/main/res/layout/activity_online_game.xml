@@ -114,7 +114,7 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- The board, with the undo request drawn over it (never a system dialog). -->
+    <!-- The board, with the ask panel drawn over it (never a system dialog). -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -127,8 +127,14 @@
             android:layout_height="match_parent"
             android:layout_gravity="center" />
 
+        <!--
+            The ask panel: every question the game puts to the player over the board — an
+            undo request, a draw offer, a rematch offer, a resignation confirmation, a
+            block confirmation. Same shape every time, with a countdown when the server
+            has a deadline, and never a system dialog (README.md).
+        -->
         <LinearLayout
-            android:id="@+id/undoOverlay"
+            android:id="@+id/askOverlay"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
@@ -138,7 +144,7 @@
             android:visibility="gone">
 
             <TextView
-                android:id="@+id/tvUndoText"
+                android:id="@+id/tvAskText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -146,32 +152,63 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/tvUndoCountdown"
+                android:id="@+id/tvAskCountdown"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:textSize="14sp" />
 
             <LinearLayout
-                android:id="@+id/undoButtons"
+                android:id="@+id/askButtons"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:orientation="horizontal">
 
                 <Button
-                    android:id="@+id/btnUndoAccept"
+                    android:id="@+id/btnAskAccept"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/online_undo_accept" />
+                    android:text="@string/yes" />
 
                 <Button
-                    android:id="@+id/btnUndoDecline"
+                    android:id="@+id/btnAskDecline"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
-                    android:text="@string/online_undo_decline" />
+                    android:text="@string/no" />
             </LinearLayout>
+        </LinearLayout>
+
+        <!--
+            The result of a finished game: the outcome in large type, then what happened.
+            It closes by itself, so the board stays available to look at.
+        -->
+        <LinearLayout
+            android:id="@+id/resultOverlay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvResultTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvResultReason"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:textSize="16sp" />
         </LinearLayout>
     </FrameLayout>
 

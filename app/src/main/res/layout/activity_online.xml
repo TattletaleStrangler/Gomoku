@@ -115,20 +115,12 @@
                     android:text="@string/online_cancel_room" />
             </LinearLayout>
 
-            <!-- Creating a room, joining by code, or returning to a game in progress. -->
+            <!-- Creating a room or joining one by code. -->
             <LinearLayout
                 android:id="@+id/groupForm"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
-
-                <Button
-                    android:id="@+id/btnResume"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/online_return_to_game"
-                    android:visibility="gone" />
 
                 <Button
                     android:id="@+id/btnHistory"

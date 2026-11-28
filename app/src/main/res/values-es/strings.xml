@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Spanish translations. -->
+<!-- Spanish translations (neutral international Spanish). -->
 <resources>
     <string name="app_name">Gomoku</string>
 
@@ -32,9 +32,11 @@
     <string name="theme_dark">Oscuro</string>
     <string name="theme_warm">Cálido</string>
 
+    <!-- Explicit language choice: the language names stay untranslated in values/strings.xml. -->
     <string name="language">Idioma</string>
     <string name="language_system">Idioma del sistema</string>
 
+    <!-- Game mode -->
     <string name="game_mode">Modo de juego</string>
     <string name="mode_none">Sin reloj</string>
     <string name="mode_classic">Clásico</string>
@@ -42,7 +44,7 @@
     <string name="mode_blitz">Blitz</string>
     <string name="mode_timing">%1$s — %2$d min + %3$d s</string>
 
-    <!-- Statistics table: cumulative, per difficulty level, stored between launches -->
+    <!-- Statistics table -->
     <string name="stats_title">Estadísticas</string>
     <string name="stats_level">Nivel</string>
     <string name="stats_wins">Victorias</string>
@@ -54,6 +56,7 @@
     <string name="reset_stats_message">Se borrarán las victorias, las derrotas y los empates de ambos niveles de dificultad.</string>
     <string name="reset">Restablecer</string>
 
+    <!-- Move history screen -->
     <string name="history_title">Historial de jugadas</string>
     <string name="history_moves_count">Jugadas: %1$d</string>
     <string name="history_selected">Jugada %1$d: %2$s, %3$s</string>
@@ -75,9 +78,11 @@
     <string name="time_loss">Se acabó el tiempo: gana la computadora</string>
     <string name="clock_format">%1$d:%2$02d</string>
 
+    <!-- Difficulty header -->
     <string name="difficulty_label">Dificultad: %1$s</string>
     <string name="engine_fallback_suffix"> · integrado</string>
 
+    <!-- Crash journal -->
     <string name="crash_log">Registro de fallos</string>
     <string name="crash_log_with_count">%1$s (%2$d)</string>
     <string name="crash_log_summary">Informes: %1$d</string>
@@ -88,6 +93,7 @@
     <string name="crash_log_clear_title">¿Borrar el registro?</string>
     <string name="crash_log_clear_message">Se eliminarán todos los informes de fallos guardados.</string>
 
+    <!-- Online play -->
     <string name="online">En línea</string>
     <string name="account_title">Cuenta</string>
     <string name="account_nickname">Nombre de usuario</string>
@@ -116,9 +122,9 @@
     <string name="online_color_any">Cualquiera (lo elige el rival)</string>
     <string name="online_join_color">Tu color, si la sala lo deja libre</string>
     <string name="online_time_control">Control de tiempo</string>
-    <string name="online_create_action">Crear</string>
+    <string name="online_create_action">Jugar con un amigo</string>
     <string name="online_join">Unirse con un código</string>
-    <string name="online_quick">Buscar rival</string>
+    <string name="online_quick">Jugar con clasificación</string>
     <string name="online_lobby">Partidas abiertas</string>
     <string name="online_lobby_refresh">Actualizar</string>
     <string name="online_lobby_empty">No hay partidas abiertas: crea una sala o busca un rival</string>
@@ -133,8 +139,7 @@
     <string name="leaderboard_rank">#%1$d %2$s</string>
     <string name="leaderboard_record">V/D/E: %1$d/%2$d/%3$d</string>
     <string name="online_rematch">Jugar otra vez</string>
-    <string name="online_rematch_accept">Aceptar la revancha</string>
-    <string name="online_block">No jugar con este rival</string>
+    <string name="online_block">Bloquear al rival</string>
     <string name="online_block_done">Ya no te emparejarán con este rival</string>
     <string name="online_report">Denunciar</string>
     <string name="online_report_title">Denunciar al rival</string>
@@ -163,13 +168,11 @@
     <string name="block_confirm_title">¿Bloquear a este rival?</string>
     <string name="block_confirm_text">%1$s ya no aparecerá en el emparejamiento rápido ni en la lista de partidas abiertas. Puedes volver a admitirlo en En línea → Jugadores bloqueados.</string>
     <string name="block_confirm_text_generic">Este jugador ya no aparecerá en el emparejamiento rápido ni en la lista de partidas abiertas. Puedes volver a admitirlo en En línea → Jugadores bloqueados.</string>
-    <string name="block_confirm_action">Bloquear</string>
     <string name="online_code">Código de la sala</string>
     <string name="online_join_action">Unirse</string>
     <string name="online_waiting">Esperando a un rival</string>
     <string name="online_waiting_hint">Pasa este código a tu rival.</string>
     <string name="online_cancel_room">Cerrar la sala</string>
-    <string name="online_return_to_game">Volver a la partida</string>
     <string name="online_signed_out">Inicia sesión para jugar en línea.</string>
     <string name="online_time_untimed">Sin reloj</string>
     <string name="online_time_classic">Clásico 30 + 30</string>
@@ -194,8 +197,6 @@
     <string name="online_undo">Deshacer (%1$d)</string>
     <string name="online_undo_request_text">Tu rival pide retirar la jugada</string>
     <string name="online_game_over">Partida terminada</string>
-    <string name="online_undo_accept">Aceptar</string>
-    <string name="online_undo_decline">Rechazar</string>
     <string name="online_undo_accepted">Se retiró la jugada</string>
     <string name="online_undo_declined">Se rechazó la solicitud</string>
     <string name="online_undo_seconds">%1$d s</string>
@@ -235,4 +236,42 @@
     <string name="error_rate_limited">Demasiadas solicitudes. Espera un minuto.</string>
     <string name="error_internal">Error del servidor. Inténtalo más tarde.</string>
     <string name="error_unknown">Algo salió mal.</string>
+
+    <!-- In-game overlays -->
+    <string name="yes">Sí</string>
+    <string name="no">No</string>
+    <string name="resign_confirm_title">¿Te rindes?</string>
+    <string name="rematch_offered">El rival ofrece la revancha</string>
+    <string name="rematch_waiting">Esperando al rival</string>
+    <string name="rematch_declined">El rival rechazó la revancha</string>
+    <string name="rematch_timeout">El rival no respondió</string>
+    <string name="rematch_cancel_title">¿Cancelar la petición de revancha?</string>
+    <string name="error_rematch_not_requested">No hay ninguna oferta de revancha</string>
+    <string name="error_rematch_limit">No quedan ofertas de revancha</string>
+
+    <!-- How a finished game is announced: the result, then what happened. -->
+    <string name="result_win">¡VICTORIA!</string>
+    <string name="result_loss">DERROTA</string>
+    <string name="result_draw">EMPATE</string>
+    <string name="result_win_resign">Tu rival se rindió</string>
+    <string name="result_win_five">Cinco en línea</string>
+    <string name="result_win_timeout">A tu rival se le acabó el tiempo</string>
+    <string name="result_win_forbidden">Tu rival infringió la regla</string>
+    <string name="result_win_abandon">Tu rival abandonó la partida</string>
+    <string name="result_loss_resign">Te rendiste</string>
+    <string name="result_loss_five">Tu rival hizo cinco en línea</string>
+    <string name="result_loss_timeout">Se te acabó el tiempo</string>
+    <string name="result_loss_forbidden">Movimiento prohibido</string>
+    <string name="result_draw_agree">Por acuerdo</string>
+
+    <!-- History: the result leads the row, as a coloured badge. -->
+    <string name="history_result_win">Victoria</string>
+    <string name="history_result_loss">Derrota</string>
+    <string name="history_result_draw">Empate</string>
+    <string name="history_no_rating">sin puntuación</string>
+    <string name="history_moves">jugadas: %1$d</string>
+
+    <!-- A waiting room says what exactly is being waited for. -->
+    <string name="online_waiting_friend">Esperando a un amigo con el código %1$s · %2$s</string>
+    <string name="online_waiting_ranked">Buscando un rival aleatorio · %1$s</string>
 </resources>

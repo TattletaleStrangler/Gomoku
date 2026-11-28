@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- German translations. -->
+<!-- German translations (informal address, "du"). -->
 <resources>
     <string name="app_name">Gomoku</string>
 
@@ -123,9 +123,9 @@
     <string name="online_color_any">Beliebig (der Gegner wählt)</string>
     <string name="online_join_color">Deine Farbe, falls der Raum sie offen lässt</string>
     <string name="online_time_control">Zeitkontrolle</string>
-    <string name="online_create_action">Erstellen</string>
+    <string name="online_create_action">Mit einem Freund spielen</string>
     <string name="online_join">Mit Code beitreten</string>
-    <string name="online_quick">Gegner finden</string>
+    <string name="online_quick">Gewertet spielen</string>
     <string name="online_lobby">Offene Partien</string>
     <string name="online_lobby_refresh">Aktualisieren</string>
     <string name="online_lobby_empty">Keine offenen Partien — erstelle einen Raum oder finde einen Gegner</string>
@@ -140,8 +140,7 @@
     <string name="leaderboard_rank">#%1$d %2$s</string>
     <string name="leaderboard_record">S/N/R: %1$d/%2$d/%3$d</string>
     <string name="online_rematch">Nochmal spielen</string>
-    <string name="online_rematch_accept">Revanche annehmen</string>
-    <string name="online_block">Nicht dieser Gegner</string>
+    <string name="online_block">Gegner blockieren</string>
     <string name="online_block_done">Du wirst diesem Gegner nicht mehr zugeteilt</string>
     <string name="online_report">Melden</string>
     <string name="online_report_title">Gegner melden</string>
@@ -170,13 +169,11 @@
     <string name="block_confirm_title">Diesen Gegner blockieren?</string>
     <string name="block_confirm_text">%1$s erscheint nicht mehr in der Schnellsuche oder in der Liste offener Partien. Du kannst ihn unter Online → Blockierte Spieler wieder zulassen.</string>
     <string name="block_confirm_text_generic">Dieser Spieler erscheint nicht mehr in der Schnellsuche oder in der Liste offener Partien. Du kannst ihn unter Online → Blockierte Spieler wieder zulassen.</string>
-    <string name="block_confirm_action">Blockieren</string>
     <string name="online_code">Raumcode</string>
     <string name="online_join_action">Beitreten</string>
     <string name="online_waiting">Warten auf einen Gegner</string>
     <string name="online_waiting_hint">Gib diesen Code deinem Gegner.</string>
     <string name="online_cancel_room">Raum schließen</string>
-    <string name="online_return_to_game">Zurück zur Partie</string>
     <string name="online_signed_out">Melde dich an, um online zu spielen.</string>
     <string name="online_time_untimed">Ohne Uhr</string>
     <string name="online_time_classic">Klassisch 30 + 30</string>
@@ -201,8 +198,6 @@
     <string name="online_undo">Rückgängig (%1$d)</string>
     <string name="online_undo_request_text">Dein Gegner möchte den Zug zurücknehmen</string>
     <string name="online_game_over">Partie beendet</string>
-    <string name="online_undo_accept">Annehmen</string>
-    <string name="online_undo_decline">Ablehnen</string>
     <string name="online_undo_accepted">Der Zug wurde zurückgenommen</string>
     <string name="online_undo_declined">Die Anfrage wurde abgelehnt</string>
     <string name="online_undo_seconds">%1$d s</string>
@@ -242,4 +237,42 @@
     <string name="error_rate_limited">Zu viele Anfragen. Warte eine Minute.</string>
     <string name="error_internal">Serverfehler. Versuche es später erneut.</string>
     <string name="error_unknown">Etwas ist schiefgelaufen.</string>
+
+    <!-- In-game overlays -->
+    <string name="yes">Ja</string>
+    <string name="no">Nein</string>
+    <string name="resign_confirm_title">Willst du aufgeben?</string>
+    <string name="rematch_offered">Der Gegner bietet eine Revanche an</string>
+    <string name="rematch_waiting">Warten auf den Gegner</string>
+    <string name="rematch_declined">Der Gegner hat die Revanche abgelehnt</string>
+    <string name="rematch_timeout">Der Gegner hat nicht geantwortet</string>
+    <string name="rematch_cancel_title">Revanche-Anfrage abbrechen?</string>
+    <string name="error_rematch_not_requested">Es liegt kein Revanche-Angebot vor</string>
+    <string name="error_rematch_limit">Keine Revanche-Angebote mehr übrig</string>
+
+    <!-- How a finished game is announced: the result, then what happened. -->
+    <string name="result_win">SIEG!</string>
+    <string name="result_loss">NIEDERLAGE</string>
+    <string name="result_draw">REMIS</string>
+    <string name="result_win_resign">Dein Gegner hat aufgegeben</string>
+    <string name="result_win_five">Fünf in einer Reihe</string>
+    <string name="result_win_timeout">Dem Gegner ist die Zeit ausgegangen</string>
+    <string name="result_win_forbidden">Der Gegner hat die Regel gebrochen</string>
+    <string name="result_win_abandon">Der Gegner hat die Partie verlassen</string>
+    <string name="result_loss_resign">Du hast aufgegeben</string>
+    <string name="result_loss_five">Der Gegner hat fünf in einer Reihe gemacht</string>
+    <string name="result_loss_timeout">Dir ist die Zeit ausgegangen</string>
+    <string name="result_loss_forbidden">Verbotener Zug</string>
+    <string name="result_draw_agree">Durch Einigung</string>
+
+    <!-- History: the result leads the row, as a coloured badge. -->
+    <string name="history_result_win">Sieg</string>
+    <string name="history_result_loss">Niederlage</string>
+    <string name="history_result_draw">Remis</string>
+    <string name="history_no_rating">ohne Wertung</string>
+    <string name="history_moves">Züge: %1$d</string>
+
+    <!-- A waiting room says what exactly is being waited for. -->
+    <string name="online_waiting_friend">Warten auf einen Freund mit Code %1$s · %2$s</string>
+    <string name="online_waiting_ranked">Suche nach einem zufälligen Gegner · %1$s</string>
 </resources>

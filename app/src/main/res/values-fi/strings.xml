@@ -115,9 +115,9 @@
     <string name="online_color_any">Mikä tahansa (vastustaja valitsee)</string>
     <string name="online_join_color">Värinsi, jos huone jättää sen avoimeksi</string>
     <string name="online_time_control">Ajanhallinta</string>
-    <string name="online_create_action">Luo</string>
+    <string name="online_create_action">Pelaa ystävän kanssa</string>
     <string name="online_join">Liity koodilla</string>
-    <string name="online_quick">Etsi vastustaja</string>
+    <string name="online_quick">Pelaa rankingpeliä</string>
     <string name="online_lobby">Avoimet pelit</string>
     <string name="online_lobby_refresh">Päivitä</string>
     <string name="online_lobby_empty">Ei avoimia pelejä — luo huone tai etsi vastustaja</string>
@@ -132,8 +132,7 @@
     <string name="leaderboard_rank">#%1$d %2$s</string>
     <string name="leaderboard_record">V/H/T: %1$d/%2$d/%3$d</string>
     <string name="online_rematch">Pelaa uudelleen</string>
-    <string name="online_rematch_accept">Hyväksy uusintaottelu</string>
-    <string name="online_block">Ei tätä vastustajaa</string>
+    <string name="online_block">Estä vastustaja</string>
     <string name="online_block_done">Et enää kohtaa tätä vastustajaa</string>
     <string name="online_report">Ilmoita</string>
     <string name="online_report_title">Ilmoita vastustajasta</string>
@@ -162,13 +161,13 @@
     <string name="block_confirm_title">Estetäänkö tämä vastustaja?</string>
     <string name="block_confirm_text">%1$s ei enää näy pikahaussa tai avoimien pelien luettelossa. Voit päästää hänet takaisin kohdassa Verkko → Estetyt pelaajat.</string>
     <string name="block_confirm_text_generic">Tämä pelaaja ei enää näy pikahaussa tai avoimien pelien luettelossa. Voit päästää hänet takaisin kohdassa Verkko → Estetyt pelaajat.</string>
-    <string name="block_confirm_action">Estä</string>
     <string name="online_code">Huonekoodi</string>
     <string name="online_join_action">Liity</string>
     <string name="online_waiting">Odotetaan vastustajaa</string>
     <string name="online_waiting_hint">Anna tämä koodi vastustajallesi.</string>
+    <string name="online_waiting_friend">Odotetaan ystävää koodilla %1$s · %2$s</string>
+    <string name="online_waiting_ranked">Etsitään satunnaista vastustajaa · %1$s</string>
     <string name="online_cancel_room">Sulje huone</string>
-    <string name="online_return_to_game">Palaa peliin</string>
     <string name="online_signed_out">Kirjaudu sisään pelataksesi verkossa.</string>
     <string name="online_time_untimed">Ei kelloa</string>
     <string name="online_time_classic">Klassinen 30 + 30</string>
@@ -193,8 +192,6 @@
     <string name="online_undo">Peru siirto (%1$d)</string>
     <string name="online_undo_request_text">Vastustaja pyytää siirron peruuttamista</string>
     <string name="online_game_over">Peli päättyi</string>
-    <string name="online_undo_accept">Hyväksy</string>
-    <string name="online_undo_decline">Hylkää</string>
     <string name="online_undo_accepted">Siirto peruutettiin</string>
     <string name="online_undo_declined">Pyyntö hylättiin</string>
     <string name="online_undo_seconds">%1$d s</string>
@@ -233,4 +230,38 @@
     <string name="error_rate_limited">Liian monta pyyntöä. Odota minuutti.</string>
     <string name="error_internal">Palvelinvirhe. Yritä myöhemmin uudelleen.</string>
     <string name="error_unknown">Jokin meni pieleen.</string>
+
+    <!-- Pelin sisäiset paneelit: kysymys laudan päällä ja kaksi vastausta. -->
+    <string name="yes">Kyllä</string>
+    <string name="no">Ei</string>
+    <string name="resign_confirm_title">Luovutatko?</string>
+    <string name="rematch_offered">Vastustaja tarjoaa uusintaottelua</string>
+    <string name="rematch_waiting">Odotetaan vastustajan vastausta</string>
+    <string name="rematch_declined">Vastustaja hylkäsi uusintaottelun</string>
+    <string name="rematch_timeout">Vastustaja ei vastannut</string>
+    <string name="rematch_cancel_title">Peruutetaanko uusintaottelupyyntö?</string>
+    <string name="error_rematch_not_requested">Uusintaottelutarjousta ei ole</string>
+    <string name="error_rematch_limit">Uusintaottelutarjouksia ei ole jäljellä</string>
+
+    <!-- Pelin tulos: ensin tulos, sitten mitä tapahtui. -->
+    <string name="result_win">VOITTO!</string>
+    <string name="result_loss">HÄVIÖ</string>
+    <string name="result_draw">TASAPELI</string>
+    <string name="result_win_resign">Vastustaja luovutti</string>
+    <string name="result_win_five">Viisi peräkkäin</string>
+    <string name="result_win_timeout">Vastustajan aika loppui</string>
+    <string name="result_win_forbidden">Vastustaja rikkoi sääntöä</string>
+    <string name="result_win_abandon">Vastustaja lähti pelistä</string>
+    <string name="result_loss_resign">Luovutit</string>
+    <string name="result_loss_five">Vastustaja sai viisi peräkkäin</string>
+    <string name="result_loss_timeout">Aikasi loppui</string>
+    <string name="result_loss_forbidden">Kielletty siirto</string>
+    <string name="result_draw_agree">Sopimuksella</string>
+
+    <!-- Historia: rivin aloittaa tulos värikkäänä merkkinä. -->
+    <string name="history_result_win">Voitto</string>
+    <string name="history_result_loss">Häviö</string>
+    <string name="history_result_draw">Tasapeli</string>
+    <string name="history_no_rating">ei vahvuuslukua</string>
+    <string name="history_moves">siirtoja: %1$d</string>
 </resources>

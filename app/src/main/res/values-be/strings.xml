@@ -124,9 +124,9 @@
     <string name="online_color_any">Любы (выберае супернік)</string>
     <string name="online_join_color">Ваш колер, калі пакой пакідае выбар</string>
     <string name="online_time_control">Кантроль часу</string>
-    <string name="online_create_action">Стварыць</string>
+    <string name="online_create_action">Гуляць з сябрам</string>
     <string name="online_join">Далучыцца па кодзе</string>
-    <string name="online_quick">Знайсці суперніка</string>
+    <string name="online_quick">Гуляць рэйтынгавую гульню</string>
     <string name="online_lobby">Адкрытыя гульні</string>
     <string name="online_lobby_refresh">Абнавіць</string>
     <string name="online_lobby_empty">Адкрытых гульняў няма — стварыце пакой або знайдзіце суперніка</string>
@@ -141,8 +141,7 @@
     <string name="leaderboard_rank">#%1$d %2$s</string>
     <string name="leaderboard_record">П/П/Н: %1$d/%2$d/%3$d</string>
     <string name="online_rematch">Згуляць яшчэ</string>
-    <string name="online_rematch_accept">Прыняць рэванш</string>
-    <string name="online_block">Больш не гуляць</string>
+    <string name="online_block">Заблакаваць суперніка</string>
     <string name="online_block_done">Вы больш не будзеце сустракацца з гэтым супернікам</string>
     <string name="online_report">Паскардзіцца</string>
     <string name="online_report_title">Скарга на суперніка</string>
@@ -171,13 +170,11 @@
     <string name="block_confirm_title">Заблакаваць суперніка?</string>
     <string name="block_confirm_text">%1$s больш не будзе трапляцца вам у хуткім падборы і ў спісе адкрытых гульняў. Разблакаваць яго можна ў раздзеле «Анлайн» → «Заблакаваныя гульцы».</string>
     <string name="block_confirm_text_generic">Гэты гулец больш не будзе трапляцца вам у хуткім падборы і ў спісе адкрытых гульняў. Разблакаваць яго можна ў раздзеле «Анлайн» → «Заблакаваныя гульцы».</string>
-    <string name="block_confirm_action">Заблакаваць</string>
     <string name="online_code">Код пакоя</string>
     <string name="online_join_action">Далучыцца</string>
     <string name="online_waiting">Чаканне суперніка</string>
     <string name="online_waiting_hint">Перадайце гэты код суперніку.</string>
     <string name="online_cancel_room">Закрыць пакой</string>
-    <string name="online_return_to_game">Вярнуцца ў партыю</string>
     <string name="online_signed_out">Увайдзіце, каб гуляць анлайн.</string>
     <string name="online_time_untimed">Без таймера</string>
     <string name="online_time_classic">Класіка 30 + 30</string>
@@ -202,8 +199,6 @@
     <string name="online_undo">Скасаваць (%1$d)</string>
     <string name="online_undo_request_text">Супернік просіць скасаваць ход</string>
     <string name="online_game_over">Партыя завершана</string>
-    <string name="online_undo_accept">Так</string>
-    <string name="online_undo_decline">Не</string>
     <string name="online_undo_accepted">Ход скасаваны</string>
     <string name="online_undo_declined">Адмоўлена</string>
     <string name="online_undo_seconds">%1$d с</string>
@@ -243,4 +238,42 @@
     <string name="error_rate_limited">Занадта шмат запытаў. Пачакайце хвіліну.</string>
     <string name="error_internal">Памылка сервера. Паспрабуйце пазней.</string>
     <string name="error_unknown">Нешта пайшло не так.</string>
+
+    <!-- In-game overlays. -->
+    <string name="yes">Так</string>
+    <string name="no">Не</string>
+    <string name="resign_confirm_title">Вы здаяцеся?</string>
+    <string name="rematch_offered">Супернік прапануе рэванш</string>
+    <string name="rematch_waiting">Чакаем адказу суперніка</string>
+    <string name="rematch_declined">Супернік адмовіўся ад рэваншу</string>
+    <string name="rematch_timeout">Супернік не адказаў</string>
+    <string name="rematch_cancel_title">Скасаваць запыт на рэванш?</string>
+    <string name="error_rematch_not_requested">Прапановы рэваншу няма</string>
+    <string name="error_rematch_limit">Больш нельга прапанаваць рэванш</string>
+
+    <!-- How a finished game is announced: the result, then what happened. -->
+    <string name="result_win">ПЕРАМОГА!</string>
+    <string name="result_loss">ПАРАЖЭННЕ</string>
+    <string name="result_draw">НІЧЫЯ</string>
+    <string name="result_win_resign">Супернік здаўся</string>
+    <string name="result_win_five">Пяць у рад</string>
+    <string name="result_win_timeout">У суперніка скончыўся час</string>
+    <string name="result_win_forbidden">Супернік парушыў правіла</string>
+    <string name="result_win_abandon">Супернік выйшаў з партыі</string>
+    <string name="result_loss_resign">Вы здаліся</string>
+    <string name="result_loss_five">Пяць у рад у суперніка</string>
+    <string name="result_loss_timeout">У вас скончыўся час</string>
+    <string name="result_loss_forbidden">Забаронены ход</string>
+    <string name="result_draw_agree">Па згодзе</string>
+
+    <!-- History: the result leads the row, as a coloured badge. -->
+    <string name="history_result_win">Перамога</string>
+    <string name="history_result_loss">Паражэнне</string>
+    <string name="history_result_draw">Нічыя</string>
+    <string name="history_no_rating">без рэйтынгу</string>
+    <string name="history_moves">хадоў: %1$d</string>
+
+    <!-- A waiting room says what exactly is being waited for. -->
+    <string name="online_waiting_friend">Чакаем сябра з кодам %1$s · %2$s</string>
+    <string name="online_waiting_ranked">Шукаем выпадковага суперніка · %1$s</string>
 </resources>
