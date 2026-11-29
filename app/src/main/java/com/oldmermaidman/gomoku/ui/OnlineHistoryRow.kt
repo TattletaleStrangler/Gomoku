@@ -60,8 +60,10 @@ private fun historyDetails(context: Context, row: OnlineHistoryRowUi): String {
  * Black or white type for a badge of [background]. The themes use both a dark green and
  * a light one, so fixed white type would vanish on half of them; the choice follows the
  * relative luminance, where the two contrasts are equal at about 0.18.
+ *
+ * Shared with the statistics screen, whose result cells are coloured the same way.
  */
-private fun badgeTextColor(background: Int): Int {
+fun badgeTextColor(background: Int): Int {
     val r = linearChannel((background shr 16) and 0xFF)
     val g = linearChannel((background shr 8) and 0xFF)
     val b = linearChannel(background and 0xFF)

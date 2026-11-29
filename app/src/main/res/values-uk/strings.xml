@@ -21,6 +21,7 @@
     <string name="play_white">Білими (другий хід)</string>
     <string name="difficulty">Складність</string>
     <string name="level_normal">Нормальний</string>
+    <string name="level_easy">Легкий</string>
     <string name="level_strong">Складний</string>
     <string name="forbidden_moves">Заборонені ходи чорних (рендзю)</string>
     <string name="show_numbers">Показувати номери ходів</string>
@@ -49,10 +50,13 @@
     <string name="stats_wins">Перемоги</string>
     <string name="stats_losses">Поразки</string>
     <string name="stats_draws">Нічиї</string>
+    <string name="stats_level_title">%1$s рівень:</string>
+    <string name="stats_level_total">Разом</string>
+    <string name="stats_total_games">Усього ігор</string>
     <string name="stats_value">%1$d</string>
     <string name="reset_stats">Скинути статистику</string>
     <string name="reset_stats_title">Скинути статистику?</string>
-    <string name="reset_stats_message">Перемоги, поразки та нічиї за обома рівнями складності буде обнулено.</string>
+    <string name="reset_stats_message">Перемоги, поразки та нічиї за всіма рівнями складності буде обнулено.</string>
     <string name="reset">Скинути</string>
 
     <!-- Move history screen -->

@@ -21,6 +21,7 @@
     <string name="play_white">Blancas (segundo movimiento)</string>
     <string name="difficulty">Dificultad</string>
     <string name="level_normal">Normal</string>
+    <string name="level_easy">Fácil</string>
     <string name="level_strong">Difícil</string>
     <string name="forbidden_moves">Movimientos prohibidos para las negras (renju)</string>
     <string name="show_numbers">Mostrar los números de jugada</string>
@@ -49,10 +50,13 @@
     <string name="stats_wins">Victorias</string>
     <string name="stats_losses">Derrotas</string>
     <string name="stats_draws">Empates</string>
+    <string name="stats_level_title">%1$s nivel:</string>
+    <string name="stats_level_total">Total</string>
+    <string name="stats_total_games">Partidas totales</string>
     <string name="stats_value">%1$d</string>
     <string name="reset_stats">Restablecer las estadísticas</string>
     <string name="reset_stats_title">¿Restablecer las estadísticas?</string>
-    <string name="reset_stats_message">Se borrarán las victorias, las derrotas y los empates de ambos niveles de dificultad.</string>
+    <string name="reset_stats_message">Se borrarán las victorias, las derrotas y los empates de todos los niveles de dificultad.</string>
     <string name="reset">Restablecer</string>
 
     <!-- Move history screen -->

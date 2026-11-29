@@ -3,6 +3,7 @@ package com.oldmermaidman.gomoku.ui
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
 import android.os.Bundle
 import android.view.View
@@ -17,7 +18,6 @@ import androidx.appcompat.widget.SwitchCompat
 import com.oldmermaidman.gomoku.BuildConfig
 import com.oldmermaidman.gomoku.R
 import com.oldmermaidman.gomoku.crash.CrashStore
-import com.oldmermaidman.gomoku.model.ScoreBoard
 import com.oldmermaidman.gomoku.model.SoundVolume
 import com.oldmermaidman.gomoku.model.Stone
 import com.oldmermaidman.gomoku.model.TimeControl
@@ -25,8 +25,10 @@ import com.oldmermaidman.gomoku.prefs.AppSettings
 
 /**
  * Settings as a full screen rather than a modal dialog: a dialog interrupts the
- * game and cramps its content, while a screen has room for the whole list —
- * including the statistics table.
+ * game and cramps its content, while a screen has room for the whole list.
+ *
+ * The statistics have a screen of their own ([StatsActivity], the owner's item 3):
+ * this one only opens it and passes on the fact that they were cleared there.
  *
  * The chosen values travel back to [com.oldmermaidman.gomoku.MainActivity] as an
  * activity result, so the game state itself stays owned by the view model.
@@ -43,7 +45,7 @@ class SettingsActivity : AppCompatActivity() {
         private const val EXTRA_SOUND_VOLUME = "sound_volume"
         private const val EXTRA_GAME_MODE = "game_mode"
 
-        /** Set when the statistics were cleared on this screen. */
+        /** Set when the statistics were cleared on the statistics screen. */
         const val EXTRA_STATS_RESET = "stats_reset"
 
         fun intent(context: Context): Intent = Intent(context, SettingsActivity::class.java)
@@ -70,8 +72,23 @@ class SettingsActivity : AppCompatActivity() {
 
     private lateinit var settings: AppSettings
 
-    /** True when the statistics were cleared here and must be reloaded by the caller. */
+    /** True when the statistics were cleared on the statistics screen. */
     private var statsReset = false
+
+    /**
+     * The statistics screen reports a reset through its result rather than through a
+     * local flag: it is a separate activity, and the answer must survive coming back
+     * here and then leaving with «Apply».
+     */
+    private val statsLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == RESULT_OK &&
+            result.data?.getBooleanExtra(StatsActivity.EXTRA_RESET, false) == true
+        ) {
+            statsReset = true
+        }
+    }
 
     /** Journal button; its label carries the number of saved reports. */
     private lateinit var crashLogButton: Button
@@ -98,13 +115,6 @@ class SettingsActivity : AppCompatActivity() {
         val sbVolume = findViewById<SeekBar>(R.id.sbVolume)
         val tvVolume = findViewById<TextView>(R.id.tvVolumeValue)
 
-        val tvNormalWins = findViewById<TextView>(R.id.tvNormalWins)
-        val tvNormalLosses = findViewById<TextView>(R.id.tvNormalLosses)
-        val tvNormalDraws = findViewById<TextView>(R.id.tvNormalDraws)
-        val tvHardWins = findViewById<TextView>(R.id.tvHardWins)
-        val tvHardLosses = findViewById<TextView>(R.id.tvHardLosses)
-        val tvHardDraws = findViewById<TextView>(R.id.tvHardDraws)
-
         // ---- local helpers -------------------------------------------------
 
         fun showVolume(step: Int) {
@@ -116,18 +126,6 @@ class SettingsActivity : AppCompatActivity() {
             getString(R.string.language_system)
         } else {
             getString(Locales.labelRes(tag))
-        }
-
-        fun refreshStats() {
-            val board: ScoreBoard = settings.loadScores()
-            val normal = board.scoreOf(AppSettings.LEVEL_NORMAL)
-            val hard = board.scoreOf(AppSettings.LEVEL_STRONG)
-            tvNormalWins.text = getString(R.string.stats_value, normal.wins)
-            tvNormalLosses.text = getString(R.string.stats_value, normal.losses)
-            tvNormalDraws.text = getString(R.string.stats_value, normal.draws)
-            tvHardWins.text = getString(R.string.stats_value, hard.wins)
-            tvHardLosses.text = getString(R.string.stats_value, hard.losses)
-            tvHardDraws.text = getString(R.string.stats_value, hard.draws)
         }
 
         fun selectedTheme(): GomokuTheme = Themes.byId(
@@ -239,8 +237,6 @@ class SettingsActivity : AppCompatActivity() {
         sbVolume.isEnabled = settings.soundEnabled
         showVolume(sbVolume.progress)
 
-        refreshStats()
-
         // ---- language ------------------------------------------------------
 
         // Every shipped language in its own language, plus handing the choice back to
@@ -281,17 +277,9 @@ class SettingsActivity : AppCompatActivity() {
         })
         rgTheme.setOnCheckedChangeListener { _, _ -> previewTheme() }
 
-        findViewById<Button>(R.id.btnResetStats).setOnClickListener {
-            AlertDialog.Builder(this)
-                .setTitle(R.string.reset_stats_title)
-                .setMessage(R.string.reset_stats_message)
-                .setPositiveButton(R.string.reset) { _, _ ->
-                    settings.saveScores(ScoreBoard(AppSettings.LEVEL_COUNT))
-                    statsReset = true
-                    refreshStats()
-                }
-                .setNegativeButton(R.string.cancel, null)
-                .show()
+        // The statistics live on their own screen; a reset there comes back as a result.
+        findViewById<Button>(R.id.btnStats).setOnClickListener {
+            statsLauncher.launch(StatsActivity.intent(this))
         }
 
         crashLogButton = findViewById(R.id.btnCrashLog)

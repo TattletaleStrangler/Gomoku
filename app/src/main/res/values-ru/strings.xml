@@ -25,6 +25,7 @@
     <string name="play_white">Белыми (второй ход)</string>
     <string name="difficulty">Сложность</string>
     <string name="level_normal">Нормальный</string>
+    <string name="level_easy">Легкий</string>
     <string name="level_strong">Сложный</string>
     <string name="forbidden_moves">Запрещённые ходы чёрных (рендзю)</string>
     <string name="show_numbers">Показывать номера ходов</string>
@@ -57,11 +58,14 @@
     <string name="stats_wins">Победы</string>
     <string name="stats_losses">Поражения</string>
     <string name="stats_draws">Ничьи</string>
+    <string name="stats_level_title">%1$s уровень:</string>
+    <string name="stats_level_total">Всего</string>
+    <string name="stats_total_games">Всего игр</string>
     <!-- A bare number, formatted through a resource so the digits follow the locale. -->
     <string name="stats_value">%1$d</string>
     <string name="reset_stats">Сбросить статистику</string>
     <string name="reset_stats_title">Сбросить статистику?</string>
-    <string name="reset_stats_message">Победы, поражения и ничьи по обоим уровням сложности будут обнулены.</string>
+    <string name="reset_stats_message">Победы, поражения и ничьи по всем уровням сложности будут обнулены.</string>
     <string name="reset">Сбросить</string>
 
     <!--

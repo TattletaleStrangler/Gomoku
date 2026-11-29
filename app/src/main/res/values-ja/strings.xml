@@ -20,6 +20,7 @@
     <string name="play_white">白（後手）</string>
     <string name="difficulty">難易度</string>
     <string name="level_normal">普通</string>
+    <string name="level_easy">簡単</string>
     <string name="level_strong">難しい</string>
     <string name="forbidden_moves">黒の禁じ手（連珠）</string>
     <string name="show_numbers">手数を表示</string>
@@ -48,10 +49,13 @@
     <string name="stats_wins">勝ち</string>
     <string name="stats_losses">負け</string>
     <string name="stats_draws">引き分け</string>
+    <string name="stats_level_title">%1$sレベル：</string>
+    <string name="stats_level_total">合計</string>
+    <string name="stats_total_games">全試合</string>
     <string name="stats_value">%1$d</string>
     <string name="reset_stats">戦績をリセット</string>
     <string name="reset_stats_title">戦績をリセットしますか？</string>
-    <string name="reset_stats_message">両方の難易度の勝ち、負け、引き分けが消去されます。</string>
+    <string name="reset_stats_message">全ての難易度の勝ち、負け、引き分けが消去されます。</string>
     <string name="reset">リセット</string>
 
     <!-- Move history -->

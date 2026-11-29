@@ -21,6 +21,7 @@
     <string name="play_white">白棋（后手）</string>
     <string name="difficulty">难度</string>
     <string name="level_normal">普通</string>
+    <string name="level_easy">简单</string>
     <string name="level_strong">困难</string>
     <string name="forbidden_moves">黑棋禁手（连珠）</string>
     <string name="show_numbers">显示手数</string>
@@ -49,10 +50,13 @@
     <string name="stats_wins">胜</string>
     <string name="stats_losses">负</string>
     <string name="stats_draws">和</string>
+    <string name="stats_level_title">%1$s级别：</string>
+    <string name="stats_level_total">小计</string>
+    <string name="stats_total_games">总对局</string>
     <string name="stats_value">%1$d</string>
     <string name="reset_stats">重置统计</string>
     <string name="reset_stats_title">重置统计？</string>
-    <string name="reset_stats_message">两个难度级别的胜、负、和记录都将清空。</string>
+    <string name="reset_stats_message">所有难度级别的胜、负、和记录都将清空。</string>
     <string name="reset">重置</string>
 
     <!-- Move history -->

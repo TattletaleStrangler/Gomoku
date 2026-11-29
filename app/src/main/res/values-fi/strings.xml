@@ -21,6 +21,7 @@
     <string name="play_white">Valkoisella (toinen siirto)</string>
     <string name="difficulty">Vaikeustaso</string>
     <string name="level_normal">Normaali</string>
+    <string name="level_easy">Helppo</string>
     <string name="level_strong">Vaikea</string>
     <string name="forbidden_moves">Mustan kielletyt siirrot (renju)</string>
     <string name="show_numbers">Näytä siirtonumerot</string>
@@ -46,10 +47,13 @@
     <string name="stats_wins">Voitot</string>
     <string name="stats_losses">Häviöt</string>
     <string name="stats_draws">Tasapelit</string>
+    <string name="stats_level_title">%1$s taso:</string>
+    <string name="stats_level_total">Yhteensä</string>
+    <string name="stats_total_games">Peliä yhteensä</string>
     <string name="stats_value">%1$d</string>
     <string name="reset_stats">Nollaa tilastot</string>
     <string name="reset_stats_title">Nollataanko tilastot?</string>
-    <string name="reset_stats_message">Voitot, häviöt ja tasapelit nollataan molemmilla vaikeustasoilla.</string>
+    <string name="reset_stats_message">Voitot, häviöt ja tasapelit nollataan kaikilla vaikeustasoilla.</string>
     <string name="reset">Nollaa</string>
 
     <string name="history_title">Siirtohistoria</string>

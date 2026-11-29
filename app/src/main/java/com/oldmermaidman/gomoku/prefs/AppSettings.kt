@@ -123,8 +123,16 @@ class AppSettings(context: Context) {
         const val LEVEL_NORMAL = 0
         const val LEVEL_STRONG = 1
 
+        /**
+         * A seat reserved for the easy level, which the game does not offer yet: the
+         * statistics screen already shows it as an empty block. Appended rather than
+         * put first, so the stored statistics of the two existing levels keep their
+         * meaning (the format is `…;…;…`, one group per level).
+         */
+        const val LEVEL_EASY = 2
+
         /** Number of difficulty levels, i.e. the size of the stored statistics. */
-        const val LEVEL_COUNT = 2
+        const val LEVEL_COUNT = 3
 
         const val THEME_LIGHT = 0
         const val THEME_DARK = 1

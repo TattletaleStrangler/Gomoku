@@ -21,6 +21,7 @@
     <string name="play_white">Ақпен (екінші жүріс)</string>
     <string name="difficulty">Қиындық</string>
     <string name="level_normal">Қалыпты</string>
+    <string name="level_easy">Оңай</string>
     <string name="level_strong">Қиын</string>
     <string name="forbidden_moves">Қараның тыйым салынған жүрістері (ренджу)</string>
     <string name="show_numbers">Жүріс нөмірлерін көрсету</string>
@@ -46,10 +47,13 @@
     <string name="stats_wins">Жеңістер</string>
     <string name="stats_losses">Жеңілістер</string>
     <string name="stats_draws">Тең ойындар</string>
+    <string name="stats_level_title">%1$s деңгей:</string>
+    <string name="stats_level_total">Барлығы</string>
+    <string name="stats_total_games">Барлық ойындар</string>
     <string name="stats_value">%1$d</string>
     <string name="reset_stats">Статистиканы тазалау</string>
     <string name="reset_stats_title">Статистика тазалансын ба?</string>
-    <string name="reset_stats_message">Екі қиындық деңгейі бойынша жеңістер, жеңілістер мен тең ойындар өшіріледі.</string>
+    <string name="reset_stats_message">Барлық қиындық деңгейлері бойынша жеңістер, жеңілістер мен тең ойындар өшіріледі.</string>
     <string name="reset">Тазалау</string>
 
     <string name="history_title">Жүрістер тарихы</string>

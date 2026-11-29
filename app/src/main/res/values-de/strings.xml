@@ -21,6 +21,7 @@
     <string name="play_white">Weiß (zweiter Zug)</string>
     <string name="difficulty">Schwierigkeit</string>
     <string name="level_normal">Normal</string>
+    <string name="level_easy">Leicht</string>
     <string name="level_strong">Schwer</string>
     <string name="forbidden_moves">Verbotene Züge für Schwarz (Renju)</string>
     <string name="show_numbers">Zugnummern anzeigen</string>
@@ -49,10 +50,13 @@
     <string name="stats_wins">Siege</string>
     <string name="stats_losses">Niederlagen</string>
     <string name="stats_draws">Remis</string>
+    <string name="stats_level_title">%1$s Stufe:</string>
+    <string name="stats_level_total">Gesamt</string>
+    <string name="stats_total_games">Spiele gesamt</string>
     <string name="stats_value">%1$d</string>
     <string name="reset_stats">Statistik zurücksetzen</string>
     <string name="reset_stats_title">Statistik zurücksetzen?</string>
-    <string name="reset_stats_message">Siege, Niederlagen und Remis werden für beide Schwierigkeitsstufen gelöscht.</string>
+    <string name="reset_stats_message">Siege, Niederlagen und Remis werden für jede Schwierigkeitsstufe gelöscht.</string>
     <string name="reset">Zurücksetzen</string>
 
     <!-- Move history screen -->

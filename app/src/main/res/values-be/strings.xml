@@ -21,6 +21,7 @@
     <string name="play_white">Белымі (другі ход)</string>
     <string name="difficulty">Складанасць</string>
     <string name="level_normal">Звычайны</string>
+    <string name="level_easy">Лёгкі</string>
     <string name="level_strong">Складаны</string>
     <string name="forbidden_moves">Забароненыя ходы чорных (рэндзю)</string>
     <string name="show_numbers">Паказваць нумары ходаў</string>
@@ -49,11 +50,14 @@
     <string name="stats_wins">Перамогі</string>
     <string name="stats_losses">Паражэнні</string>
     <string name="stats_draws">Нічыі</string>
+    <string name="stats_level_title">%1$s узровень:</string>
+    <string name="stats_level_total">Усяго</string>
+    <string name="stats_total_games">Усяго гульняў</string>
     <!-- A bare number, formatted through a resource so the digits follow the locale. -->
     <string name="stats_value">%1$d</string>
     <string name="reset_stats">Скінуць статыстыку</string>
     <string name="reset_stats_title">Скінуць статыстыку?</string>
-    <string name="reset_stats_message">Перамогі, паражэнні і нічыі па абодвух узроўнях складанасці будуць ачышчаны.</string>
+    <string name="reset_stats_message">Перамогі, паражэнні і нічыі па ўсіх узроўнях складанасці будуць ачышчаны.</string>
     <string name="reset">Скінуць</string>
 
     <!-- Move history screen. -->

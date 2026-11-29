@@ -21,6 +21,7 @@
     <string name="play_white">सफ़ेद (दूसरी चाल)</string>
     <string name="difficulty">कठिनाई</string>
     <string name="level_normal">सामान्य</string>
+    <string name="level_easy">आसान</string>
     <string name="level_strong">कठिन</string>
     <string name="forbidden_moves">काले के लिए निषिद्ध चालें (renju)</string>
     <string name="show_numbers">चाल के नंबर दिखाएँ</string>
@@ -47,10 +48,13 @@
     <string name="stats_wins">जीत</string>
     <string name="stats_losses">हार</string>
     <string name="stats_draws">ड्रॉ</string>
+    <string name="stats_level_title">%1$s स्तर:</string>
+    <string name="stats_level_total">कुल</string>
+    <string name="stats_total_games">कुल खेल</string>
     <string name="stats_value">%1$d</string>
     <string name="reset_stats">आँकड़े रीसेट करें</string>
     <string name="reset_stats_title">आँकड़े रीसेट करें?</string>
-    <string name="reset_stats_message">दोनों कठिनाई स्तरों के जीत, हार और ड्रॉ मिटा दिए जाएँगे।</string>
+    <string name="reset_stats_message">सभी कठिनाई स्तरों के जीत, हार और ड्रॉ मिटा दिए जाएँगे।</string>
     <string name="reset">रीसेट करें</string>
 
     <string name="history_title">चालों का इतिहास</string>

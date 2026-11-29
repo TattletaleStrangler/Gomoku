@@ -25,6 +25,7 @@
     <string name="play_white">White (second move)</string>
     <string name="difficulty">Difficulty</string>
     <string name="level_normal">Normal</string>
+    <string name="level_easy">Easy</string>
     <string name="level_strong">Hard</string>
     <string name="forbidden_moves">Forbidden moves for black (renju)</string>
     <string name="show_numbers">Show move numbers</string>
@@ -72,11 +73,14 @@
     <string name="stats_wins">Wins</string>
     <string name="stats_losses">Losses</string>
     <string name="stats_draws">Draws</string>
+    <string name="stats_level_title">%1$s level:</string>
+    <string name="stats_level_total">Total</string>
+    <string name="stats_total_games">Total games</string>
     <!-- A bare number, formatted through a resource so the digits follow the locale. -->
     <string name="stats_value">%1$d</string>
     <string name="reset_stats">Reset statistics</string>
     <string name="reset_stats_title">Reset statistics?</string>
-    <string name="reset_stats_message">Wins, losses and draws will be cleared for both difficulty levels.</string>
+    <string name="reset_stats_message">Wins, losses and draws will be cleared for every difficulty level.</string>
     <string name="reset">Reset</string>
 
     <!--
