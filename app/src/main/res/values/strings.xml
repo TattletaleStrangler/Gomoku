@@ -150,6 +150,14 @@
     <string name="account_signed_in_as">Signed in as %1$s</string>
     <string name="account_rating">Rating: %1$d</string>
     <string name="account_stats">Wins %1$d · losses %2$d · draws %3$d</string>
+    <string name="account_email">Email</string>
+    <string name="account_email_save">Save email</string>
+    <string name="account_email_sent">A confirmation code was sent to %1$s</string>
+    <string name="account_email_confirmed">Email confirmed: %1$s</string>
+    <string name="account_email_confirm">Confirm</string>
+    <string name="account_current_password">Current password</string>
+    <string name="account_email_password_note">Enter the current password to change the email: the reset codes go to this address.</string>
+    <string name="account_forgot_password">Forgot password?</string>
     <string name="account_play">Play online</string>
     <string name="account_hint">A nickname of 3–24 letters, digits, underscore or hyphen; a password of 8–72 characters.</string>
     <string name="account_working">Please wait…</string>
@@ -277,6 +285,17 @@
     <string name="error_rate_limited">Too many requests. Wait a minute.</string>
     <string name="error_internal">Server error. Try again later.</string>
     <string name="error_unknown">Something went wrong.</string>
+    <string name="reset_title">Password reset</string>
+    <string name="reset_hint">Enter the nickname and the address you sign in with. The code goes to this address.</string>
+    <string name="reset_request">Send the code</string>
+    <string name="reset_code">Code from the letter</string>
+    <string name="reset_new_password">New password</string>
+    <string name="reset_password_repeat">Repeat the new password</string>
+    <string name="reset_confirm">Reset the password</string>
+    <string name="reset_done">The password is updated. Sign in with it now.</string>
+    <string name="reset_sent">If the nickname and the address match, a code is on its way to %1$s.</string>
+    <string name="error_email_taken">This email is already used by another account.</string>
+    <string name="error_code_invalid">The code is wrong or expired. Ask for a new one.</string>
 
     <!--
         In-game overlays. They reuse the shape of the undo request: a panel over the board

@@ -25,6 +25,10 @@ enum class ApiError(@param:StringRes val messageRes: Int) {
 
     VALIDATION_FAILED(R.string.error_validation),
     NICKNAME_TAKEN(R.string.error_nickname_taken),
+    /** The address already belongs to another account (server: V11). */
+    EMAIL_TAKEN(R.string.error_email_taken),
+    /** A confirmation or reset code is wrong, expired or spent (server: V11). */
+    CODE_INVALID(R.string.error_code_invalid),
     BAD_CREDENTIALS(R.string.error_bad_credentials),
     TOKEN_EXPIRED(R.string.error_session_expired),
     TOKEN_INVALID(R.string.error_session_expired),

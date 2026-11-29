@@ -112,6 +112,14 @@
     <string name="account_signed_in_as">Sesión iniciada como %1$s</string>
     <string name="account_rating">Puntuación: %1$d</string>
     <string name="account_stats">Victorias %1$d · derrotas %2$d · empates %3$d</string>
+    <string name="account_email">Correo electrónico</string>
+    <string name="account_email_save">Guardar correo</string>
+    <string name="account_email_sent">Se envió un código de confirmación a %1$s</string>
+    <string name="account_email_confirmed">Correo confirmado: %1$s</string>
+    <string name="account_email_confirm">Confirmar</string>
+    <string name="account_current_password">Contraseña actual</string>
+    <string name="account_email_password_note">Escribe la contraseña actual para cambiar el correo: los códigos de restablecimiento van a esta dirección.</string>
+    <string name="account_forgot_password">¿Olvidó la contraseña?</string>
     <string name="account_play">Jugar en línea</string>
     <string name="account_hint">El nombre de usuario debe tener de 3 a 24 letras, dígitos, guion bajo o guion; la contraseña, de 8 a 72 caracteres.</string>
     <string name="account_working">Espera un momento…</string>
@@ -239,6 +247,17 @@
     <string name="error_rate_limited">Demasiadas solicitudes. Espera un minuto.</string>
     <string name="error_internal">Error del servidor. Inténtalo más tarde.</string>
     <string name="error_unknown">Algo salió mal.</string>
+    <string name="reset_title">Restablecer la contraseña</string>
+    <string name="reset_hint">Escribe el apodo y la dirección de registro. El código llega a esta dirección.</string>
+    <string name="reset_request">Enviar el código</string>
+    <string name="reset_code">Código del correo</string>
+    <string name="reset_new_password">Nueva contraseña</string>
+    <string name="reset_password_repeat">Repita la nueva contraseña</string>
+    <string name="reset_confirm">Restablecer la contraseña</string>
+    <string name="reset_done">La contraseña se ha actualizado. Inicie sesión con la nueva.</string>
+    <string name="reset_sent">Si el apodo y la dirección coinciden, el código ya va en camino a %1$s.</string>
+    <string name="error_email_taken">Este correo ya lo usa otra cuenta.</string>
+    <string name="error_code_invalid">El código es incorrecto o ha caducado. Pida uno nuevo.</string>
 
     <!-- In-game overlays -->
     <string name="yes">Sí</string>

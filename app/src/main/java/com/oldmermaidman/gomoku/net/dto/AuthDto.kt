@@ -53,6 +53,38 @@ data class ProfileDto(
     val rating: Int = 1200,
     val createdAt: String? = null,
     val stats: StatsDto = StatsDto(),
+    /** The confirmed address a password reset goes to; null when there is none. */
+    val email: String? = null,
+    /** The address still waiting for its confirmation code, if one was sent. */
+    val pendingEmail: String? = null,
+)
+
+/** `POST /me/email`: an address, guarded by the current password. */
+@Serializable
+data class EmailRequest(
+    val email: String,
+    val password: String,
+)
+
+/** `POST /me/email/confirm`: the six digits from the letter. */
+@Serializable
+data class ConfirmCodeRequest(
+    val code: String,
+)
+
+/** `POST /auth/password-reset/request`: open, and always answered alike. */
+@Serializable
+data class PasswordResetRequest(
+    val nickname: String,
+    val email: String,
+)
+
+/** `POST /auth/password-reset/confirm`: replaces the password and ends the sessions. */
+@Serializable
+data class PasswordResetConfirmRequest(
+    val nickname: String,
+    val code: String,
+    val newPassword: String,
 )
 
 /** One row of `GET /leaderboard`: a player with at least one finished game. */

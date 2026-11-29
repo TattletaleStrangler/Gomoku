@@ -105,6 +105,14 @@
     <string name="account_signed_in_as">%1$s ретінде кірдіңіз</string>
     <string name="account_rating">Рейтинг: %1$d</string>
     <string name="account_stats">Жеңістер %1$d · жеңілістер %2$d · тең ойындар %3$d</string>
+    <string name="account_email">Email</string>
+    <string name="account_email_save">Email-ті сақтау</string>
+    <string name="account_email_sent">Растау коды %1$s мекенжайына жіберілді</string>
+    <string name="account_email_confirmed">Email расталды: %1$s</string>
+    <string name="account_email_confirm">Растау</string>
+    <string name="account_current_password">Ағымдағы құпиясөз</string>
+    <string name="account_email_password_note">Email-ті ауыстыру үшін ағымдағы құпиясөзді енгізіңіз: қалпына келтіру кодтары осы мекенжайға келеді.</string>
+    <string name="account_forgot_password">Құпиясөзді ұмыттыңыз ба?</string>
     <string name="account_play">Онлайн ойнау</string>
     <string name="account_hint">Никнейм: 3–24 әріп, сан, астыңғы сызық немесе дефис; құпия сөз: 8–72 таңба.</string>
     <string name="account_working">Күте тұрыңыз…</string>
@@ -233,6 +241,17 @@
     <string name="error_rate_limited">Тым көп сұрау. Бір минут күтіңіз.</string>
     <string name="error_internal">Сервер қатесі. Кейінірек көріңіз.</string>
     <string name="error_unknown">Бірдеңе дұрыс болмады.</string>
+    <string name="reset_title">Құпиясөзді қалпына келтіру</string>
+    <string name="reset_hint">Тіркелу кезінде көрсеткен лақап атыңыз бен мекенжайды жазыңыз. Код осы мекенжайға келеді.</string>
+    <string name="reset_request">Кодты жіберу</string>
+    <string name="reset_code">Хаттағы код</string>
+    <string name="reset_new_password">Жаңа құпиясөз</string>
+    <string name="reset_password_repeat">Жаңа құпиясөзді қайталаңыз</string>
+    <string name="reset_confirm">Құпиясөзді қалпына келтіру</string>
+    <string name="reset_done">Құпиясөз жаңартылды. Енді жаңа құпиясөзбен кіріңіз.</string>
+    <string name="reset_sent">Лақап аты мен мекенжай сәйкес келсе, код %1$s мекенжайына жіберілді.</string>
+    <string name="error_email_taken">Бұл email басқа тіркелгіде қолданылуда.</string>
+    <string name="error_code_invalid">Код қате немесе мерзімі өтті. Жаңасын сұраңыз.</string>
 
     <!-- Ойын ішіндегі панельдер: тақта үстіндегі сұрақ және екі жауап. -->
     <string name="yes">Иә</string>

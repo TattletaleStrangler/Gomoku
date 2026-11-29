@@ -113,6 +113,14 @@
     <string name="account_signed_in_as">Angemeldet als %1$s</string>
     <string name="account_rating">Wertung: %1$d</string>
     <string name="account_stats">Siege %1$d · Niederlagen %2$d · Remis %3$d</string>
+    <string name="account_email">E-Mail</string>
+    <string name="account_email_save">E-Mail speichern</string>
+    <string name="account_email_sent">Ein Bestätigungscode wurde an %1$s gesendet</string>
+    <string name="account_email_confirmed">E-Mail bestätigt: %1$s</string>
+    <string name="account_email_confirm">Bestätigen</string>
+    <string name="account_current_password">Aktuelles Passwort</string>
+    <string name="account_email_password_note">Das aktuelle Passwort eingeben, um die E-Mail zu ändern: die Zurücksetzungs-Codes gehen an diese Adresse.</string>
+    <string name="account_forgot_password">Passwort vergessen?</string>
     <string name="account_play">Online spielen</string>
     <string name="account_hint">Ein Nickname aus 3–24 Buchstaben, Ziffern, Unterstrich oder Bindestrich; ein Passwort aus 8–72 Zeichen.</string>
     <string name="account_working">Bitte warten…</string>
@@ -240,6 +248,17 @@
     <string name="error_rate_limited">Zu viele Anfragen. Warte eine Minute.</string>
     <string name="error_internal">Serverfehler. Versuche es später erneut.</string>
     <string name="error_unknown">Etwas ist schiefgelaufen.</string>
+    <string name="reset_title">Passwort zurücksetzen</string>
+    <string name="reset_hint">Nicknamen und registrierte Adresse eingeben: der Code geht an diese Adresse.</string>
+    <string name="reset_request">Code senden</string>
+    <string name="reset_code">Code aus der E-Mail</string>
+    <string name="reset_new_password">Neues Passwort</string>
+    <string name="reset_password_repeat">Neues Passwort wiederholen</string>
+    <string name="reset_confirm">Passwort zurücksetzen</string>
+    <string name="reset_done">Das Passwort ist aktualisiert. Melden Sie sich damit an.</string>
+    <string name="reset_sent">Wenn Nickname und Adresse stimmen, ist der Code unterwegs nach %1$s.</string>
+    <string name="error_email_taken">Diese E-Mail wird bereits von einem anderen Konto verwendet.</string>
+    <string name="error_code_invalid">Der Code ist falsch oder abgelaufen. Fordern Sie einen neuen an.</string>
 
     <!-- In-game overlays -->
     <string name="yes">Ja</string>

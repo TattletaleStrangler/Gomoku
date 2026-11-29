@@ -111,6 +111,14 @@
     <string name="account_signed_in_as">Ви увійшли як %1$s</string>
     <string name="account_rating">Рейтинг: %1$d</string>
     <string name="account_stats">Перемоги %1$d · поразки %2$d · нічиї %3$d</string>
+    <string name="account_email">Email</string>
+    <string name="account_email_save">Зберегти email</string>
+    <string name="account_email_sent">Код підтвердження надіслано на %1$s</string>
+    <string name="account_email_confirmed">Email підтверджено: %1$s</string>
+    <string name="account_email_confirm">Підтвердити</string>
+    <string name="account_current_password">Поточний пароль</string>
+    <string name="account_email_password_note">Введіть поточний пароль, щоб змінити email: на цю адресу приходять коди скидання.</string>
+    <string name="account_forgot_password">Забули пароль?</string>
     <string name="account_play">Грати онлайн</string>
     <string name="account_hint">Нікнейм: 3–24 літери, цифри, підкреслення або дефіс; пароль: 8–72 символи.</string>
     <string name="account_working">Зачекайте…</string>
@@ -238,6 +246,17 @@
     <string name="error_rate_limited">Забагато запитів. Зачекайте хвилину.</string>
     <string name="error_internal">Помилка сервера. Спробуйте пізніше.</string>
     <string name="error_unknown">Щось пішло не так.</string>
+    <string name="reset_title">Скидання пароля</string>
+    <string name="reset_hint">Вкажіть нік і адресу, вказану при реєстрації. Код прийде на цю адресу.</string>
+    <string name="reset_request">Надіслати код</string>
+    <string name="reset_code">Код із листа</string>
+    <string name="reset_new_password">Новий пароль</string>
+    <string name="reset_password_repeat">Повторіть новий пароль</string>
+    <string name="reset_confirm">Скинути пароль</string>
+    <string name="reset_done">Пароль оновлено. Тепер увійдіть із новим паролем.</string>
+    <string name="reset_sent">Якщо нік і адреса збігаються, код уже надіслано на %1$s.</string>
+    <string name="error_email_taken">Цей email уже використовується іншим акаунтом.</string>
+    <string name="error_code_invalid">Код невірний або застарів. Запросіть новий.</string>
 
     <!-- In-game overlays -->
     <string name="yes">Так</string>

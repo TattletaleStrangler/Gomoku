@@ -44,6 +44,16 @@
             android:maxLines="2"
             android:textSize="12sp" />
 
+        <!-- Who is signed in; hidden while nobody is (the icon is in the right column). -->
+        <TextView
+            android:id="@+id/tvNickname"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
         <TextView
             android:id="@+id/tvStatus"
             android:layout_width="match_parent"
@@ -76,12 +86,21 @@
         android:paddingEnd="8dp"
         android:paddingBottom="8dp">
 
-        <!-- Each icon takes a quarter of the column, so the row fits any width. -->
+        <!-- Each icon takes an equal share of the column, so the row fits any width. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnProfile"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/account_title"
+                android:src="@drawable/ic_account" />
 
             <ImageButton
                 android:id="@+id/btnOnline"

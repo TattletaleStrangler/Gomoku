@@ -105,6 +105,14 @@
     <string name="account_signed_in_as">Kirjautuneena nimellä %1$s</string>
     <string name="account_rating">Vahvuusluku: %1$d</string>
     <string name="account_stats">Voitot %1$d · häviöt %2$d · tasapelit %3$d</string>
+    <string name="account_email">Sähköposti</string>
+    <string name="account_email_save">Tallenna sähköposti</string>
+    <string name="account_email_sent">Vahvistuskoodi lähetettiin osoitteeseen %1$s</string>
+    <string name="account_email_confirmed">Sähköposti vahvistettu: %1$s</string>
+    <string name="account_email_confirm">Vahvista</string>
+    <string name="account_current_password">Nykyinen salasana</string>
+    <string name="account_email_password_note">Syötä nykyinen salasana vaihtaaksesi sähköpostin: palautuskoodit lähetetään tähän osoitteeseen.</string>
+    <string name="account_forgot_password">Unohditko salasanan?</string>
     <string name="account_play">Pelaa verkossa</string>
     <string name="account_hint">Nimimerkki: 3–24 kirjainta, numeroa, alaviivaa tai yhdysmerkkiä; salasana: 8–72 merkkiä.</string>
     <string name="account_working">Odota hetki…</string>
@@ -233,6 +241,17 @@
     <string name="error_rate_limited">Liian monta pyyntöä. Odota minuutti.</string>
     <string name="error_internal">Palvelinvirhe. Yritä myöhemmin uudelleen.</string>
     <string name="error_unknown">Jokin meni pieleen.</string>
+    <string name="reset_title">Salasanan palautus</string>
+    <string name="reset_hint">Anna nimimerkki ja rekisteröity osoite: koodi lähetetään tähän osoitteeseen.</string>
+    <string name="reset_request">Lähetä koodi</string>
+    <string name="reset_code">Viestin koodi</string>
+    <string name="reset_new_password">Uusi salasana</string>
+    <string name="reset_password_repeat">Toista uusi salasana</string>
+    <string name="reset_confirm">Palauta salasana</string>
+    <string name="reset_done">Salasana on päivitetty. Kirjaudu sillä sisään.</string>
+    <string name="reset_sent">Jos nimimerkki ja osoite täsmäävät, koodi on matkalla osoitteeseen %1$s.</string>
+    <string name="error_email_taken">Tämä sähköposti on jo toisen tilin käytössä.</string>
+    <string name="error_code_invalid">Koodi on väärä tai vanhentunut. Pyydä uusi.</string>
 
     <!-- Pelin sisäiset paneelit: kysymys laudan päällä ja kaksi vastausta. -->
     <string name="yes">Kyllä</string>

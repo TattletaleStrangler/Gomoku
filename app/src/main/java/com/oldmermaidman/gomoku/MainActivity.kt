@@ -92,6 +92,9 @@ class MainActivity : AppCompatActivity() {
         binding.btnResign.setOnClickListener { viewModel.resign() }
         binding.btnTheme.setOnClickListener { viewModel.cycleTheme() }
         binding.btnOnline.setOnClickListener { openOnline() }
+        // The profile is reachable from the main window, not only through the online
+        // section: the account screen opens with its sign-in or profile form.
+        binding.btnProfile.setOnClickListener { startActivity(AccountActivity.intent(this)) }
         binding.btnHistory.setOnClickListener {
             historyLauncher.launch(HistoryActivity.intent(this, viewModel.game))
         }
@@ -137,6 +140,16 @@ class MainActivity : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         viewModel.onScreenStarted()
+        // Signing in or out on the account screen changes only the session, so the
+        // name in the header is refreshed here, on every return to the game.
+        updateNickname()
+    }
+
+    /** The signed-in name next to the profile icon; hidden while nobody is signed in. */
+    private fun updateNickname() {
+        val nickname = (application as GomokuApp).net.tokens.session()?.nickname
+        binding.tvNickname.text = nickname
+        binding.tvNickname.visibility = if (nickname.isNullOrEmpty()) View.GONE else View.VISIBLE
     }
 
     /**
@@ -212,6 +225,10 @@ class MainActivity : AppCompatActivity() {
         binding.btnHistory.imageTintList = tint
         binding.btnTheme.imageTintList = tint
         binding.btnSettings.imageTintList = tint
+        binding.btnProfile.imageTintList = tint
+        // The name is a label, not a control: it takes the accent so it reads as
+        // "who is playing" rather than as another heading.
+        binding.tvNickname.setTextColor(theme.accent)
 
         styleButtons(theme)
     }

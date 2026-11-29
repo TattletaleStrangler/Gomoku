@@ -156,6 +156,95 @@ class ApiClientTest {
         }
     }
 
+    // ---- email and password reset (server V11) ------------------------------
+
+    @Test
+    fun savingAnEmailSendsTheAddressAndThePassword() = runBlocking {
+        tokens.save(Session("a", "r", Long.MAX_VALUE, "u", "ann"))
+        server.enqueue(
+            MockResponse().setBody(
+                """{"id":"u","nickname":"ann","stats":{},"pendingEmail":"owner@example.com"}"""
+            )
+        )
+
+        val profile = client.saveEmail("owner@example.com", "password-123")
+
+        assertEquals("owner@example.com", profile.pendingEmail)
+        assertNull(profile.email)
+        val request = server.takeRequest()
+        assertEquals("/api/v1/me/email", request.path)
+        val body = request.body.readUtf8()
+        assertTrue(body.contains("\"email\":\"owner@example.com\""))
+        assertTrue(body.contains("\"password\":\"password-123\""))
+    }
+
+    @Test
+    fun confirmingTheEmailPostsTheSixDigits() = runBlocking {
+        tokens.save(Session("a", "r", Long.MAX_VALUE, "u", "ann"))
+        server.enqueue(
+            MockResponse().setBody(
+                """{"id":"u","nickname":"ann","stats":{},"email":"owner@example.com"}"""
+            )
+        )
+
+        val profile = client.confirmEmail("482912")
+
+        assertEquals("owner@example.com", profile.email)
+        assertNull(profile.pendingEmail)
+        val request = server.takeRequest()
+        assertEquals("/api/v1/me/email/confirm", request.path)
+        assertEquals("""{"code":"482912"}""", request.body.readUtf8())
+    }
+
+    @Test
+    fun thePasswordResetCallsAreOpenAndCarryTheirBodies() = runBlocking {
+        server.enqueue(MockResponse().setResponseCode(204))
+        client.requestPasswordReset("ann", "owner@example.com")
+
+        var request = server.takeRequest()
+        assertEquals("/api/v1/auth/password-reset/request", request.path)
+        assertNull("an open call carries no token", request.getHeader("Authorization"))
+        assertEquals(
+            """{"nickname":"ann","email":"owner@example.com"}""",
+            request.body.readUtf8(),
+        )
+
+        server.enqueue(MockResponse().setResponseCode(204))
+        client.confirmPasswordReset("ann", "482912", "new-password-456")
+
+        request = server.takeRequest()
+        assertEquals("/api/v1/auth/password-reset/confirm", request.path)
+        assertNull(request.getHeader("Authorization"))
+        assertEquals(
+            """{"nickname":"ann","code":"482912","newPassword":"new-password-456"}""",
+            request.body.readUtf8(),
+        )
+    }
+
+    @Test
+    fun theNewErrorCodesAreMapped() = runBlocking {
+        tokens.save(Session("a", "r", Long.MAX_VALUE, "u", "ann"))
+        server.enqueue(
+            MockResponse().setResponseCode(409).setBody("""{"code":"EMAIL_TAKEN"}""")
+        )
+        try {
+            client.saveEmail("taken@example.com", "password-123")
+            fail("expected ApiException")
+        } catch (e: ApiException) {
+            assertEquals(ApiError.EMAIL_TAKEN, e.error)
+        }
+
+        server.enqueue(
+            MockResponse().setResponseCode(400).setBody("""{"code":"CODE_INVALID"}""")
+        )
+        try {
+            client.confirmEmail("000000")
+            fail("expected ApiException")
+        } catch (e: ApiException) {
+            assertEquals(ApiError.CODE_INVALID, e.error)
+        }
+    }
+
     private companion object {
         const val SNAPSHOT = """
             {

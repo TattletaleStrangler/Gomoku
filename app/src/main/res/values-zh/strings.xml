@@ -112,6 +112,14 @@
     <string name="account_signed_in_as">已登录为 %1$s</string>
     <string name="account_rating">等级分：%1$d</string>
     <string name="account_stats">胜 %1$d · 负 %2$d · 和 %3$d</string>
+    <string name="account_email">邮箱</string>
+    <string name="account_email_save">保存邮箱</string>
+    <string name="account_email_sent">确认码已发送至 %1$s</string>
+    <string name="account_email_confirmed">邮箱已确认：%1$s</string>
+    <string name="account_email_confirm">确认</string>
+    <string name="account_current_password">当前密码</string>
+    <string name="account_email_password_note">输入当前密码以更换邮箱：重置码将发送到该地址。</string>
+    <string name="account_forgot_password">忘记密码？</string>
     <string name="account_play">联网对局</string>
     <string name="account_hint">昵称由 3–24 个字母、数字、下划线或连字符组成；密码 8–72 个字符。</string>
     <string name="account_working">请稍候…</string>
@@ -239,6 +247,17 @@
     <string name="error_rate_limited">请求过多，请等一分钟。</string>
     <string name="error_internal">服务器错误，请稍后再试。</string>
     <string name="error_unknown">出了点问题。</string>
+    <string name="reset_title">重置密码</string>
+    <string name="reset_hint">输入注册时的昵称和邮箱：验证码将发送到该地址。</string>
+    <string name="reset_request">发送验证码</string>
+    <string name="reset_code">邮件中的验证码</string>
+    <string name="reset_new_password">新密码</string>
+    <string name="reset_password_repeat">重复新密码</string>
+    <string name="reset_confirm">重置密码</string>
+    <string name="reset_done">密码已更新，请用新密码登录。</string>
+    <string name="reset_sent">如果昵称和邮箱匹配，验证码已发送至 %1$s。</string>
+    <string name="error_email_taken">该邮箱已被其他账号使用。</string>
+    <string name="error_code_invalid">验证码错误或已过期，请重新获取。</string>
 
     <!-- In-game overlays -->
     <string name="yes">是</string>

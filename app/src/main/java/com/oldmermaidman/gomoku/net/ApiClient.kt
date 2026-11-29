@@ -2,11 +2,13 @@ package com.oldmermaidman.gomoku.net
 
 import android.util.Log
 import com.oldmermaidman.gomoku.net.dto.BlockedPlayerDto
+import com.oldmermaidman.gomoku.net.dto.ConfirmCodeRequest
 import com.oldmermaidman.gomoku.net.dto.CreateGameRequest
 import com.oldmermaidman.gomoku.net.dto.CredentialsRequest
 import com.oldmermaidman.gomoku.net.dto.CrashReportRequest
 import com.oldmermaidman.gomoku.net.dto.DeleteAccountRequest
 import com.oldmermaidman.gomoku.net.dto.DrawDecisionRequest
+import com.oldmermaidman.gomoku.net.dto.EmailRequest
 import com.oldmermaidman.gomoku.net.dto.ErrorDto
 import com.oldmermaidman.gomoku.net.dto.GameHistoryDto
 import com.oldmermaidman.gomoku.net.dto.GameSnapshotDto
@@ -14,6 +16,8 @@ import com.oldmermaidman.gomoku.net.dto.JoinGameRequest
 import com.oldmermaidman.gomoku.net.dto.LeaderboardRowDto
 import com.oldmermaidman.gomoku.net.dto.LobbyGameDto
 import com.oldmermaidman.gomoku.net.dto.MoveRequest
+import com.oldmermaidman.gomoku.net.dto.PasswordResetConfirmRequest
+import com.oldmermaidman.gomoku.net.dto.PasswordResetRequest
 import com.oldmermaidman.gomoku.net.dto.ProfileDto
 import com.oldmermaidman.gomoku.net.dto.QuickGameRequest
 import com.oldmermaidman.gomoku.net.dto.RematchDecisionRequest
@@ -119,6 +123,42 @@ class ApiClient(
 
     /** The signed-in player's profile and record. */
     suspend fun profile(): ProfileDto = decode(call("GET", url("me")))
+
+    /**
+     * Starts saving an email on the profile: the password proves the session is yours
+     * and a code goes to the address. Nothing is stored until [confirmEmail].
+     */
+    suspend fun saveEmail(email: String, password: String): ProfileDto = decode(
+        call("POST", url("me/email"), json.encodeToString(EmailRequest(email, password))),
+    )
+
+    /** Confirms the pending address with the six digits from the letter. */
+    suspend fun confirmEmail(code: String): ProfileDto = decode(
+        call("POST", url("me/email/confirm"), json.encodeToString(ConfirmCodeRequest(code))),
+    )
+
+    /**
+     * Asks for a password reset code. Open — the player is signed out by definition —
+     * and always answered the same way, so it reveals nothing about the account.
+     */
+    suspend fun requestPasswordReset(nickname: String, email: String) {
+        call(
+            "POST",
+            url("auth/password-reset/request"),
+            json.encodeToString(PasswordResetRequest(nickname, email)),
+            authorized = false,
+        )
+    }
+
+    /** Replaces the password with the code from the letter; every session ends. */
+    suspend fun confirmPasswordReset(nickname: String, code: String, newPassword: String) {
+        call(
+            "POST",
+            url("auth/password-reset/confirm"),
+            json.encodeToString(PasswordResetConfirmRequest(nickname, code, newPassword)),
+            authorized = false,
+        )
+    }
 
     /** The top players by rating. */
     suspend fun leaderboard(limit: Int = 50): List<LeaderboardRowDto> = decode(

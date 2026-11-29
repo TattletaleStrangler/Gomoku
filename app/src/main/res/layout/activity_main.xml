@@ -49,7 +49,26 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:textSize="12sp" />
+
+            <!-- Who is signed in; hidden while nobody is. Tapping the icon opens the
+                 profile, so the account is reachable from here, not only online. -->
+            <TextView
+                android:id="@+id/tvNickname"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textSize="12sp"
+                android:visibility="gone" />
         </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnProfile"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/account_title"
+            android:src="@drawable/ic_account" />
 
         <ImageButton
             android:id="@+id/btnOnline"

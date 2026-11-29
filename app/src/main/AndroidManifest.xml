@@ -47,6 +47,14 @@
             android:label="@string/settings_title"
             android:parentActivityName=".MainActivity" />
 
+        <!-- The way back into an account whose password is forgotten; opened from the
+             sign-in form of the account screen. -->
+        <activity
+            android:name=".ui.PasswordResetActivity"
+            android:exported="false"
+            android:label="@string/reset_title"
+            android:parentActivityName=".ui.AccountActivity" />
+
         <!-- Statistics is a screen of its own, opened from the settings. -->
         <activity
             android:name=".ui.StatsActivity"

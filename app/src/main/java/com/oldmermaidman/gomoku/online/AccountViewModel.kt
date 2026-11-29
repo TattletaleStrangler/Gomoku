@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.oldmermaidman.gomoku.GomokuApp
 import com.oldmermaidman.gomoku.R
 import com.oldmermaidman.gomoku.net.ApiException
+import com.oldmermaidman.gomoku.net.dto.ProfileDto
 import com.oldmermaidman.gomoku.net.dto.StatsDto
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -20,6 +21,10 @@ data class AccountUi(
     /** Elo of ranked (quick-play) games. */
     val rating: Int = 1200,
     val stats: StatsDto = StatsDto(),
+    /** The confirmed address a password reset goes to; null when there is none. */
+    val email: String? = null,
+    /** The address waiting for its confirmation code — the code field is shown for it. */
+    val pendingEmail: String? = null,
     val busy: Boolean = false,
     val error: String? = null,
 )
@@ -87,6 +92,54 @@ class AccountViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /**
+     * Starts saving an email: the current password proves the session is the player's,
+     * and a code goes to the address. The screen shows the code field after this —
+     * nothing is stored until [confirmEmail] sends the code back.
+     */
+    fun saveEmail(rawEmail: String, password: String) {
+        if (ui.busy) return
+        val email = rawEmail.trim()
+        if (!AccountRules.email(email) || password.isEmpty()) {
+            ui = ui.copy(error = context.getString(R.string.error_validation))
+            publish()
+            return
+        }
+        ui = ui.copy(busy = true, error = null)
+        publish()
+        viewModelScope.launch {
+            try {
+                val profile = withContext(Dispatchers.IO) { net.api.saveEmail(email, password) }
+                applyProfile(profile)
+            } catch (e: ApiException) {
+                ui = ui.copy(busy = false, error = message(e))
+                publish()
+            }
+        }
+    }
+
+    /** Sends the six digits back; the address then becomes the confirmed one. */
+    fun confirmEmail(rawCode: String) {
+        if (ui.busy) return
+        val code = rawCode.trim()
+        if (!AccountRules.code(code)) {
+            ui = ui.copy(error = context.getString(R.string.error_validation))
+            publish()
+            return
+        }
+        ui = ui.copy(busy = true, error = null)
+        publish()
+        viewModelScope.launch {
+            try {
+                val profile = withContext(Dispatchers.IO) { net.api.confirmEmail(code) }
+                applyProfile(profile)
+            } catch (e: ApiException) {
+                ui = ui.copy(busy = false, error = message(e))
+                publish()
+            }
+        }
+    }
+
     /** Re-reads the profile and the record, for example after returning to the screen. */
     fun refreshProfile() {
         if (!net.tokens.hasSession() || ui.busy) return
@@ -104,7 +157,7 @@ class AccountViewModel(app: Application) : AndroidViewModel(app) {
     private fun authenticate(rawNickname: String, password: String, register: Boolean) {
         if (ui.busy) return
         val nickname = rawNickname.trim()
-        if (!validNickname(nickname) || !validPassword(password)) {
+        if (!AccountRules.nickname(nickname) || !AccountRules.password(password)) {
             ui = ui.copy(error = context.getString(R.string.error_validation))
             publish()
             return
@@ -138,14 +191,7 @@ class AccountViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun loadProfile() {
         try {
             val profile = withContext(Dispatchers.IO) { net.api.profile() }
-            ui = ui.copy(
-                signedIn = true,
-                nickname = profile.nickname,
-                rating = profile.rating,
-                stats = profile.stats,
-                busy = false,
-                error = null,
-            )
+            applyProfile(profile)
         } catch (e: ApiException) {
             if (e.isAuthFailure) {
                 net.tokens.clear()
@@ -153,14 +199,24 @@ class AccountViewModel(app: Application) : AndroidViewModel(app) {
             } else {
                 ui = ui.copy(busy = false, error = message(e))
             }
+            publish()
         }
-        publish()
     }
 
-    private fun validNickname(value: String): Boolean =
-        value.matches(Regex("^[A-Za-z0-9_-]{3,24}$"))
-
-    private fun validPassword(value: String): Boolean = value.length in 8..72
+    /** The server's view of the account is the one the screen shows. */
+    private fun applyProfile(profile: ProfileDto) {
+        ui = ui.copy(
+            signedIn = true,
+            nickname = profile.nickname,
+            rating = profile.rating,
+            stats = profile.stats,
+            email = profile.email,
+            pendingEmail = profile.pendingEmail,
+            busy = false,
+            error = null,
+        )
+        publish()
+    }
 
     private fun message(e: ApiException): String = context.getString(e.error.messageRes)
 

@@ -106,6 +106,14 @@
     <string name="account_signed_in_as">%1$s के रूप में साइन इन</string>
     <string name="account_rating">रेटिंग: %1$d</string>
     <string name="account_stats">जीत %1$d · हार %2$d · ड्रॉ %3$d</string>
+    <string name="account_email">ईमेल</string>
+    <string name="account_email_save">ईमेल सहेजें</string>
+    <string name="account_email_sent">%1$s पर पुष्टिकरण कोड भेजा गया</string>
+    <string name="account_email_confirmed">ईमेल पुष्टि हुआ: %1$s</string>
+    <string name="account_email_confirm">पुष्टि करें</string>
+    <string name="account_current_password">वर्तमान पासवर्ड</string>
+    <string name="account_email_password_note">ईमेल बदलने के लिए वर्तमान पासवर्ड दर्ज करें: रीसेट कोड इसी पते पर जाते हैं।</string>
+    <string name="account_forgot_password">पासवर्ड भूल गए?</string>
     <string name="account_play">ऑनलाइन खेलें</string>
     <string name="account_hint">निकनेम 3–24 अक्षर, अंक, अंडरस्कोर या हाइफ़न; पासवर्ड 8–72 वर्ण।</string>
     <string name="account_working">कृपया प्रतीक्षा करें…</string>
@@ -233,6 +241,17 @@
     <string name="error_rate_limited">बहुत अधिक अनुरोध। एक मिनट प्रतीक्षा करें।</string>
     <string name="error_internal">सर्वर त्रुटि। बाद में कोशिश करें।</string>
     <string name="error_unknown">कुछ गड़बड़ हो गई।</string>
+    <string name="reset_title">पासवर्ड रीसेट</string>
+    <string name="reset_hint">पंजीकरण का उपनाम और पता दर्ज करें: कोड इसी पते पर जाएगा।</string>
+    <string name="reset_request">कोड भेजें</string>
+    <string name="reset_code">पत्र का कोड</string>
+    <string name="reset_new_password">नया पासवर्ड</string>
+    <string name="reset_password_repeat">नया पासवर्ड दोबारा दर्ज करें</string>
+    <string name="reset_confirm">पासवर्ड रीसेट करें</string>
+    <string name="reset_done">पासवर्ड अपडेट हो गया। अब नए पासवर्ड से साइन इन करें।</string>
+    <string name="reset_sent">यदि उपनाम और पता मेल खाते हैं, तो कोड %1$s पर भेज दिया गया है।</string>
+    <string name="error_email_taken">यह ईमेल पहले से ही दूसरे खाते में उपयोग हो रहा है।</string>
+    <string name="error_code_invalid">कोड गलत या समाप्त हो गया है। नया मांगें।</string>
 
     <string name="yes">हाँ</string>
     <string name="no">नहीं</string>

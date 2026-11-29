@@ -111,6 +111,14 @@
     <string name="account_signed_in_as">%1$s としてサインイン中</string>
     <string name="account_rating">レーティング: %1$d</string>
     <string name="account_stats">勝ち %1$d · 負け %2$d · 引き分け %3$d</string>
+    <string name="account_email">メール</string>
+    <string name="account_email_save">メールを保存</string>
+    <string name="account_email_sent">確認コードを %1$s に送信しました</string>
+    <string name="account_email_confirmed">メール確認済み：%1$s</string>
+    <string name="account_email_confirm">確認</string>
+    <string name="account_current_password">現在のパスワード</string>
+    <string name="account_email_password_note">メールを変更するには現在のパスワードを入力してください。リセットコードはこのアドレスに届きます。</string>
+    <string name="account_forgot_password">パスワードをお忘れですか？</string>
     <string name="account_play">オンラインで対局</string>
     <string name="account_hint">ニックネームは3〜24文字の英数字・アンダースコア・ハイフン、パスワードは8〜72文字です。</string>
     <string name="account_working">お待ちください…</string>
@@ -238,6 +246,17 @@
     <string name="error_rate_limited">リクエストが多すぎます。1分待ってください。</string>
     <string name="error_internal">サーバーエラーです。しばらくしてからお試しください。</string>
     <string name="error_unknown">問題が発生しました。</string>
+    <string name="reset_title">パスワードのリセット</string>
+    <string name="reset_hint">登録したニックネームとアドレスを入力してください。コードはこのアドレスに届きます。</string>
+    <string name="reset_request">コードを送信</string>
+    <string name="reset_code">メールのコード</string>
+    <string name="reset_new_password">新しいパスワード</string>
+    <string name="reset_password_repeat">新しいパスワードを再入力</string>
+    <string name="reset_confirm">パスワードをリセット</string>
+    <string name="reset_done">パスワードを更新しました。新しいパスワードでログインしてください。</string>
+    <string name="reset_sent">ニックネームとアドレスが一致すれば、コードは %1$s に送信されています。</string>
+    <string name="error_email_taken">このメールアドレスは既に別のアカウントで使用されています。</string>
+    <string name="error_code_invalid">コードが正しくないか期限切れです。新しく取得してください。</string>
 
     <!-- In-game overlays -->
     <string name="yes">はい</string>
