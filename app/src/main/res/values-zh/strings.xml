@@ -46,7 +46,6 @@
 
     <!-- Statistics -->
     <string name="stats_title">统计</string>
-    <string name="stats_level">级别</string>
     <string name="stats_wins">胜</string>
     <string name="stats_losses">负</string>
     <string name="stats_draws">和</string>

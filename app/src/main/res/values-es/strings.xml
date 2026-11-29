@@ -46,7 +46,6 @@
 
     <!-- Statistics table -->
     <string name="stats_title">Estadísticas</string>
-    <string name="stats_level">Nivel</string>
     <string name="stats_wins">Victorias</string>
     <string name="stats_losses">Derrotas</string>
     <string name="stats_draws">Empates</string>

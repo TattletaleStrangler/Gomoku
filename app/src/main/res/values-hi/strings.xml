@@ -44,7 +44,6 @@
 
     <!-- Statistics table: cumulative, per difficulty level, stored between launches -->
     <string name="stats_title">आँकड़े</string>
-    <string name="stats_level">स्तर</string>
     <string name="stats_wins">जीत</string>
     <string name="stats_losses">हार</string>
     <string name="stats_draws">ड्रॉ</string>

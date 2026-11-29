@@ -45,7 +45,6 @@
 
     <!-- Statistics -->
     <string name="stats_title">戦績</string>
-    <string name="stats_level">レベル</string>
     <string name="stats_wins">勝ち</string>
     <string name="stats_losses">負け</string>
     <string name="stats_draws">引き分け</string>

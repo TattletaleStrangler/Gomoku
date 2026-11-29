@@ -46,7 +46,6 @@
 
     <!-- Statistics table: cumulative, per difficulty level, stored between launches -->
     <string name="stats_title">Статыстыка</string>
-    <string name="stats_level">Узровень</string>
     <string name="stats_wins">Перамогі</string>
     <string name="stats_losses">Паражэнні</string>
     <string name="stats_draws">Нічыі</string>

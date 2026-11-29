@@ -46,7 +46,6 @@
 
     <!-- Statistics table -->
     <string name="stats_title">Статистика</string>
-    <string name="stats_level">Рівень</string>
     <string name="stats_wins">Перемоги</string>
     <string name="stats_losses">Поразки</string>
     <string name="stats_draws">Нічиї</string>

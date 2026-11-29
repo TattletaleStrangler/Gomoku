@@ -43,7 +43,6 @@
     <string name="mode_timing">%1$s — %2$d мин + %3$d с</string>
 
     <string name="stats_title">Статистика</string>
-    <string name="stats_level">Деңгей</string>
     <string name="stats_wins">Жеңістер</string>
     <string name="stats_losses">Жеңілістер</string>
     <string name="stats_draws">Тең ойындар</string>

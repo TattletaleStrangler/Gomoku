@@ -69,7 +69,6 @@
 
     <!-- Statistics table: cumulative, per difficulty level, stored between launches -->
     <string name="stats_title">Statistics</string>
-    <string name="stats_level">Level</string>
     <string name="stats_wins">Wins</string>
     <string name="stats_losses">Losses</string>
     <string name="stats_draws">Draws</string>

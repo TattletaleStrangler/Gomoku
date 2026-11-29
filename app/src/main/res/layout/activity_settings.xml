@@ -217,8 +217,11 @@
             </RadioGroup>
 
             <!--
-                Statistics: level, wins, losses, draws. A table has room to breathe
-                here, unlike the cramped line that used to sit in a dialog.
+                Statistics: three equal columns (wins, losses, draws), headers and
+                numbers centred in their own column, and the level name on a line of
+                its own above its numbers. Equal columns come from layout_weight, so
+                the headers can never run into each other the way they did when the
+                table had a fourth, level, column with right-aligned numbers.
             -->
             <TextView
                 android:layout_width="wrap_content"
@@ -227,104 +230,102 @@
                 android:text="@string/stats_title"
                 android:textStyle="bold" />
 
-            <TableLayout
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:stretchColumns="*">
+                android:orientation="horizontal">
 
-                <TableRow>
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:text="@string/stats_wins"
+                    android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:paddingStart="4dp"
-                        android:paddingEnd="4dp"
-                        android:paddingBottom="4dp"
-                        android:text="@string/stats_level"
-                        android:textStyle="bold" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:text="@string/stats_losses"
+                    android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="end"
-                        android:paddingBottom="4dp"
-                        android:text="@string/stats_wins"
-                        android:textStyle="bold" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:text="@string/stats_draws"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="end"
-                        android:paddingBottom="4dp"
-                        android:text="@string/stats_losses"
-                        android:textStyle="bold" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/level_normal" />
 
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="end"
-                        android:paddingBottom="4dp"
-                        android:text="@string/stats_draws"
-                        android:textStyle="bold" />
-                </TableRow>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
 
-                <TableRow>
+                <TextView
+                    android:id="@+id/tvNormalWins"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal" />
 
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:paddingStart="4dp"
-                        android:paddingEnd="4dp"
-                        android:text="@string/level_normal" />
+                <TextView
+                    android:id="@+id/tvNormalLosses"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal" />
 
-                    <TextView
-                        android:id="@+id/tvNormalWins"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="end" />
+                <TextView
+                    android:id="@+id/tvNormalDraws"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal" />
+            </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/tvNormalLosses"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="end" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/level_strong" />
 
-                    <TextView
-                        android:id="@+id/tvNormalDraws"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="end" />
-                </TableRow>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
 
-                <TableRow>
+                <TextView
+                    android:id="@+id/tvHardWins"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal" />
 
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:paddingStart="4dp"
-                        android:paddingEnd="4dp"
-                        android:text="@string/level_strong" />
+                <TextView
+                    android:id="@+id/tvHardLosses"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal" />
 
-                    <TextView
-                        android:id="@+id/tvHardWins"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="end" />
-
-                    <TextView
-                        android:id="@+id/tvHardLosses"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="end" />
-
-                    <TextView
-                        android:id="@+id/tvHardDraws"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="end" />
-                </TableRow>
-            </TableLayout>
+                <TextView
+                    android:id="@+id/tvHardDraws"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal" />
+            </LinearLayout>
 
             <Button
                 android:id="@+id/btnResetStats"

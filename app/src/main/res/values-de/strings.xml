@@ -46,7 +46,6 @@
 
     <!-- Statistics table -->
     <string name="stats_title">Statistik</string>
-    <string name="stats_level">Stufe</string>
     <string name="stats_wins">Siege</string>
     <string name="stats_losses">Niederlagen</string>
     <string name="stats_draws">Remis</string>

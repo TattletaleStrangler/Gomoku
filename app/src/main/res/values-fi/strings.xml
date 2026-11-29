@@ -43,7 +43,6 @@
     <string name="mode_timing">%1$s — %2$d min + %3$d s</string>
 
     <string name="stats_title">Tilastot</string>
-    <string name="stats_level">Taso</string>
     <string name="stats_wins">Voitot</string>
     <string name="stats_losses">Häviöt</string>
     <string name="stats_draws">Tasapelit</string>
