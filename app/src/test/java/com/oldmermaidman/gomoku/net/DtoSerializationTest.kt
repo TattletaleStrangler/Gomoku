@@ -33,7 +33,7 @@ class DtoSerializationTest {
         val wire = """
             {
               "gameId": "6f1c",
-              "code": "K7M2QP",
+              "code": "4821",
               "rule": "RENJU",
               "timeControl": "RAPID",
               "status": "ACTIVE",
@@ -66,7 +66,7 @@ class DtoSerializationTest {
     fun aPendingUndoAndAGhostAreDecoded() {
         val wire = """
             {
-              "gameId": "g", "code": "ABC123", "rule": "FREESTYLE", "timeControl": "UNTIMED",
+              "gameId": "g", "code": "0317", "rule": "FREESTYLE", "timeControl": "UNTIMED",
               "status": "ACTIVE", "you": "WHITE", "ply": 3, "turn": "WHITE",
               "moves": [
                 {"ply":1,"x":0,"y":0,"color":"BLACK"},
@@ -114,12 +114,12 @@ class DtoSerializationTest {
             json.encodeToString(CreateGameRequest("FREESTYLE", "UNTIMED")),
         )
         assertEquals(
-            """{"code":"ABC123","color":"WHITE"}""",
-            json.encodeToString(JoinGameRequest("ABC123", "WHITE")),
+            """{"code":"0317","color":"WHITE"}""",
+            json.encodeToString(JoinGameRequest("0317", "WHITE")),
         )
         assertEquals(
-            """{"code":"ABC123"}""",
-            json.encodeToString(JoinGameRequest("ABC123")),
+            """{"code":"0317"}""",
+            json.encodeToString(JoinGameRequest("0317")),
         )
     }
 
@@ -139,10 +139,10 @@ class DtoSerializationTest {
         )
 
         val lobby = json.decodeFromString<List<LobbyGameDto>>(
-            """[{"gameId":"g","code":"ABC123","rule":"RENJU","timeControl":"BLITZ","creatorColor":"ANY","creatorNickname":"ann"}]""",
+            """[{"gameId":"g","code":"0317","rule":"RENJU","timeControl":"BLITZ","creatorColor":"ANY","creatorNickname":"ann"}]""",
         )
         assertEquals(1, lobby.size)
-        assertEquals("ABC123", lobby[0].code)
+        assertEquals("0317", lobby[0].code)
         assertEquals("ann", lobby[0].creatorNickname)
         assertEquals("ANY", lobby[0].creatorColor)
     }
@@ -231,7 +231,7 @@ class DtoSerializationTest {
         val wire = """
             {
               "gameId": "6f1c",
-              "code": "K7M2QP",
+              "code": "4821",
               "rule": "RENJU",
               "timeControl": "RAPID",
               "status": "FINISHED",

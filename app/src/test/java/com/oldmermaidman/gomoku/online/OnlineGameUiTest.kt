@@ -39,7 +39,7 @@ class OnlineGameUiTest {
         drawRemaining: Int = 3,
     ) = GameSnapshotDto(
         gameId = "g",
-        code = "ABC123",
+        code = "0317",
         rule = rule,
         timeControl = "RAPID",
         status = status,

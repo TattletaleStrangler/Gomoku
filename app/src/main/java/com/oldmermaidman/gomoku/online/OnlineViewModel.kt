@@ -150,8 +150,8 @@ class OnlineViewModel(app: Application) : AndroidViewModel(app) {
 
     fun joinRoom(rawCode: String, color: String? = null) {
         if (ui.busy || ui.waiting != null) return
-        val code = rawCode.trim().uppercase()
-        if (!code.matches(Regex("^[A-Z0-9]{6}$"))) {
+        val code = RoomCode.normalize(rawCode)
+        if (!RoomCode.isValid(code)) {
             ui = ui.copy(error = context.getString(R.string.error_validation))
             publish()
             return

@@ -320,6 +320,7 @@
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
+                <!-- The code is four digits, so the numeric keypad opens right here. -->
                 <EditText
                     android:id="@+id/etCode"
                     android:layout_width="match_parent"
@@ -327,8 +328,8 @@
                     android:layout_marginTop="8dp"
                     android:hint="@string/online_code"
                     android:importantForAutofill="no"
-                    android:inputType="textCapCharacters"
-                    android:maxLength="6" />
+                    android:inputType="number"
+                    android:maxLength="4" />
 
                 <TextView
                     android:id="@+id/tvJoinColorTitle"

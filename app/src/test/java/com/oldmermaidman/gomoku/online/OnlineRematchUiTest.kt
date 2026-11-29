@@ -23,7 +23,7 @@ class OnlineRematchUiTest {
         room: String? = null,
     ) = GameSnapshotDto(
         gameId = "g1",
-        code = "K7M2QP",
+        code = "4821",
         rule = "RENJU",
         timeControl = "RAPID",
         status = "FINISHED",

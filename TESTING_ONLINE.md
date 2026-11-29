@@ -91,7 +91,7 @@ Release-сборка ходит на `https://api.gomoku.invalid` — для л�
    главного экрана) → «Регистрация» → никнейм и пароль (от 8 символов).
 2. **Создать комнату.** Правило (свободное или рэндзю), контроль времени
    (без часов, классика, рапид, блиц) и цвет: чёрные (по умолчанию), белые или
-   «любой» — тогда цвет выберет вошедший → «Создать». Появится код из шести
+   «любой» — тогда цвет выберет вошедший → «Создать». Появится код из четырёх цифр
    символов и надпись «Ждём соперника».
 3. **Второй игрок.** На втором устройстве — «Онлайн» → зарегистрируйте второй
    аккаунт → «Войти по коду» → введите код. Можно пожелать цвет: он учитывается,
@@ -165,7 +165,7 @@ $bob = Invoke-RestMethod "$base/auth/register" -Method Post -ContentType "applic
 
 # вход в комнату по коду, который показал телефон
 $game = Invoke-RestMethod "$base/games/join" -Method Post -ContentType "application/json" `
-  -Headers @{ Authorization = "Bearer $($bob.accessToken)" } -Body '{"code":"ABC123"}'
+  -Headers @{ Authorization = "Bearer $($bob.accessToken)" } -Body '{"code":"4821"}'
 
 # ход за белых (ply — номер хода из снимка)
 Invoke-RestMethod "$base/games/$($game.gameId)/moves" -Method Post -ContentType "application/json" `

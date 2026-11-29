@@ -159,7 +159,7 @@ class ApiClientTest {
     private companion object {
         const val SNAPSHOT = """
             {
-              "gameId": "g", "code": "ABC123", "rule": "FREESTYLE", "timeControl": "UNTIMED",
+              "gameId": "g", "code": "0317", "rule": "FREESTYLE", "timeControl": "UNTIMED",
               "status": "ACTIVE", "you": "BLACK", "ply": 12, "turn": "BLACK",
               "moves": [], "clocks": {}, "serverTime": "2026-11-21T03:20:11.482Z",
               "result": "NONE", "finishReason": "NONE", "undoRemaining": 3
