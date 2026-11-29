@@ -131,6 +131,11 @@
     <string name="online_quick">Рейтингтік ойнау</string>
     <string name="online_lobby">Ашық ойындар</string>
     <string name="online_lobby_refresh">Жаңарту</string>
+    <string name="filters_title">Сүзгілер</string>
+    <string name="filter_all">Барлығы</string>
+    <string name="filter_black">Қара</string>
+    <string name="filter_white">Ақ</string>
+    <string name="filter_open">Түссіз</string>
     <string name="online_lobby_empty">Ашық ойын жоқ — бөлме жасаңыз немесе қарсылас табыңыз</string>
     <string name="online_lobby_loading">Жүктелуде…</string>
     <string name="online_rating_delta">рейтинг %1$s%2$d</string>

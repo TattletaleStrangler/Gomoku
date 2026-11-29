@@ -131,6 +131,11 @@
     <string name="online_quick">Pelaa rankingpeliä</string>
     <string name="online_lobby">Avoimet pelit</string>
     <string name="online_lobby_refresh">Päivitä</string>
+    <string name="filters_title">Suodattimet</string>
+    <string name="filter_all">Kaikki</string>
+    <string name="filter_black">Mustat</string>
+    <string name="filter_white">Valkoiset</string>
+    <string name="filter_open">Ilman väriä</string>
     <string name="online_lobby_empty">Ei avoimia pelejä — luo huone tai etsi vastustaja</string>
     <string name="online_lobby_loading">Ladataan…</string>
     <string name="online_rating_delta">vahvuusluku %1$s%2$d</string>

@@ -140,6 +140,11 @@
     <string name="online_quick">Гуляць рэйтынгавую гульню</string>
     <string name="online_lobby">Адкрытыя гульні</string>
     <string name="online_lobby_refresh">Абнавіць</string>
+    <string name="filters_title">Фільтры</string>
+    <string name="filter_all">Усе</string>
+    <string name="filter_black">Чорныя</string>
+    <string name="filter_white">Белыя</string>
+    <string name="filter_open">Без колеру</string>
     <string name="online_lobby_empty">Адкрытых гульняў няма — стварыце пакой або знайдзіце суперніка</string>
     <string name="online_lobby_loading">Загрузка…</string>
     <string name="online_rating_delta">рэйтынг %1$s%2$d</string>

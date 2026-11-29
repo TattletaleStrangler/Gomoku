@@ -106,6 +106,13 @@
             android:label="@string/online_replay_title"
             android:parentActivityName=".ui.OnlineHistoryActivity" />
 
+        <!-- The open-games list with its filters; opened from the room screen. -->
+        <activity
+            android:name=".ui.OnlineLobbyActivity"
+            android:exported="false"
+            android:label="@string/online_lobby"
+            android:parentActivityName=".ui.OnlineActivity" />
+
         <activity
             android:name=".ui.LeaderboardActivity"
             android:exported="false"

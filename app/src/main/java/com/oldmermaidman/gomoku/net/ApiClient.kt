@@ -209,8 +209,21 @@ class ApiClient(
             ),
         )
 
-    /** The open-games list, oldest first. */
-    suspend fun lobby(): List<LobbyGameDto> = decode(call("GET", url("games/lobby")))
+    /**
+     * The open-games list, oldest first; every filter is optional. [color] is the colour
+     * the **creator** took (or `ANY` for the rooms where the joiner still picks).
+     */
+    suspend fun lobby(
+        rule: String? = null,
+        timeControl: String? = null,
+        color: String? = null,
+    ): List<LobbyGameDto> {
+        val builder = url("games/lobby").newBuilder()
+        rule?.let { builder.addQueryParameter("rule", it) }
+        timeControl?.let { builder.addQueryParameter("timeControl", it) }
+        color?.let { builder.addQueryParameter("color", it) }
+        return decode(call("GET", builder.build()))
+    }
 
     /** The caller's finished games, newest first; the moves come from [game]. */
     suspend fun history(limit: Int = 20): List<GameHistoryDto> = decode(

@@ -1,0 +1,212 @@
+package com.oldmermaidman.gomoku.ui
+
+import android.content.Context
+import android.content.Intent
+import android.content.res.ColorStateList
+import android.graphics.drawable.GradientDrawable
+import android.os.Bundle
+import android.view.View
+import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
+import com.oldmermaidman.gomoku.R
+import com.oldmermaidman.gomoku.databinding.ActivityOnlineLobbyBinding
+import com.oldmermaidman.gomoku.databinding.ItemLobbyGameBinding
+import com.oldmermaidman.gomoku.online.LobbyFilters
+import com.oldmermaidman.gomoku.online.LobbyUi
+import com.oldmermaidman.gomoku.online.OnlineLobbyViewModel
+import com.oldmermaidman.gomoku.prefs.AppSettings
+
+/**
+ * The open-games screen with its filter slider (the owner's item 12).
+ *
+ * The bar under the title is the slider: collapsed it carries the title and **only the
+ * filters that were chosen** ("Рендзю · Блиц 3 + 2 · Чёрные"); a tap slides the panel
+ * down over the top of the list, where the filters are set, and «Apply» slides it back
+ * and searches. The panel holds the radios of the last applied filters, so closing it
+ * without applying changes nothing — the search only ever sees what was applied.
+ *
+ * Rows are plain views rather than a RecyclerView, as on the room screen: the server
+ * caps the list at fifty and one player can only ever hold one room.
+ */
+class OnlineLobbyActivity : AppCompatActivity() {
+
+    companion object {
+        fun intent(context: Context): Intent = Intent(context, OnlineLobbyActivity::class.java)
+
+        /** How far the panel drops in and out of sight, in dp. */
+        private const val SLIDE_DP = 12
+
+        private const val ANIMATION_MS = 180L
+    }
+
+    private lateinit var binding: ActivityOnlineLobbyBinding
+    private val viewModel: OnlineLobbyViewModel by viewModels()
+    private var theme: GomokuTheme = Themes.LIGHT
+
+    /** Whether the panel is open; the filters in force live in the view model. */
+    private var panelOpen = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityOnlineLobbyBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        applyTheme()
+
+        binding.btnLobbyBack.setOnClickListener { finish() }
+        binding.btnLobbyRefresh.setOnClickListener { viewModel.refresh() }
+        binding.filterBar.setOnClickListener { if (panelOpen) collapse() else expand() }
+        binding.btnApplyFilters.setOnClickListener {
+            viewModel.applyFilters(chosenFilters())
+            collapse()
+        }
+
+        viewModel.state.observe(this) { render(it) }
+    }
+
+    // ---- the slider -------------------------------------------------------
+
+    /** Opens the panel showing the filters that are in force right now. */
+    private fun expand() {
+        showFilters(viewModel.state.value?.filters ?: LobbyFilters())
+        panelOpen = true
+        binding.filterPanel.animate().cancel()
+        binding.filterPanel.visibility = View.VISIBLE
+        binding.filterPanel.alpha = 0f
+        binding.filterPanel.translationY = -slideDistance()
+        binding.filterPanel.animate()
+            .alpha(1f).translationY(0f)
+            .setDuration(ANIMATION_MS)
+            .start()
+        binding.ivFilterArrow.animate().rotation(180f).setDuration(ANIMATION_MS).start()
+        // The panel sits at the top of the scroll content: bring it into view instead of
+        // the rows the player was reading.
+        binding.lobbyScroll.scrollTo(0, 0)
+    }
+
+    /** Slides the panel away; the radios keep their state for the next opening. */
+    private fun collapse() {
+        panelOpen = false
+        binding.filterPanel.animate().cancel()
+        binding.ivFilterArrow.animate().rotation(0f).setDuration(ANIMATION_MS).start()
+        binding.filterPanel.animate()
+            .alpha(0f).translationY(-slideDistance())
+            .setDuration(ANIMATION_MS)
+            .withEndAction { if (!panelOpen) binding.filterPanel.visibility = View.GONE }
+            .start()
+    }
+
+    private fun slideDistance(): Float = SLIDE_DP * resources.displayMetrics.density
+
+    /** What the radios hold right now — applied only when «Apply» is pressed. */
+    private fun chosenFilters() = LobbyFilters(
+        rule = when (binding.rgFilterRule.checkedRadioButtonId) {
+            R.id.rbFilterFreestyle -> "FREESTYLE"
+            R.id.rbFilterRenju -> "RENJU"
+            else -> null
+        },
+        timeControl = when (binding.rgFilterTime.checkedRadioButtonId) {
+            R.id.rbFilterUntimed -> "UNTIMED"
+            R.id.rbFilterClassic -> "CLASSIC"
+            R.id.rbFilterRapid -> "RAPID"
+            R.id.rbFilterBlitz -> "BLITZ"
+            else -> null
+        },
+        color = when (binding.rgFilterColor.checkedRadioButtonId) {
+            R.id.rbFilterColorBlack -> "BLACK"
+            R.id.rbFilterColorWhite -> "WHITE"
+            R.id.rbFilterColorOpen -> "ANY"
+            else -> null
+        },
+    )
+
+    /** Puts the radios back to the applied filters, so reopening shows what is in force. */
+    private fun showFilters(filters: LobbyFilters) {
+        binding.rgFilterRule.check(
+            when (filters.rule) {
+                "FREESTYLE" -> R.id.rbFilterFreestyle
+                "RENJU" -> R.id.rbFilterRenju
+                else -> R.id.rbFilterRuleAll
+            }
+        )
+        binding.rgFilterTime.check(
+            when (filters.timeControl) {
+                "UNTIMED" -> R.id.rbFilterUntimed
+                "CLASSIC" -> R.id.rbFilterClassic
+                "RAPID" -> R.id.rbFilterRapid
+                "BLITZ" -> R.id.rbFilterBlitz
+                else -> R.id.rbFilterTimeAll
+            }
+        )
+        binding.rgFilterColor.check(
+            when (filters.color) {
+                "BLACK" -> R.id.rbFilterColorBlack
+                "WHITE" -> R.id.rbFilterColorWhite
+                "ANY" -> R.id.rbFilterColorOpen
+                else -> R.id.rbFilterColorAll
+            }
+        )
+    }
+
+    // ---- rendering --------------------------------------------------------
+
+    private fun render(ui: LobbyUi) {
+        // The collapsed bar: only the chosen filters, never the ones left at "all".
+        binding.tvFilterSummary.text =
+            ui.filters.labels().joinToString(" · ") { getString(it) }
+
+        renderRows(ui)
+        binding.btnLobbyRefresh.isEnabled = !ui.loading
+
+        ui.joinedGameId?.let { gameId ->
+            startActivity(OnlineGameActivity.intent(this, gameId))
+            viewModel.consumeJoined()
+        }
+    }
+
+    private fun renderRows(ui: LobbyUi) {
+        binding.lobbyList.removeAllViews()
+
+        val error = ui.error
+        val message = when {
+            ui.loading && ui.rows.isEmpty() -> getString(R.string.online_lobby_loading)
+            error != null -> error
+            ui.rows.isEmpty() -> getString(R.string.online_lobby_empty)
+            else -> null
+        }
+        binding.tvLobbyEmpty.text = message
+        binding.tvLobbyEmpty.visibility = if (message == null) View.GONE else View.VISIBLE
+        binding.tvLobbyEmpty.setTextColor(if (error != null) theme.timeLow else theme.statusText)
+
+        for (row in ui.rows) {
+            val item = ItemLobbyGameBinding.inflate(layoutInflater, binding.lobbyList, false)
+            item.tvLobbyRow.text = listOfNotNull(
+                row.creatorNickname.ifEmpty { null },
+                row.creatorRating?.toString(),
+                getString(ruleName(row.rule)),
+                getString(timeName(row.timeControl)),
+                getString(colorName(row.creatorColor)),
+            ).joinToString(" · ")
+            item.tvLobbyRow.setTextColor(theme.statusText)
+            item.root.setOnClickListener { viewModel.join(row) }
+            binding.lobbyList.addView(item.root)
+        }
+    }
+
+    private fun applyTheme() {
+        theme = Themes.byId(AppSettings(this).theme)
+        ThemeSupport.applySystemBarInsets(binding.root)
+        ThemeSupport.applyWindow(this, binding.root, theme)
+        ThemeSupport.tintHierarchy(binding.root, theme)
+
+        binding.lobbyTopBar.setBackgroundColor(theme.background)
+        binding.tvLobbyScreenTitle.setTextColor(theme.statusText)
+        binding.tvFilterTitle.setTextColor(theme.accent)
+        binding.tvFilterSummary.setTextColor(theme.statusText)
+        binding.ivFilterArrow.imageTintList = ColorStateList.valueOf(theme.accent)
+        binding.filterPanel.background = GradientDrawable().apply {
+            setColor(theme.panelBackground)
+            cornerRadius = 8 * resources.displayMetrics.density
+        }
+    }
+}

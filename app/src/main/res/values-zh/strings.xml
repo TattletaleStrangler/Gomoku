@@ -138,6 +138,11 @@
     <string name="online_quick">排位对局</string>
     <string name="online_lobby">公开对局</string>
     <string name="online_lobby_refresh">刷新</string>
+    <string name="filters_title">筛选</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_black">黑色</string>
+    <string name="filter_white">白色</string>
+    <string name="filter_open">未选颜色</string>
     <string name="online_lobby_empty">没有公开对局 — 创建房间或寻找对手</string>
     <string name="online_lobby_loading">加载中…</string>
     <string name="online_rating_delta">等级分 %1$s%2$d</string>

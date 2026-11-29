@@ -10,7 +10,6 @@ import com.oldmermaidman.gomoku.R
 import com.oldmermaidman.gomoku.net.ApiError
 import com.oldmermaidman.gomoku.net.ApiException
 import com.oldmermaidman.gomoku.net.dto.GameSnapshotDto
-import com.oldmermaidman.gomoku.net.dto.LobbyGameDto
 import com.oldmermaidman.gomoku.prefs.OnlineStateStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -36,10 +35,6 @@ data class OnlineUi(
     val waiting: GameSnapshotDto? = null,
     val resume: GameSnapshotDto? = null,
     val openGame: GameSnapshotDto? = null,
-    /** Public rooms waiting for an opponent, oldest first. */
-    val lobby: List<LobbyGameDto> = emptyList(),
-    val lobbyLoading: Boolean = false,
-    val lobbyError: String? = null,
 )
 
 /** The settings the player last used, so the form comes back the way it was left. */
@@ -80,7 +75,6 @@ class OnlineViewModel(app: Application) : AndroidViewModel(app) {
         ui = ui.copy(signedIn = session != null, nickname = session?.nickname.orEmpty())
         publish()
         if (ui.waiting == null) resumeOpenGame()
-        if (ui.signedIn && ui.waiting == null) refreshLobby()
     }
 
     fun createRoom(rule: String, timeControl: String, color: String) {
@@ -114,25 +108,6 @@ class OnlineViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: ApiException) {
                 handleCommandFailure(e)
             }
-        }
-    }
-
-    /** Reloads the open-games list; a failure keeps the previous rows on screen. */
-    fun refreshLobby() {
-        if (!ui.signedIn) return
-        ui = ui.copy(lobbyLoading = true)
-        publish()
-        viewModelScope.launch {
-            try {
-                val rows = withContext(Dispatchers.IO) { net.api.lobby() }
-                ui = ui.copy(lobby = rows, lobbyLoading = false, lobbyError = null)
-            } catch (e: ApiException) {
-                ui = ui.copy(
-                    lobbyLoading = false,
-                    lobbyError = context.getString(e.error.messageRes),
-                )
-            }
-            publish()
         }
     }
 

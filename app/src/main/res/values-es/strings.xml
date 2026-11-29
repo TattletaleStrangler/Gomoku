@@ -138,6 +138,11 @@
     <string name="online_quick">Jugar con clasificación</string>
     <string name="online_lobby">Partidas abiertas</string>
     <string name="online_lobby_refresh">Actualizar</string>
+    <string name="filters_title">Filtros</string>
+    <string name="filter_all">Todos</string>
+    <string name="filter_black">Negras</string>
+    <string name="filter_white">Blancas</string>
+    <string name="filter_open">Sin color</string>
     <string name="online_lobby_empty">No hay partidas abiertas: crea una sala o busca un rival</string>
     <string name="online_lobby_loading">Cargando…</string>
     <string name="online_rating_delta">puntuación %1$s%2$d</string>

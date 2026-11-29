@@ -137,6 +137,11 @@
     <string name="online_quick">Грати рейтингову гру</string>
     <string name="online_lobby">Відкриті ігри</string>
     <string name="online_lobby_refresh">Оновити</string>
+    <string name="filters_title">Фільтри</string>
+    <string name="filter_all">Усі</string>
+    <string name="filter_black">Чорні</string>
+    <string name="filter_white">Білі</string>
+    <string name="filter_open">Без кольору</string>
     <string name="online_lobby_empty">Відкритих ігор немає — створіть кімнату або знайдіть суперника</string>
     <string name="online_lobby_loading">Завантаження…</string>
     <string name="online_rating_delta">рейтинг %1$s%2$d</string>

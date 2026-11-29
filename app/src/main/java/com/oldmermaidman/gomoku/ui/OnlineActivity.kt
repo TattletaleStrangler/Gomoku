@@ -9,7 +9,6 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import com.oldmermaidman.gomoku.R
 import com.oldmermaidman.gomoku.databinding.ActivityOnlineBinding
-import com.oldmermaidman.gomoku.databinding.ItemLobbyGameBinding
 import com.oldmermaidman.gomoku.online.OnlineUi
 import com.oldmermaidman.gomoku.online.OnlineViewModel
 import com.oldmermaidman.gomoku.prefs.AppSettings
@@ -65,7 +64,8 @@ class OnlineActivity : AppCompatActivity() {
         binding.btnQuick.setOnClickListener {
             viewModel.quickMatch(selectedRule(), selectedTimeControl(), quickColor())
         }
-        binding.btnRefreshLobby.setOnClickListener { viewModel.refreshLobby() }
+        // The list of open games has a screen of its own now, with the filter slider.
+        binding.btnLobby.setOnClickListener { startActivity(OnlineLobbyActivity.intent(this)) }
         binding.btnJoin.setOnClickListener {
             viewModel.joinRoom(binding.etCode.text.toString(), selectedJoinColor())
         }
@@ -126,39 +126,6 @@ class OnlineActivity : AppCompatActivity() {
     /** Quick play: ANY means "no preference", which the server keeps open for the opponent. */
     private fun quickColor(): String? = selectedColor().takeUnless { it == "ANY" }
 
-    /**
-     * Fills the open-games list. Rows are plain views rather than a RecyclerView: the
-     * server caps the list at fifty, and one player can only ever hold one room.
-     */
-    private fun renderLobby(ui: OnlineUi) {
-        binding.lobbyList.removeAllViews()
-
-        val error = ui.lobbyError
-        val message = when {
-            ui.lobbyLoading && ui.lobby.isEmpty() -> getString(R.string.online_lobby_loading)
-            error != null -> error
-            ui.lobby.isEmpty() -> getString(R.string.online_lobby_empty)
-            else -> null
-        }
-        binding.tvLobbyEmpty.text = message
-        binding.tvLobbyEmpty.visibility = if (message == null) View.GONE else View.VISIBLE
-        binding.tvLobbyEmpty.setTextColor(if (error != null) theme.timeLow else theme.statusText)
-
-        for (row in ui.lobby) {
-            val item = ItemLobbyGameBinding.inflate(layoutInflater, binding.lobbyList, false)
-            item.tvLobbyRow.text = listOfNotNull(
-                row.creatorNickname.ifEmpty { null },
-                row.creatorRating?.toString(),
-                getString(ruleName(row.rule)),
-                getString(timeName(row.timeControl)),
-                getString(colorName(row.creatorColor)),
-            ).joinToString(" · ")
-            item.tvLobbyRow.setTextColor(theme.statusText)
-            item.root.setOnClickListener { viewModel.joinRoom(row.code) }
-            binding.lobbyList.addView(item.root)
-        }
-    }
-
     private fun render(ui: OnlineUi) {
         binding.tvOnlineNickname.text = ui.nickname
 
@@ -183,16 +150,16 @@ class OnlineActivity : AppCompatActivity() {
         val busy = ui.busy
         binding.btnCreate.isEnabled = !busy && ui.signedIn
         binding.btnQuick.isEnabled = !busy && ui.signedIn
-        binding.btnRefreshLobby.isEnabled = !ui.lobbyLoading
+        binding.btnLobby.isEnabled = ui.signedIn
         binding.btnHistory.isEnabled = !busy && ui.signedIn
         binding.btnHistory.visibility = if (ui.signedIn) View.VISIBLE else View.GONE
         binding.btnLeaders.isEnabled = !busy && ui.signedIn
         binding.btnLeaders.visibility = if (ui.signedIn) View.VISIBLE else View.GONE
         binding.btnBlocked.isEnabled = !busy && ui.signedIn
         binding.btnBlocked.visibility = if (ui.signedIn) View.VISIBLE else View.GONE
+        binding.btnLobby.visibility = if (ui.signedIn) View.VISIBLE else View.GONE
         binding.btnJoin.isEnabled = !busy && ui.signedIn
         binding.btnCloseRoom.isEnabled = !busy
-        renderLobby(ui)
 
         // The error line doubles as the "sign in first" hint; the account icon above is
         // the way there.

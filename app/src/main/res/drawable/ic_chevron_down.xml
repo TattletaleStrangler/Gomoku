@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The arrow of the filter bar: a solid triangle, rotated 180° in code while the
+    filter panel is open. A drawable rather than a text glyph, so lint has no
+    hardcoded string to complain about.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M7,9 L17,9 L12,16 Z" />
+</vector>

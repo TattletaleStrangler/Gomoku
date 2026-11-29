@@ -161,6 +161,11 @@
     <string name="online_quick">Играть рейтинг</string>
     <string name="online_lobby">Открытые игры</string>
     <string name="online_lobby_refresh">Обновить</string>
+    <string name="filters_title">Фильтры</string>
+    <string name="filter_all">Все</string>
+    <string name="filter_black">Чёрные</string>
+    <string name="filter_white">Белые</string>
+    <string name="filter_open">Без цвета</string>
     <string name="online_lobby_empty">Открытых игр нет — создайте комнату или найдите соперника</string>
     <string name="online_lobby_loading">Загрузка…</string>
     <string name="online_rating_delta">рейтинг %1$s%2$d</string>

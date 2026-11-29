@@ -176,6 +176,11 @@
     <string name="online_quick">Play ranked</string>
     <string name="online_lobby">Open games</string>
     <string name="online_lobby_refresh">Refresh</string>
+    <string name="filters_title">Filters</string>
+    <string name="filter_all">All</string>
+    <string name="filter_black">Black</string>
+    <string name="filter_white">White</string>
+    <string name="filter_open">Open colour</string>
     <string name="online_lobby_empty">No open games — create a room or find an opponent</string>
     <string name="online_lobby_loading">Loading…</string>
     <string name="online_rating_delta">rating %1$s%2$d</string>
