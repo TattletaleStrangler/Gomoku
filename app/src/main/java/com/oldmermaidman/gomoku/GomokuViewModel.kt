@@ -6,6 +6,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import com.oldmermaidman.gomoku.engine.AiStrength
 import com.oldmermaidman.gomoku.engine.BuiltInAI
 import com.oldmermaidman.gomoku.engine.NativeExe
 import com.oldmermaidman.gomoku.engine.RapfiGomokuEngine
@@ -76,7 +77,8 @@ private data class GameSnapshot(
  * Game state holder.
  *
  * The board is always 15×15. The difficulty level doubles as the engine choice:
- * **Сложный** runs Rapfi, **Нормальный** runs the built-in AI. If Rapfi cannot
+ * **Сложный** runs Rapfi, **Нормальный** and **Легкий** run the built-in AI — the
+ * easy one with a capped search depth (`AiStrength`). If Rapfi cannot
  * start, the hard level falls back to the built-in AI and says so in the header.
  *
  * The outcome of a finished game is reported through the status line — there is
@@ -487,8 +489,13 @@ class GomokuViewModel(app: Application) : AndroidViewModel(app) {
     private fun computeAiMove(snapshot: GameSnapshot): Move? {
         var move: Move? = null
 
-        // Difficulty selects the engine: "hard" plays Rapfi, "normal" the
-        // built-in AI. If Rapfi is unavailable the built-in AI takes over.
+        // How far the built-in AI is allowed to think: the easy level is capped by
+        // depth, the other levels search until their time budget runs out.
+        val strength = AiStrength.forLevel(settings.aiLevel)
+
+        // Difficulty selects the engine: "hard" plays Rapfi, "normal" and "easy" the
+        // built-in AI (easy with a depth cap, see AiStrength). If Rapfi is unavailable
+        // the built-in AI takes over at the hard level too.
         if (settings.aiLevel == AppSettings.LEVEL_STRONG && engine.available) {
             // Stones are passed in move order — Rapfi derives its own color from
             // the first BOARD entry (see RapfiGomokuEngine).
@@ -506,8 +513,8 @@ class GomokuViewModel(app: Application) : AndroidViewModel(app) {
             move = builtIn.nextMove(
                 current = snapshot.board,
                 aiColor = snapshot.aiColor,
-                maxDepth = 99,                            // ID controls depth
-                timeLimitMs = builtInTimeBudget(),
+                maxDepth = strength.maxDepth,             // ID controls depth
+                timeLimitMs = strength.timeLimitMs,
                 forbiddenMoves = snapshot.forbidden
             )
         }
@@ -526,13 +533,6 @@ class GomokuViewModel(app: Application) : AndroidViewModel(app) {
         }
         return true
     }
-
-    /**
-     * Time budget for the built-in AI. It plays the "normal" level, and also
-     * serves as the fallback when Rapfi is unavailable at the "hard" level.
-     */
-    private fun builtInTimeBudget(): Long =
-        if (settings.aiLevel == AppSettings.LEVEL_STRONG) 3000L else 1500L
 
     /**
      * Time budget handed to Rapfi as `INFO timeout_turn`, kept comfortably below
@@ -595,7 +595,11 @@ class GomokuViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun levelName(level: Int): String = context.getString(
-        if (level == AppSettings.LEVEL_STRONG) R.string.level_strong else R.string.level_normal
+        when (level) {
+            AppSettings.LEVEL_EASY -> R.string.level_easy
+            AppSettings.LEVEL_STRONG -> R.string.level_strong
+            else -> R.string.level_normal
+        }
     )
 
     /**

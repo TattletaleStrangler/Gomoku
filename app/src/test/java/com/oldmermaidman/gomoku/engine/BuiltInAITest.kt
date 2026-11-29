@@ -45,6 +45,15 @@ class BuiltInAITest {
         return move!!
     }
 
+    private fun easyMoveOf(board: Array<Array<Stone>>, color: Stone): Move {
+        val move = ai.nextMove(
+            board, color,
+            AiStrength.EASY.maxDepth, AiStrength.EASY.timeLimitMs, false
+        )
+        assertNotNull("engine returned no move", move)
+        return move!!
+    }
+
     private fun Move.isOneOf(vararg cells: Pair<Int, Int>): Boolean =
         cells.any { it.first == x && it.second == y }
 
@@ -191,6 +200,49 @@ class BuiltInAITest {
         assertTrue(
             "forced ladder short-circuited or search failed: depth ${ai.lastDepth}",
             ai.lastDepth >= 3
+        )
+    }
+
+    // ---- the easy level (variant 1: the depth is capped) --------------------
+
+    /** The easy level must stop at its cap, whatever the time budget allows. */
+    @Test
+    fun easyLevelStopsAtItsDepthCap() {
+        val board = emptyBoard()
+        board.putAll(Stone.BLACK, 3 to 3, 7 to 7, 11 to 11, 5 to 9, 9 to 5, 4 to 12, 12 to 4)
+        board.putAll(Stone.WHITE, 5 to 5, 9 to 9, 3 to 11, 11 to 3, 7 to 5, 10 to 12, 2 to 4)
+
+        easyMoveOf(board, Stone.BLACK)
+
+        assertTrue(
+            "depth ${ai.lastDepth} is outside 1..3 (the easy cap)",
+            ai.lastDepth in 1..AiStrength.EASY.maxDepth
+        )
+    }
+
+    /**
+     * Weak does not mean broken: the forced-move ladder runs before the search, so
+     * the easy level still takes its own five and still answers an opponent's one.
+     * This is what keeps the level playable instead of losing in four moves.
+     */
+    @Test
+    fun easyLevelStillTakesAndBlocksFives() {
+        val win = emptyBoard()
+        win.putAll(Stone.BLACK, 6 to 7, 7 to 7, 8 to 7, 9 to 7)      // .XXXX.
+
+        val taken = easyMoveOf(win, Stone.BLACK)
+        assertTrue(
+            "expected the five at (5,7) or (10,7), got (${taken.x},${taken.y})",
+            taken.isOneOf(5 to 7, 10 to 7)
+        )
+
+        val danger = emptyBoard()
+        danger.putAll(Stone.WHITE, 5 to 7, 6 to 7, 7 to 7, 9 to 7)   // OOO.O
+
+        val blocked = easyMoveOf(danger, Stone.BLACK)
+        assertTrue(
+            "expected the gap at (8,7) to be blocked, got (${blocked.x},${blocked.y})",
+            blocked.isOneOf(8 to 7)
         )
     }
 }

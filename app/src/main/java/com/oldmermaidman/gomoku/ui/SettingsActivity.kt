@@ -180,8 +180,11 @@ class SettingsActivity : AppCompatActivity() {
                 putExtra(EXTRA_SHOW_NUMBERS, swNumbers.isChecked)
                 putExtra(
                     EXTRA_AI_LEVEL,
-                    if (rgLevel.checkedRadioButtonId == R.id.rbLevelStrong) AppSettings.LEVEL_STRONG
-                    else AppSettings.LEVEL_NORMAL
+                    when (rgLevel.checkedRadioButtonId) {
+                        R.id.rbLevelEasy -> AppSettings.LEVEL_EASY
+                        R.id.rbLevelStrong -> AppSettings.LEVEL_STRONG
+                        else -> AppSettings.LEVEL_NORMAL
+                    }
                 )
                 putExtra(
                     EXTRA_THEME,
@@ -204,8 +207,11 @@ class SettingsActivity : AppCompatActivity() {
 
         rgColor.check(if (settings.playerColor == Stone.WHITE) R.id.rbColorWhite else R.id.rbColorBlack)
         rgLevel.check(
-            if (settings.aiLevel == AppSettings.LEVEL_STRONG) R.id.rbLevelStrong
-            else R.id.rbLevelNormal
+            when (settings.aiLevel) {
+                AppSettings.LEVEL_EASY -> R.id.rbLevelEasy
+                AppSettings.LEVEL_STRONG -> R.id.rbLevelStrong
+                else -> R.id.rbLevelNormal
+            }
         )
         rgTheme.check(
             when (settings.theme) {
