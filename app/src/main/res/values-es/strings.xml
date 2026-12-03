@@ -125,6 +125,14 @@
     <string name="account_email_password_note">Escribe la contraseña actual para cambiar el correo: los códigos de restablecimiento van a esta dirección.</string>
     <string name="account_forgot_password">¿Olvidó la contraseña?</string>
     <string name="account_hint">El nombre de usuario debe tener de 3 a 24 letras, dígitos, guion bajo o guion; la contraseña, de 8 a 72 caracteres.</string>
+    <!-- The online hub: quick match, its settings, and the three ways to play. -->
+    <string name="copy">Copiar</string>
+    <string name="share">Compartir</string>
+    <string name="create">Crear</string>
+    <string name="filter_any">Cualquier</string>
+    <string name="code_copied">Código copiado: %1$s</string>
+    <string name="online_share_text">Código de sala de Gomoku: %1$s</string>
+    <string name="online_create_hint">Tú fijas la regla y el tiempo: el rival entra con el código.</string>
     <string name="account_working">Espera un momento…</string>
 
     <string name="online_title">Partida en línea</string>

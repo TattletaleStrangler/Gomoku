@@ -118,6 +118,14 @@
     <string name="account_email_password_note">Email-ті ауыстыру үшін ағымдағы құпиясөзді енгізіңіз: қалпына келтіру кодтары осы мекенжайға келеді.</string>
     <string name="account_forgot_password">Құпиясөзді ұмыттыңыз ба?</string>
     <string name="account_hint">Никнейм: 3–24 әріп, сан, астыңғы сызық немесе дефис; құпия сөз: 8–72 таңба.</string>
+    <!-- The online hub: quick match, its settings, and the three ways to play. -->
+    <string name="copy">Көшіру</string>
+    <string name="share">Бөлісу</string>
+    <string name="create">Жасау</string>
+    <string name="filter_any">Кез келген</string>
+    <string name="code_copied">Код көшірілді: %1$s</string>
+    <string name="online_share_text">Гомоку бөлме коды: %1$s</string>
+    <string name="online_create_hint">Ереже мен уақытты сіз таңайсыз: қарсылас код арқылы кіреді.</string>
     <string name="account_working">Күте тұрыңыз…</string>
 
     <string name="online_title">Онлайн ойын</string>

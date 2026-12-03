@@ -119,6 +119,14 @@
     <string name="account_email_password_note">ईमेल बदलने के लिए वर्तमान पासवर्ड दर्ज करें: रीसेट कोड इसी पते पर जाते हैं।</string>
     <string name="account_forgot_password">पासवर्ड भूल गए?</string>
     <string name="account_hint">निकनेम 3–24 अक्षर, अंक, अंडरस्कोर या हाइफ़न; पासवर्ड 8–72 वर्ण।</string>
+    <!-- The online hub: quick match, its settings, and the three ways to play. -->
+    <string name="copy">कॉपी करें</string>
+    <string name="share">साझा करें</string>
+    <string name="create">बनाएं</string>
+    <string name="filter_any">कोई भी</string>
+    <string name="code_copied">कोड कॉपी हो गया: %1$s</string>
+    <string name="online_share_text">गोमोकु रूम कोड: %1$s</string>
+    <string name="online_create_hint">नियम और समय आप तय करते हैं: प्रतिद्वंद्वी कोड से शामिल होगा।</string>
     <string name="account_working">कृपया प्रतीक्षा करें…</string>
 
     <string name="online_title">ऑनलाइन खेल</string>

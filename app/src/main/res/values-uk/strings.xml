@@ -124,6 +124,14 @@
     <string name="account_email_password_note">Введіть поточний пароль, щоб змінити email: на цю адресу приходять коди скидання.</string>
     <string name="account_forgot_password">Забули пароль?</string>
     <string name="account_hint">Нікнейм: 3–24 літери, цифри, підкреслення або дефіс; пароль: 8–72 символи.</string>
+    <!-- The online hub: quick match, its settings, and the three ways to play. -->
+    <string name="copy">Копіювати</string>
+    <string name="share">Поділитися</string>
+    <string name="create">Створити</string>
+    <string name="filter_any">Будь-який</string>
+    <string name="code_copied">Код скопійовано: %1$s</string>
+    <string name="online_share_text">Гомоку: код кімнати %1$s</string>
+    <string name="online_create_hint">Правила та контроль часу визначаєте ви: суперник увійде за кодом.</string>
     <string name="account_working">Зачекайте…</string>
 
     <string name="online_title">Онлайн-гра</string>

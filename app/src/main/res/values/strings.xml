@@ -165,6 +165,14 @@
     <string name="account_email_password_note">Enter the current password to change the email: the reset codes go to this address.</string>
     <string name="account_forgot_password">Forgot password?</string>
     <string name="account_hint">A nickname of 3–24 letters, digits, underscore or hyphen; a password of 8–72 characters.</string>
+    <!-- The online hub: quick match, its settings, and the three ways to play. -->
+    <string name="copy">Copy</string>
+    <string name="share">Share</string>
+    <string name="create">Create</string>
+    <string name="filter_any">Any</string>
+    <string name="code_copied">Code copied: %1$s</string>
+    <string name="online_share_text">Gomoku room code: %1$s</string>
+    <string name="online_create_hint">You set the rule and the clock: the opponent joins with the code.</string>
     <string name="account_working">Please wait…</string>
 
     <string name="online_title">Online play</string>

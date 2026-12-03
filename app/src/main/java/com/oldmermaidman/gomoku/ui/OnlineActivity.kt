@@ -1,25 +1,36 @@
 package com.oldmermaidman.gomoku.ui
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import com.oldmermaidman.gomoku.R
 import com.oldmermaidman.gomoku.databinding.ActivityOnlineBinding
 import com.oldmermaidman.gomoku.online.OnlineUi
 import com.oldmermaidman.gomoku.online.OnlineViewModel
+import com.oldmermaidman.gomoku.online.RoomForm
+import com.oldmermaidman.gomoku.online.RoomSetup
 import com.oldmermaidman.gomoku.prefs.AppSettings
 
 /**
- * The room screen (TZ §11.4): create a room with a rule and a time control, join one by
- * code, wait for the opponent while the code is on screen, or return to a game that is
- * still running.
+ * The online hub (the sample in samples/gomoku-ui-sample.html): one main action, its
+ * settings behind a collapsed «Filters» row, and three ways to play — each on its own
+ * screen. The sections that used to live here (history, leaderboard, blocked players)
+ * moved to the profile tab in 1.33.
  *
- * The waiting room is polled rather than socket-driven, so this screen does not have to
- * hand a live connection to the game screen a moment later.
+ * Creating and joining happen in their own forms (`OnlineCreateActivity`,
+ * `OnlineJoinActivity`) and come back as results, so this screen keeps the only copy of
+ * the waiting state, the errors and the polling loop. The waiting room is polled rather
+ * than socket-driven: one request every two seconds is cheap, and the socket is handed
+ * over to the game screen the moment the opponent appears.
  */
 class OnlineActivity : AppCompatActivity() {
 
@@ -31,14 +42,33 @@ class OnlineActivity : AppCompatActivity() {
     private val viewModel: OnlineViewModel by viewModels()
     private var theme: GomokuTheme = Themes.LIGHT
 
+    /** The code of the waiting room, so copy/share have it without another render. */
+    private var waitingCode: String? = null
+
+    /** The form fills itself with the hub's current choice and answers with it. */
+    private val createLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val setup = OnlineCreateActivity.resultFrom(result.data) ?: return@registerForActivityResult
+        viewModel.createRoom(setup.rule, setup.timeControl, setup.color)
+    }
+
+    private val joinLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val join = OnlineJoinActivity.resultFrom(result.data) ?: return@registerForActivityResult
+        viewModel.joinRoom(join.code, join.color)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityOnlineBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         applyTheme()
+        wireRows()
 
-        // The form comes back the way it was left (FEATURES.md, favourite settings).
+        // The settings come back the way they were left (FEATURES.md, favourite settings).
         viewModel.savedQuickSettings()?.let { saved ->
             if (saved.rule == "RENJU") binding.rbRenju.isChecked = true else binding.rbFreestyle.isChecked = true
             when (saved.timeControl) {
@@ -50,40 +80,32 @@ class OnlineActivity : AppCompatActivity() {
             when (saved.color) {
                 "WHITE" -> binding.rbColorWhite.isChecked = true
                 "ANY" -> binding.rbColorAny.isChecked = true
-                else -> binding.rbColorBlack.isChecked = true
+                "BLACK" -> binding.rbColorBlack.isChecked = true
             }
         }
+        updateFilterSummary()
 
         binding.btnOnlineBack.setOnClickListener { finish() }
         binding.btnOnlineAccount.setOnClickListener {
             startActivity(AccountActivity.intent(this))
         }
-        binding.btnCreate.setOnClickListener {
-            viewModel.createRoom(selectedRule(), selectedTimeControl(), selectedColor())
-        }
+
+        // The main action uses whatever the collapsed row shows.
         binding.btnQuick.setOnClickListener {
             viewModel.quickMatch(selectedRule(), selectedTimeControl(), quickColor())
         }
-        // The list of open games has a screen of its own now, with the filter slider.
-        binding.btnLobby.setOnClickListener { startActivity(OnlineLobbyActivity.intent(this)) }
-        binding.btnJoin.setOnClickListener {
-            viewModel.joinRoom(binding.etCode.text.toString(), selectedJoinColor())
-        }
+
+        // The settings panel: collapsed by default, so the hub reads as a short list.
+        binding.filterBar.setOnClickListener { toggleFilters() }
+        binding.rgRule.setOnCheckedChangeListener { _, _ -> updateFilterSummary() }
+        binding.rgColor.setOnCheckedChangeListener { _, _ -> updateFilterSummary() }
+        binding.rgTime.setOnCheckedChangeListener { _, _ -> updateFilterSummary() }
+
         binding.btnCloseRoom.setOnClickListener { viewModel.leaveWaitingRoom() }
-        binding.btnHistory.setOnClickListener {
-            startActivity(OnlineHistoryActivity.intent(this))
-        }
-        binding.btnLeaders.setOnClickListener {
-            startActivity(LeaderboardActivity.intent(this))
-        }
-        binding.btnBlocked.setOnClickListener {
-            startActivity(OnlineBlocksActivity.intent(this))
-        }
-        // Bottom tabs: this screen is the Online tab; the other two open their roots.
-        binding.tabs?.let { tabs ->
-            tabs.tabGame.setOnClickListener { RootTabs.open(this, R.id.tabGame) }
-            tabs.tabProfile.setOnClickListener { RootTabs.open(this, R.id.tabProfile) }
-        }
+
+        // Passing the code on is a tap, not a retyping exercise.
+        binding.btnCopyCode.setOnClickListener { copyCode() }
+        binding.btnShareCode.setOnClickListener { shareCode() }
 
         viewModel.state.observe(this) { render(it) }
     }
@@ -92,6 +114,41 @@ class OnlineActivity : AppCompatActivity() {
         super.onStart()
         viewModel.onScreenStarted()
     }
+
+    // ---- the three ways to play -------------------------------------------
+
+    private fun wireRows() {
+        binding.rowLobby?.let { row ->
+            row.rowIcon.setImageResource(R.drawable.ic_globe)
+            row.rowIcon.imageTintList = ColorStateList.valueOf(theme.statusText)
+            row.rowTitle.text = getString(R.string.online_lobby)
+            row.rowTitle.setTextColor(theme.statusText)
+            row.rowChevron.imageTintList = ColorStateList.valueOf(ThemeSupport.dimmed(theme.statusText))
+            row.root.setOnClickListener { startActivity(OnlineLobbyActivity.intent(this)) }
+        }
+        binding.rowCreate?.let { row ->
+            row.rowIcon.setImageResource(R.drawable.ic_users)
+            row.rowIcon.imageTintList = ColorStateList.valueOf(theme.statusText)
+            row.rowTitle.text = getString(R.string.online_create_action)
+            row.rowTitle.setTextColor(theme.statusText)
+            row.rowChevron.imageTintList = ColorStateList.valueOf(ThemeSupport.dimmed(theme.statusText))
+            row.root.setOnClickListener { createLauncher.launch(OnlineCreateActivity.intent(this, currentSetup())) }
+        }
+        binding.rowJoin?.let { row ->
+            row.rowIcon.setImageResource(R.drawable.ic_code)
+            row.rowIcon.imageTintList = ColorStateList.valueOf(theme.statusText)
+            row.rowTitle.text = getString(R.string.online_join)
+            row.rowTitle.setTextColor(theme.statusText)
+            row.rowChevron.imageTintList = ColorStateList.valueOf(ThemeSupport.dimmed(theme.statusText))
+            row.root.setOnClickListener { joinLauncher.launch(OnlineJoinActivity.intent(this)) }
+        }
+    }
+
+    /** The hub's own settings, so the create form opens the way quick match is set. */
+    private fun currentSetup(): RoomSetup? =
+        RoomForm.setupFrom(selectedRule(), selectedTimeControl(), selectedColor())
+
+    // ---- quick-match settings ---------------------------------------------
 
     private fun selectedRule(): String = if (binding.rbRenju.isChecked) "RENJU" else "FREESTYLE"
 
@@ -102,7 +159,68 @@ class OnlineActivity : AppCompatActivity() {
         else -> "UNTIMED"
     }
 
-    /** "Renju, Blitz": the rule and the clock a waiting room is set up for. */
+    /** The creator's colour: black by default, or ANY to let the joiner choose. */
+    private fun selectedColor(): String = when (binding.rgColor.checkedRadioButtonId) {
+        R.id.rbColorWhite -> "WHITE"
+        R.id.rbColorAny -> "ANY"
+        else -> "BLACK"
+    }
+
+    /** Quick play: ANY means "no preference", which the server keeps open for the opponent. */
+    private fun quickColor(): String? = selectedColor().takeUnless { it == "ANY" }
+
+    private fun toggleFilters() {
+        val open = binding.filterPanel.isVisible
+        binding.filterPanel.isVisible = !open
+        binding.ivFilterArrow.rotation = if (open) 0f else 180f
+        if (!open) binding.filterPanel.setBackgroundColor(theme.panelBackground)
+        updateFilterSummary()
+    }
+
+    /** «Фристайл · Блиц 3 + 2 · Чёрные» — only what is actually chosen. */
+    private fun updateFilterSummary() {
+        val rule = getString(
+            if (binding.rbRenju.isChecked) R.string.online_rule_renju else R.string.online_rule_freestyle
+        )
+        val time = getString(
+            when (binding.rgTime.checkedRadioButtonId) {
+                R.id.rbClassic -> R.string.online_time_classic
+                R.id.rbRapid -> R.string.online_time_rapid
+                R.id.rbBlitz -> R.string.online_time_blitz
+                else -> R.string.online_time_untimed
+            }
+        )
+        val color = getString(
+            when (binding.rgColor.checkedRadioButtonId) {
+                R.id.rbColorBlack -> R.string.filter_black
+                R.id.rbColorWhite -> R.string.filter_white
+                else -> R.string.filter_any
+            }
+        )
+        binding.tvFilterSummary.text = listOf(rule, time, color).joinToString(" · ")
+    }
+
+    // ---- passing the code on ----------------------------------------------
+
+    private fun copyCode() {
+        val code = waitingCode ?: return
+        val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        clipboard.setPrimaryClip(ClipData.newPlainText(getString(R.string.online_code), code))
+        Toast.makeText(this, getString(R.string.code_copied, code), Toast.LENGTH_SHORT).show()
+    }
+
+    private fun shareCode() {
+        val code = waitingCode ?: return
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, getString(R.string.online_share_text, code))
+        }
+        startActivity(Intent.createChooser(send, getString(R.string.share)))
+    }
+
+    // ---- state -------------------------------------------------------------
+
+    /** «Рендзю, Блиц 3 + 2»: the rule and the clock a waiting room is set up for. */
     private fun waitingSettings(rule: String, timeControl: String): String {
         val ruleRes = if (rule == "RENJU") R.string.online_rule_renju else R.string.online_rule_freestyle
         val timeRes = when (timeControl) {
@@ -114,29 +232,13 @@ class OnlineActivity : AppCompatActivity() {
         return getString(ruleRes) + ", " + getString(timeRes)
     }
 
-    /** The creator's colour: black by default, or ANY to let the joiner choose. */
-    private fun selectedColor(): String = when (binding.rgColor.checkedRadioButtonId) {
-        R.id.rbColorWhite -> "WHITE"
-        R.id.rbColorAny -> "ANY"
-        else -> "BLACK"
-    }
-
-    /** The joiner's wish; null means "no preference" and is omitted from the request. */
-    private fun selectedJoinColor(): String? = when (binding.rgJoinColor.checkedRadioButtonId) {
-        R.id.rbJoinBlack -> "BLACK"
-        R.id.rbJoinWhite -> "WHITE"
-        else -> null
-    }
-
-    /** Quick play: ANY means "no preference", which the server keeps open for the opponent. */
-    private fun quickColor(): String? = selectedColor().takeUnless { it == "ANY" }
-
     private fun render(ui: OnlineUi) {
         binding.tvOnlineNickname.text = ui.nickname
 
         val waiting = ui.waiting
+        waitingCode = waiting?.code
         binding.groupWaiting.visibility = if (waiting != null) View.VISIBLE else View.GONE
-        binding.groupForm.visibility = if (waiting == null) View.VISIBLE else View.GONE
+        binding.groupHub.visibility = if (waiting == null) View.VISIBLE else View.GONE
 
         if (waiting != null) {
             binding.tvWaitingCode.text = waiting.code
@@ -149,21 +251,13 @@ class OnlineActivity : AppCompatActivity() {
                 getString(R.string.online_waiting_friend, waiting.code, settings)
             }
             binding.tvWaitingCode.visibility = if (waiting.ranked) View.GONE else View.VISIBLE
+            binding.copyShareRow.visibility = if (waiting.ranked) View.GONE else View.VISIBLE
             binding.tvWaitingHint.visibility = View.GONE
         }
 
         val busy = ui.busy
-        binding.btnCreate.isEnabled = !busy && ui.signedIn
         binding.btnQuick.isEnabled = !busy && ui.signedIn
-        binding.btnLobby.isEnabled = ui.signedIn
-        binding.btnHistory.isEnabled = !busy && ui.signedIn
-        binding.btnHistory.visibility = if (ui.signedIn) View.VISIBLE else View.GONE
-        binding.btnLeaders.isEnabled = !busy && ui.signedIn
-        binding.btnLeaders.visibility = if (ui.signedIn) View.VISIBLE else View.GONE
-        binding.btnBlocked.isEnabled = !busy && ui.signedIn
-        binding.btnBlocked.visibility = if (ui.signedIn) View.VISIBLE else View.GONE
-        binding.btnLobby.visibility = if (ui.signedIn) View.VISIBLE else View.GONE
-        binding.btnJoin.isEnabled = !busy && ui.signedIn
+        binding.rowsPlay.visibility = if (ui.signedIn) View.VISIBLE else View.GONE
         binding.btnCloseRoom.isEnabled = !busy
 
         // The error line doubles as the "sign in first" hint; the account icon above is
@@ -189,10 +283,15 @@ class OnlineActivity : AppCompatActivity() {
         binding.tvOnlineNickname.setTextColor(theme.accent)
         binding.tvOnlineError.setTextColor(theme.timeLow)
         binding.tvWaitingCode.setTextColor(theme.accent)
+        binding.tvFilterTitle.setTextColor(theme.accent)
+        binding.tvFilterSummary.setTextColor(theme.statusText)
+
+        binding.filterPanel.setBackgroundColor(theme.panelBackground)
 
         val tint = ColorStateList.valueOf(theme.statusText)
         binding.btnOnlineBack.imageTintList = tint
         binding.btnOnlineAccount.imageTintList = tint
+        binding.ivFilterArrow.imageTintList = ColorStateList.valueOf(theme.accent)
         binding.tabs?.let { RootTabs.apply(it, R.id.tabOnline, theme) }
     }
 }

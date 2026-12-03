@@ -118,6 +118,14 @@
     <string name="account_email_password_note">Syötä nykyinen salasana vaihtaaksesi sähköpostin: palautuskoodit lähetetään tähän osoitteeseen.</string>
     <string name="account_forgot_password">Unohditko salasanan?</string>
     <string name="account_hint">Nimimerkki: 3–24 kirjainta, numeroa, alaviivaa tai yhdysmerkkiä; salasana: 8–72 merkkiä.</string>
+    <!-- The online hub: quick match, its settings, and the three ways to play. -->
+    <string name="copy">Kopioi</string>
+    <string name="share">Jaa</string>
+    <string name="create">Luo</string>
+    <string name="filter_any">Mikä tahansa</string>
+    <string name="code_copied">Koodi kopioitu: %1$s</string>
+    <string name="online_share_text">Gomoku-huoneen koodi: %1$s</string>
+    <string name="online_create_hint">Säännön ja ajan valitset sinä: vastustaja liittyy koodilla.</string>
     <string name="account_working">Odota hetki…</string>
 
     <string name="online_title">Verkkopeli</string>

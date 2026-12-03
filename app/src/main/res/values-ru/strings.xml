@@ -148,6 +148,14 @@
     <string name="account_email_password_note">Введите текущий пароль, чтобы сменить email: на этот адрес приходят коды сброса.</string>
     <string name="account_forgot_password">Забыли пароль?</string>
     <string name="account_hint">Никнейм: 3–24 буквы, цифры, «_» или «-»; пароль: 8–72 символа.</string>
+    <!-- The online hub: quick match, its settings, and the three ways to play. -->
+    <string name="copy">Копировать</string>
+    <string name="share">Поделиться</string>
+    <string name="create">Создать</string>
+    <string name="filter_any">Любой</string>
+    <string name="code_copied">Код скопирован: %1$s</string>
+    <string name="online_share_text">Гомоку: код комнаты %1$s</string>
+    <string name="online_create_hint">Правила и контроль времени задаёте вы: соперник войдёт по коду.</string>
     <string name="account_working">Подождите…</string>
 
     <string name="online_title">Онлайн-игра</string>

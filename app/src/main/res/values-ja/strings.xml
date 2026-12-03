@@ -124,6 +124,14 @@
     <string name="account_email_password_note">メールを変更するには現在のパスワードを入力してください。リセットコードはこのアドレスに届きます。</string>
     <string name="account_forgot_password">パスワードをお忘れですか？</string>
     <string name="account_hint">ニックネームは3〜24文字の英数字・アンダースコア・ハイフン、パスワードは8〜72文字です。</string>
+    <!-- The online hub: quick match, its settings, and the three ways to play. -->
+    <string name="copy">コピー</string>
+    <string name="share">共有</string>
+    <string name="create">作成</string>
+    <string name="filter_any">任意</string>
+    <string name="code_copied">コードをコピーしました: %1$s</string>
+    <string name="online_share_text">ゴンゴクのルームコード: %1$s</string>
+    <string name="online_create_hint">ルールと時間はあなたが決めます。相手はコードで参加します。</string>
     <string name="account_working">お待ちください…</string>
 
     <string name="online_title">オンライン対局</string>

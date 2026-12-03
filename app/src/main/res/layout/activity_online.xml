@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    The online hub (the sample in samples/gomoku-ui-sample.html): one main action first,
+    the quick-match settings behind a collapsed «Filters» row, and three ways to play —
+    open games, a room with a friend, a room by code — each on its own screen. The
+    sections that used to sit here (history, leaderboard, blocked players) live on the
+    profile now, so this screen only leads to games.
+
+    The waiting room stays part of this screen: it is where quick match leaves the
+    player, and the tab bar below keeps the rest of the app reachable while waiting.
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/onlineRoot"
     android:layout_width="match_parent"
@@ -107,6 +117,35 @@
                     android:text="@string/online_waiting_hint"
                     android:textSize="14sp" />
 
+                <!-- Passing the code on is one tap, not a retyping exercise. -->
+                <LinearLayout
+                    android:id="@+id/copyShareRow"
+                    style="?android:attr/buttonBarStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnCopyCode"
+                        style="?android:attr/buttonBarButtonStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:text="@string/copy" />
+
+                    <Button
+                        android:id="@+id/btnShareCode"
+                        style="?android:attr/buttonBarButtonStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:text="@string/share" />
+                </LinearLayout>
+
                 <Button
                     android:id="@+id/btnCloseRoom"
                     android:layout_width="match_parent"
@@ -115,157 +154,13 @@
                     android:text="@string/online_cancel_room" />
             </LinearLayout>
 
-            <!-- Creating a room or joining one by code. -->
             <LinearLayout
-                android:id="@+id/groupForm"
+                android:id="@+id/groupHub"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <Button
-                    android:id="@+id/btnHistory"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/online_history" />
-
-                <Button
-                    android:id="@+id/btnLeaders"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/online_leaders" />
-
-                <!-- The way back for a block made by mistake. -->
-                <Button
-                    android:id="@+id/btnBlocked"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/blocks_title" />
-
-                <TextView
-                    android:id="@+id/tvCreateTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="@string/online_create"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvRuleTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/online_rule"
-                    android:textSize="14sp" />
-
-                <RadioGroup
-                    android:id="@+id/rgRule"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <RadioButton
-                        android:id="@+id/rbFreestyle"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:checked="true"
-                        android:text="@string/online_rule_freestyle" />
-
-                    <RadioButton
-                        android:id="@+id/rbRenju"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/online_rule_renju" />
-                </RadioGroup>
-
-                <TextView
-                    android:id="@+id/tvColorTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/online_play_as"
-                    android:textSize="14sp" />
-
-                <!-- Black by default; ANY leaves the choice to the opponent. -->
-                <RadioGroup
-                    android:id="@+id/rgColor"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <RadioButton
-                        android:id="@+id/rbColorBlack"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:checked="true"
-                        android:text="@string/play_black" />
-
-                    <RadioButton
-                        android:id="@+id/rbColorWhite"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/play_white" />
-
-                    <RadioButton
-                        android:id="@+id/rbColorAny"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/online_color_any" />
-                </RadioGroup>
-
-                <TextView
-                    android:id="@+id/tvTimeTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/online_time_control"
-                    android:textSize="14sp" />
-
-                <RadioGroup
-                    android:id="@+id/rgTime"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <RadioButton
-                        android:id="@+id/rbUntimed"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:checked="true"
-                        android:text="@string/online_time_untimed" />
-
-                    <RadioButton
-                        android:id="@+id/rbClassic"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/online_time_classic" />
-
-                    <RadioButton
-                        android:id="@+id/rbRapid"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/online_time_rapid" />
-
-                    <RadioButton
-                        android:id="@+id/rbBlitz"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/online_time_blitz" />
-                </RadioGroup>
-
-                <Button
-                    android:id="@+id/btnCreate"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="@string/online_create_action" />
-
-                <!-- Quick match uses the same rule / clock / colour chosen above. -->
+                <!-- The main action, first and full width. -->
                 <Button
                     android:id="@+id/btnQuick"
                     android:layout_width="match_parent"
@@ -273,76 +168,189 @@
                     android:layout_marginTop="8dp"
                     android:text="@string/online_quick" />
 
-                <!-- The open-games list lives on its own screen now, with the filter slider. -->
-                <Button
-                    android:id="@+id/btnLobby"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/online_lobby" />
-
-                <TextView
-                    android:id="@+id/tvJoinTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/online_join"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <!-- The code is four digits, so the numeric keypad opens right here. -->
-                <EditText
-                    android:id="@+id/etCode"
+                <!-- The settings the quick match above uses, collapsed by default. -->
+                <LinearLayout
+                    android:id="@+id/filterBar"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:hint="@string/online_code"
-                    android:importantForAutofill="no"
-                    android:inputType="number"
-                    android:maxLength="4" />
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
 
-                <TextView
-                    android:id="@+id/tvJoinColorTitle"
+                    <TextView
+                        android:id="@+id/tvFilterTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/filters_title"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvFilterSummary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textSize="14sp" />
+
+                    <ImageView
+                        android:id="@+id/ivFilterArrow"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="4dp"
+                        android:contentDescription="@string/filters_title"
+                        android:src="@drawable/ic_chevron_down" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/filterPanel"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/online_join_color"
-                    android:textSize="14sp" />
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:visibility="gone">
 
-                <!-- Honoured only when the room left the colour open; no preference by
-                     default. -->
-                <RadioGroup
-                    android:id="@+id/rgJoinColor"
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/online_rule"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgRule"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/rbFreestyle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:checked="true"
+                            android:text="@string/online_rule_freestyle" />
+
+                        <RadioButton
+                            android:id="@+id/rbRenju"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/online_rule_renju" />
+                    </RadioGroup>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/online_play_as"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <!-- Black by default; ANY leaves the choice to the opponent. -->
+                    <RadioGroup
+                        android:id="@+id/rgColor"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <RadioButton
+                            android:id="@+id/rbColorBlack"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:text="@string/play_black" />
+
+                        <RadioButton
+                            android:id="@+id/rbColorWhite"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/play_white" />
+
+                        <RadioButton
+                            android:id="@+id/rbColorAny"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/online_color_any" />
+                    </RadioGroup>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/online_time_control"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <RadioButton
+                            android:id="@+id/rbUntimed"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:text="@string/online_time_untimed" />
+
+                        <RadioButton
+                            android:id="@+id/rbClassic"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/online_time_classic" />
+
+                        <RadioButton
+                            android:id="@+id/rbRapid"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/online_time_rapid" />
+
+                        <RadioButton
+                            android:id="@+id/rbBlitz"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/online_time_blitz" />
+                    </RadioGroup>
+                </LinearLayout>
+
+                <!-- Three ways to play, each on its own screen. -->
+                <LinearLayout
+                    android:id="@+id/rowsPlay"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
                     android:orientation="vertical">
 
-                    <RadioButton
-                        android:id="@+id/rbJoinAny"
+                    <include
+                        android:id="@+id/rowLobby"
+                        layout="@layout/view_list_row"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:checked="true"
-                        android:text="@string/online_color_any" />
+                        android:layout_height="wrap_content" />
 
-                    <RadioButton
-                        android:id="@+id/rbJoinBlack"
+                    <include
+                        android:id="@+id/rowCreate"
+                        layout="@layout/view_list_row"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/play_black" />
+                        android:layout_height="wrap_content" />
 
-                    <RadioButton
-                        android:id="@+id/rbJoinWhite"
+                    <include
+                        android:id="@+id/rowJoin"
+                        layout="@layout/view_list_row"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/play_white" />
-                </RadioGroup>
-
-                <Button
-                    android:id="@+id/btnJoin"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/online_join_action" />
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

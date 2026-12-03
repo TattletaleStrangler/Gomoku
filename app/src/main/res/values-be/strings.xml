@@ -127,6 +127,14 @@
     <string name="account_email_password_note">Увядзі цяперашні пароль, каб змяніць email: на гэты адрас прыходзяць коды скідання.</string>
     <string name="account_forgot_password">Забылі пароль?</string>
     <string name="account_hint">Мянушка з 3–24 літар, лічбаў, знакаў падкрэслівання або злучкі; пароль з 8–72 сімвалаў.</string>
+    <!-- The online hub: quick match, its settings, and the three ways to play. -->
+    <string name="copy">Капіяваць</string>
+    <string name="share">Падзяліцца</string>
+    <string name="create">Стварыць</string>
+    <string name="filter_any">Любы</string>
+    <string name="code_copied">Код скапіяваны: %1$s</string>
+    <string name="online_share_text">Гомоку: код пакоя %1$s</string>
+    <string name="online_create_hint">Правілы і кантроль часу вызначаеце вы: сапернік увойдзе па кодзе.</string>
     <string name="account_working">Пачакайце…</string>
 
     <string name="online_title">Гульня анлайн</string>

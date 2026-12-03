@@ -126,6 +126,14 @@
     <string name="account_email_password_note">Das aktuelle Passwort eingeben, um die E-Mail zu ändern: die Zurücksetzungs-Codes gehen an diese Adresse.</string>
     <string name="account_forgot_password">Passwort vergessen?</string>
     <string name="account_hint">Ein Nickname aus 3–24 Buchstaben, Ziffern, Unterstrich oder Bindestrich; ein Passwort aus 8–72 Zeichen.</string>
+    <!-- The online hub: quick match, its settings, and the three ways to play. -->
+    <string name="copy">Kopieren</string>
+    <string name="share">Teilen</string>
+    <string name="create">Erstellen</string>
+    <string name="filter_any">Beliebig</string>
+    <string name="code_copied">Code kopiert: %1$s</string>
+    <string name="online_share_text">Gomoku-Raumcode: %1$s</string>
+    <string name="online_create_hint">Regel und Zeitkontrolle legst du fest: der Gegner tritt mit dem Code bei.</string>
     <string name="account_working">Bitte warten…</string>
 
     <string name="online_title">Onlinespiel</string>

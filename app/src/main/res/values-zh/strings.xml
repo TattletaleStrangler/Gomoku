@@ -125,6 +125,14 @@
     <string name="account_email_password_note">输入当前密码以更换邮箱：重置码将发送到该地址。</string>
     <string name="account_forgot_password">忘记密码？</string>
     <string name="account_hint">昵称由 3–24 个字母、数字、下划线或连字符组成；密码 8–72 个字符。</string>
+    <!-- The online hub: quick match, its settings, and the three ways to play. -->
+    <string name="copy">复制</string>
+    <string name="share">分享</string>
+    <string name="create">创建</string>
+    <string name="filter_any">任意</string>
+    <string name="code_copied">已复制代码：%1$s</string>
+    <string name="online_share_text">围棋房间代码：%1$s</string>
+    <string name="online_create_hint">规则和时间由你设定: 对手凭代码加入。</string>
     <string name="account_working">请稍候…</string>
 
     <string name="online_title">联网对局</string>
