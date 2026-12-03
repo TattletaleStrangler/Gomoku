@@ -203,7 +203,6 @@
     <string name="online_replay_vs">vs %1$s</string>
     <string name="online_leaders">Leaderboard</string>
     <string name="online_leaders_empty">Nobody has finished a game yet</string>
-    <string name="leaderboard_rank">#%1$d %2$s</string>
     <string name="leaderboard_record">W/L/D: %1$d/%2$d/%3$d</string>
     <string name="online_rematch">Play again</string>
     <string name="online_block">Block the opponent</string>

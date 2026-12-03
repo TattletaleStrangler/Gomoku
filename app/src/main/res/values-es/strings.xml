@@ -163,7 +163,6 @@
     <string name="online_replay_vs">vs %1$s</string>
     <string name="online_leaders">Tabla de clasificación</string>
     <string name="online_leaders_empty">Todavía nadie ha terminado una partida</string>
-    <string name="leaderboard_rank">#%1$d %2$s</string>
     <string name="leaderboard_record">V/D/E: %1$d/%2$d/%3$d</string>
     <string name="online_rematch">Jugar otra vez</string>
     <string name="online_block">Bloquear al rival</string>

@@ -162,7 +162,6 @@
     <string name="online_replay_vs">%1$s との対局</string>
     <string name="online_leaders">ランキング</string>
     <string name="online_leaders_empty">まだ誰も対局を終えていません</string>
-    <string name="leaderboard_rank">#%1$d %2$s</string>
     <string name="leaderboard_record">勝/負/分: %1$d/%2$d/%3$d</string>
     <string name="online_rematch">もう一局</string>
     <string name="online_block">相手をブロック</string>

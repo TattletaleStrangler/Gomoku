@@ -157,7 +157,6 @@
     <string name="online_replay_vs">%1$s के विरुद्ध</string>
     <string name="online_leaders">लीडरबोर्ड</string>
     <string name="online_leaders_empty">अभी तक किसी ने गेम पूरी नहीं की</string>
-    <string name="leaderboard_rank">#%1$d %2$s</string>
     <string name="leaderboard_record">जी/हा/ड्रॉ: %1$d/%2$d/%3$d</string>
     <string name="online_rematch">फिर खेलें</string>
     <string name="online_block">प्रतिद्वंद्वी को ब्लॉक करें</string>

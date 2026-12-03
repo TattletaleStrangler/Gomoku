@@ -12,6 +12,7 @@ import com.oldmermaidman.gomoku.R
 import com.oldmermaidman.gomoku.databinding.ActivityOnlineLobbyBinding
 import com.oldmermaidman.gomoku.databinding.ItemLobbyGameBinding
 import com.oldmermaidman.gomoku.online.LobbyFilters
+import com.oldmermaidman.gomoku.online.LobbyRow
 import com.oldmermaidman.gomoku.online.LobbyUi
 import com.oldmermaidman.gomoku.online.OnlineLobbyViewModel
 import com.oldmermaidman.gomoku.prefs.AppSettings
@@ -26,7 +27,10 @@ import com.oldmermaidman.gomoku.prefs.AppSettings
  * without applying changes nothing — the search only ever sees what was applied.
  *
  * Rows are plain views rather than a RecyclerView, as on the room screen: the server
- * caps the list at fifty and one player can only ever hold one room.
+ * caps the list at fifty and one player can only ever hold one room. Each row is
+ * structured (the sample in samples/…html): avatar + «nick · rating», the settings as
+ * badges, and the join action spelled out — the old one-line text hid both the meaning
+ * and the place to tap.
  */
 class OnlineLobbyActivity : AppCompatActivity() {
 
@@ -178,19 +182,51 @@ class OnlineLobbyActivity : AppCompatActivity() {
         binding.tvLobbyEmpty.visibility = if (message == null) View.GONE else View.VISIBLE
         binding.tvLobbyEmpty.setTextColor(if (error != null) theme.timeLow else theme.statusText)
 
-        for (row in ui.rows) {
+        for (dto in ui.rows) {
+            // The shape comes from the pure model, the labels from this screen.
+            val row = LobbyRow.from(dto)
             val item = ItemLobbyGameBinding.inflate(layoutInflater, binding.lobbyList, false)
-            item.tvLobbyRow.text = listOfNotNull(
-                row.creatorNickname.ifEmpty { null },
-                row.creatorRating?.toString(),
-                getString(ruleName(row.rule)),
-                getString(timeName(row.timeControl)),
-                getString(colorName(row.creatorColor)),
-            ).joinToString(" · ")
-            item.tvLobbyRow.setTextColor(theme.statusText)
-            item.root.setOnClickListener { viewModel.join(row) }
+            item.rowTitle.text = row.title()
+            item.rowAvatar.text = row.avatar()
+            item.badgeRule.text = getString(ruleName(row.rule))
+            item.badgeTime.text = getString(timeName(row.timeControl))
+            item.badgeColor.text = getString(colorName(row.creatorColor))
+            styleRow(item)
+            item.root.setOnClickListener { viewModel.join(dto) }
             binding.lobbyList.addView(item.root)
         }
+    }
+
+    /**
+     * Colours one row for the current theme: the avatar and the badges sit on a tint
+     * of the accent, the action is a small accent button. Painted per row because the
+     * rows are inflated fresh on every render, like everywhere else in the app.
+     */
+    private fun styleRow(item: ItemLobbyGameBinding) {
+        val d = resources.displayMetrics.density
+        val tint = ThemeSupport.dimmed(theme.accent, 36)
+
+        item.rowAvatar.background = GradientDrawable().apply {
+            cornerRadius = 20 * d
+            setColor(tint)
+        }
+        item.rowAvatar.setTextColor(theme.accent)
+        item.rowTitle.setTextColor(theme.statusText)
+
+        listOf(item.badgeRule, item.badgeTime, item.badgeColor).forEach { badge ->
+            badge.background = GradientDrawable().apply {
+                cornerRadius = 11 * d
+                setColor(tint)
+            }
+            badge.setTextColor(theme.accent)
+        }
+
+        item.rowAction.background = GradientDrawable().apply {
+            cornerRadius = 16 * d
+            setColor(theme.panelBackground)
+            setStroke(maxOf(1, (1 * d).toInt()), ThemeSupport.dimmed(theme.accent, 140))
+        }
+        item.rowAction.setTextColor(theme.accent)
     }
 
     private fun applyTheme() {

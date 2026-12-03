@@ -163,7 +163,6 @@
     <string name="online_replay_vs">对阵 %1$s</string>
     <string name="online_leaders">排行榜</string>
     <string name="online_leaders_empty">还没有人完成对局</string>
-    <string name="leaderboard_rank">#%1$d %2$s</string>
     <string name="leaderboard_record">胜/负/和：%1$d/%2$d/%3$d</string>
     <string name="online_rematch">再来一局</string>
     <string name="online_block">屏蔽对手</string>

@@ -156,7 +156,6 @@
     <string name="online_replay_vs">%1$s-ға қарсы</string>
     <string name="online_leaders">Көшбасшылар тақтасы</string>
     <string name="online_leaders_empty">Әзірге ешкім ойынды аяқтамаған</string>
-    <string name="leaderboard_rank">#%1$d %2$s</string>
     <string name="leaderboard_record">Ж/Ұ/Т: %1$d/%2$d/%3$d</string>
     <string name="online_rematch">Тағы ойнау</string>
     <string name="online_block">Қарсыласты бұғаттау</string>

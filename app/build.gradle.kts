@@ -56,8 +56,8 @@ android {
         applicationId = "com.oldmermaidman.gomoku"
         minSdk = 26
         targetSdk = 36
-        versionCode = 35
-        versionName = "1.34"
+        versionCode = 36
+        versionName = "1.35"
 
         // Only the shipped languages. Without this the libraries drag in their own
         // translations, and a device in a language the app does not ship would mix

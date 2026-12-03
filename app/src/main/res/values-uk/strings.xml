@@ -162,7 +162,6 @@
     <string name="online_replay_vs">проти %1$s</string>
     <string name="online_leaders">Таблиця лідерів</string>
     <string name="online_leaders_empty">Ще ніхто не завершив партію</string>
-    <string name="leaderboard_rank">#%1$d %2$s</string>
     <string name="leaderboard_record">Пер./Пор./Ніч.: %1$d/%2$d/%3$d</string>
     <string name="online_rematch">Зіграти ще раз</string>
     <string name="online_block">Заблокувати суперника</string>

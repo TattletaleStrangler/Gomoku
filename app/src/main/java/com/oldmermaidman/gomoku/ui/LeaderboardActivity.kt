@@ -9,7 +9,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import com.oldmermaidman.gomoku.R
 import com.oldmermaidman.gomoku.databinding.ActivityLeaderboardBinding
-import com.oldmermaidman.gomoku.databinding.ItemLobbyGameBinding
+import com.oldmermaidman.gomoku.databinding.ItemLeaderRowBinding
 import com.oldmermaidman.gomoku.net.dto.LeaderboardRowDto
 import com.oldmermaidman.gomoku.online.LeaderboardUi
 import com.oldmermaidman.gomoku.online.LeaderboardViewModel
@@ -60,20 +60,34 @@ class LeaderboardActivity : AppCompatActivity() {
         binding.tvLeadersEmpty.setTextColor(if (error != null) theme.timeLow else theme.statusText)
 
         for (row in ui.rows) {
-            val item = ItemLobbyGameBinding.inflate(layoutInflater, binding.leadersList, false)
-            item.tvLobbyRow.text = rowText(row)
+            // Structured row (the sample): place, avatar, name with the record, rating.
+            val item = ItemLeaderRowBinding.inflate(layoutInflater, binding.leadersList, false)
             val mine = ui.you.isNotEmpty() && row.nickname == ui.you
-            item.tvLobbyRow.setTextColor(if (mine) theme.accent else theme.statusText)
+            item.rowRank.text = getString(R.string.stats_value, row.rank)
+            item.rowAvatar.text = row.nickname.trim().firstOrNull()?.uppercase() ?: "?"
+            item.rowTitle.text = row.nickname
+            item.rowRecord.text = getString(
+                R.string.leaderboard_record, row.wins, row.losses, row.draws
+            )
+            item.rowRating.text = getString(R.string.stats_value, row.rating)
+            styleRow(item, mine)
             binding.leadersList.addView(item.root)
         }
     }
 
-    /** "#1 ann · 1284 · W/L/D: 12/3/1". */
-    private fun rowText(row: LeaderboardRowDto): String = listOf(
-        getString(R.string.leaderboard_rank, row.rank, row.nickname),
-        row.rating.toString(),
-        getString(R.string.leaderboard_record, row.wins, row.losses, row.draws),
-    ).joinToString(" · ")
+    /** The player's own row is accented, so it is found among the others at a glance. */
+    private fun styleRow(item: ItemLeaderRowBinding, mine: Boolean) {
+        val d = resources.displayMetrics.density
+        item.rowRank.setTextColor(ThemeSupport.dimmed(theme.statusText))
+        item.rowAvatar.background = android.graphics.drawable.GradientDrawable().apply {
+            cornerRadius = 20 * d
+            setColor(ThemeSupport.dimmed(theme.accent, if (mine) 90 else 36))
+        }
+        item.rowAvatar.setTextColor(theme.accent)
+        item.rowTitle.setTextColor(if (mine) theme.accent else theme.statusText)
+        item.rowRecord.setTextColor(ThemeSupport.dimmed(theme.statusText))
+        item.rowRating.setTextColor(if (mine) theme.accent else theme.statusText)
+    }
 
     private fun applyTheme() {
         theme = Themes.byId(AppSettings(this).theme)

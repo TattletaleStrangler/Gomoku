@@ -156,7 +156,6 @@
     <string name="online_replay_vs">vastaan %1$s</string>
     <string name="online_leaders">Tulostaulukko</string>
     <string name="online_leaders_empty">Kukaan ei ole vielä päättänyt peliä</string>
-    <string name="leaderboard_rank">#%1$d %2$s</string>
     <string name="leaderboard_record">V/H/T: %1$d/%2$d/%3$d</string>
     <string name="online_rematch">Pelaa uudelleen</string>
     <string name="online_block">Estä vastustaja</string>
