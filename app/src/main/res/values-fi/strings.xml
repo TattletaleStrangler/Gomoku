@@ -16,6 +16,11 @@
 
     <!-- Settings screen -->
     <string name="settings_title">Asetukset</string>
+    <!-- Settings sections: the groups the screen is organized by. -->
+    <string name="settings_board">Lauda</string>
+    <string name="settings_sound">Ääni</string>
+    <string name="settings_app">Sovellus</string>
+    <string name="settings_instant">Muutokset tulevat voimaan heti</string>
     <string name="apply">Käytä</string>
     <string name="cancel">Peruuta</string>
     <string name="play_as">Pelaat</string>

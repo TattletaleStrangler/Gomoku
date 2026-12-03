@@ -16,6 +16,11 @@
 
     <!-- Settings screen -->
     <string name="settings_title">Налаштування</string>
+    <!-- Settings sections: the groups the screen is organized by. -->
+    <string name="settings_board">Дошка</string>
+    <string name="settings_sound">Звук</string>
+    <string name="settings_app">Додаток</string>
+    <string name="settings_instant">Зміни набирають чинності одразу</string>
     <string name="apply">Застосувати</string>
     <string name="cancel">Скасувати</string>
     <string name="play_as">Ви граєте</string>

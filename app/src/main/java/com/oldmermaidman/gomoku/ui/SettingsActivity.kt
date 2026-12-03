@@ -27,11 +27,15 @@ import com.oldmermaidman.gomoku.prefs.AppSettings
  * Settings as a full screen rather than a modal dialog: a dialog interrupts the
  * game and cramps its content, while a screen has room for the whole list.
  *
+ * The screen is grouped into sections and has **no «Apply»** (the sample in
+ * samples/gomoku-ui-sample.html): every change is written to [AppSettings] the moment
+ * it is made, so «back» can no longer lose what was chosen — the old footer asked the
+ * player to remember an extra step and punished the natural way out. The values are
+ * still handed back to [com.oldmermaidman.gomoku.MainActivity] as an activity result
+ * (from [finish]), so the running game picks them up exactly as before.
+ *
  * The statistics have a screen of their own ([StatsActivity], the owner's item 3):
  * this one only opens it and passes on the fact that they were cleared there.
- *
- * The chosen values travel back to [com.oldmermaidman.gomoku.MainActivity] as an
- * activity result, so the game state itself stays owned by the view model.
  */
 class SettingsActivity : AppCompatActivity() {
 
@@ -93,6 +97,17 @@ class SettingsActivity : AppCompatActivity() {
     /** Journal button; its label carries the number of saved reports. */
     private lateinit var crashLogButton: Button
 
+    /**
+     * Builds the result carrying the chosen values. Assigned once the controls exist;
+     * [finish] sends it however the screen is left — the arrow, the gesture, anything.
+     */
+    private var valuesProvider: () -> Intent = { Intent() }
+
+    override fun finish() {
+        setResult(Activity.RESULT_OK, valuesProvider())
+        super.finish()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
@@ -128,13 +143,13 @@ class SettingsActivity : AppCompatActivity() {
             getString(Locales.labelRes(tag))
         }
 
-        fun selectedTheme(): GomokuTheme = Themes.byId(
-            when (rgTheme.checkedRadioButtonId) {
-                R.id.rbThemeDark -> AppSettings.THEME_DARK
-                R.id.rbThemeWarm -> AppSettings.THEME_WARM
-                else -> AppSettings.THEME_LIGHT
-            }
-        )
+        fun selectedThemeId(): Int = when (rgTheme.checkedRadioButtonId) {
+            R.id.rbThemeDark -> AppSettings.THEME_DARK
+            R.id.rbThemeWarm -> AppSettings.THEME_WARM
+            else -> AppSettings.THEME_LIGHT
+        }
+
+        fun selectedTheme(): GomokuTheme = Themes.byId(selectedThemeId())
 
         fun controlName(control: TimeControl): Int = when (control) {
             TimeControl.CLASSIC -> R.string.mode_classic
@@ -162,15 +177,24 @@ class SettingsActivity : AppCompatActivity() {
             else -> TimeControl.NONE.ordinal
         }
 
-        // The theme is previewed as soon as it is picked, but only saved on Apply.
+        // The theme applies the moment it is picked — there is nothing left to confirm.
         fun previewTheme() {
             val theme = selectedTheme()
             ThemeSupport.applyWindow(this, root, theme)
             ThemeSupport.tintHierarchy(root, theme)
+            findViewById<TextView>(R.id.tvSettingsHint)
+                .setTextColor(ThemeSupport.dimmed(theme.statusText))
         }
 
-        fun applyAndFinish() {
-            val data = Intent().apply {
+        fun checkedLevel(): Int = when (rgLevel.checkedRadioButtonId) {
+            R.id.rbLevelEasy -> AppSettings.LEVEL_EASY
+            R.id.rbLevelStrong -> AppSettings.LEVEL_STRONG
+            else -> AppSettings.LEVEL_NORMAL
+        }
+
+        /** What the running game needs to pick the changes up when the screen closes. */
+        valuesProvider = {
+            Intent().apply {
                 putExtra(
                     EXTRA_PLAYER_COLOR,
                     if (rgColor.checkedRadioButtonId == R.id.rbColorWhite) Stone.WHITE.name
@@ -178,29 +202,13 @@ class SettingsActivity : AppCompatActivity() {
                 )
                 putExtra(EXTRA_FORBIDDEN, swForbidden.isChecked)
                 putExtra(EXTRA_SHOW_NUMBERS, swNumbers.isChecked)
-                putExtra(
-                    EXTRA_AI_LEVEL,
-                    when (rgLevel.checkedRadioButtonId) {
-                        R.id.rbLevelEasy -> AppSettings.LEVEL_EASY
-                        R.id.rbLevelStrong -> AppSettings.LEVEL_STRONG
-                        else -> AppSettings.LEVEL_NORMAL
-                    }
-                )
-                putExtra(
-                    EXTRA_THEME,
-                    when (rgTheme.checkedRadioButtonId) {
-                        R.id.rbThemeDark -> AppSettings.THEME_DARK
-                        R.id.rbThemeWarm -> AppSettings.THEME_WARM
-                        else -> AppSettings.THEME_LIGHT
-                    }
-                )
+                putExtra(EXTRA_AI_LEVEL, checkedLevel())
+                putExtra(EXTRA_THEME, selectedThemeId())
                 putExtra(EXTRA_SOUND_ENABLED, swSound.isChecked)
                 putExtra(EXTRA_SOUND_VOLUME, sbVolume.progress)
                 putExtra(EXTRA_GAME_MODE, checkedMode())
                 putExtra(EXTRA_STATS_RESET, statsReset)
             }
-            setResult(Activity.RESULT_OK, data)
-            finish()
         }
 
         // ---- initial values ------------------------------------------------
@@ -271,17 +279,36 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         // ---- listeners -----------------------------------------------------
+        // Every listener saves at once: the screen has no «Apply», so the value the
+        // player sees is the value that is already kept (the sample's whole point).
 
-        swSound.setOnCheckedChangeListener { _, checked -> sbVolume.isEnabled = checked }
+        rgColor.setOnCheckedChangeListener { _, checkedId ->
+            settings.playerColor =
+                if (checkedId == R.id.rbColorWhite) Stone.WHITE else Stone.BLACK
+        }
+        rgLevel.setOnCheckedChangeListener { _, _ -> settings.aiLevel = checkedLevel() }
+        rgMode.setOnCheckedChangeListener { _, _ -> settings.gameMode = checkedMode() }
+        swForbidden.setOnCheckedChangeListener { _, checked -> settings.forbiddenMoves = checked }
+        swNumbers.setOnCheckedChangeListener { _, checked -> settings.showMoveNumbers = checked }
+
+        swSound.setOnCheckedChangeListener { _, checked ->
+            settings.soundEnabled = checked
+            sbVolume.isEnabled = checked
+        }
         sbVolume.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) =
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
                 showVolume(progress)
+                settings.soundVolumeStep = progress
+            }
 
             override fun onStartTrackingTouch(seekBar: SeekBar?) = Unit
 
             override fun onStopTrackingTouch(seekBar: SeekBar?) = Unit
         })
-        rgTheme.setOnCheckedChangeListener { _, _ -> previewTheme() }
+        rgTheme.setOnCheckedChangeListener { _, _ ->
+            settings.theme = selectedThemeId()
+            previewTheme()
+        }
 
         // The statistics live on their own screen; a reset there comes back as a result.
         findViewById<Button>(R.id.btnStats).setOnClickListener {
@@ -296,9 +323,6 @@ class SettingsActivity : AppCompatActivity() {
             val url = BuildConfig.API_BASE_URL.trimEnd('/') + "/legal/privacy"
             startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
         }
-
-        findViewById<Button>(R.id.btnCancel).setOnClickListener { finish() }
-        findViewById<Button>(R.id.btnApply).setOnClickListener { applyAndFinish() }
 
         previewTheme()
     }

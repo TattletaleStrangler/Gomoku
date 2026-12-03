@@ -16,6 +16,11 @@
 
     <!-- Settings screen -->
     <string name="settings_title">सेटिंग्स</string>
+    <!-- Settings sections: the groups the screen is organized by. -->
+    <string name="settings_board">बोर्ड</string>
+    <string name="settings_sound">ध्वनि</string>
+    <string name="settings_app">ऐप</string>
+    <string name="settings_instant">परिवर्तन तुरंत लागू होते हैं</string>
     <string name="apply">लागू करें</string>
     <string name="cancel">रद्द करें</string>
     <string name="play_as">आप खेलते हैं</string>

@@ -20,6 +20,11 @@
 
     <!-- Settings screen -->
     <string name="settings_title">Настройки</string>
+    <!-- Settings sections: the groups the screen is organized by. -->
+    <string name="settings_board">Доска</string>
+    <string name="settings_sound">Звук</string>
+    <string name="settings_app">Приложение</string>
+    <string name="settings_instant">Изменения применяются сразу</string>
     <string name="apply">Применить</string>
     <string name="cancel">Отмена</string>
     <string name="play_as">Вы играете</string>

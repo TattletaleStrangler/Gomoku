@@ -16,6 +16,11 @@
 
     <!-- Settings screen -->
     <string name="settings_title">Einstellungen</string>
+    <!-- Settings sections: the groups the screen is organized by. -->
+    <string name="settings_board">Brett</string>
+    <string name="settings_sound">Klang</string>
+    <string name="settings_app">Anwendung</string>
+    <string name="settings_instant">Änderungen werden sofort übernommen</string>
     <string name="apply">Übernehmen</string>
     <string name="cancel">Abbrechen</string>
     <string name="play_as">Du spielst</string>

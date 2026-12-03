@@ -16,6 +16,11 @@
 
     <!-- Settings screen -->
     <string name="settings_title">设置</string>
+    <!-- Settings sections: the groups the screen is organized by. -->
+    <string name="settings_board">棋盘</string>
+    <string name="settings_sound">音效</string>
+    <string name="settings_app">应用</string>
+    <string name="settings_instant">更改立即生效</string>
     <string name="apply">应用</string>
     <string name="cancel">取消</string>
     <string name="play_as">你执</string>

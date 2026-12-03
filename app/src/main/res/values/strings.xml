@@ -20,6 +20,11 @@
 
     <!-- Settings screen -->
     <string name="settings_title">Settings</string>
+    <!-- Settings sections: the groups the screen is organized by. -->
+    <string name="settings_board">Board</string>
+    <string name="settings_sound">Sound</string>
+    <string name="settings_app">App</string>
+    <string name="settings_instant">Changes apply immediately</string>
     <string name="apply">Apply</string>
     <string name="cancel">Cancel</string>
     <string name="play_as">You play</string>

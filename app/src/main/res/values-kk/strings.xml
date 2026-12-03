@@ -16,6 +16,11 @@
 
     <!-- Settings screen -->
     <string name="settings_title">Параметрлер</string>
+    <!-- Settings sections: the groups the screen is organized by. -->
+    <string name="settings_board">Тақта</string>
+    <string name="settings_sound">Дыбыс</string>
+    <string name="settings_app">Қолданба</string>
+    <string name="settings_instant">Өзгерістер бірден қолданылады</string>
     <string name="apply">Қолдану</string>
     <string name="cancel">Болдырмау</string>
     <string name="play_as">Сіз ойнайсыз</string>

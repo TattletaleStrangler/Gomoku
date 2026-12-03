@@ -15,6 +15,11 @@
 
     <!-- Settings screen -->
     <string name="settings_title">設定</string>
+    <!-- Settings sections: the groups the screen is organized by. -->
+    <string name="settings_board">盤</string>
+    <string name="settings_sound">サウンド</string>
+    <string name="settings_app">アプリ</string>
+    <string name="settings_instant">変更はすぐに適用されます</string>
     <string name="apply">適用</string>
     <string name="cancel">キャンセル</string>
     <string name="play_as">あなたの石</string>
