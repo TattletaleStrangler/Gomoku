@@ -24,15 +24,30 @@
             android:contentDescription="@string/online_back"
             android:src="@drawable/ic_back" />
 
-        <TextView
-            android:id="@+id/tvStatsTitle"
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:text="@string/stats_title"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvStatsTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/stats_title"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!-- These numbers are the offline record against the computer; the ranked
+                 record lives on the profile. The subtitle keeps the two apart. -->
+            <TextView
+                android:id="@+id/tvStatsSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/stats_subtitle"
+                android:textSize="12sp" />
+        </LinearLayout>
     </LinearLayout>
 
     <!-- The tables themselves are built in code from the stored statistics. -->

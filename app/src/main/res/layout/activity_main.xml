@@ -15,7 +15,9 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <!-- Title over difficulty on the left, screen icons on the right. -->
+    <!-- Title over difficulty on the left, screen icons on the right.
+         Profile and Online left the icon row: both are bottom tabs now, and the
+         remaining icons belong to this screen alone (moves, theme, settings). -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -50,33 +52,22 @@
                 android:maxLines="1"
                 android:textSize="12sp" />
 
-            <!-- Who is signed in; hidden while nobody is. Tapping the icon opens the
-                 profile, so the account is reachable from here, not only online. -->
+            <!-- Who is signed in; hidden while nobody is. The line itself opens the
+                 profile tab, so the account stays reachable from the game screen. -->
             <TextView
                 android:id="@+id/tvNickname"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
                 android:ellipsize="end"
+                android:focusable="true"
                 android:maxLines="1"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
                 android:textSize="12sp"
                 android:visibility="gone" />
         </LinearLayout>
-
-        <ImageButton
-            android:id="@+id/btnProfile"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/account_title"
-            android:src="@drawable/ic_account" />
-
-        <ImageButton
-            android:id="@+id/btnOnline"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/online"
-            android:src="@drawable/ic_online" />
 
         <ImageButton
             android:id="@+id/btnHistory"
@@ -181,5 +172,13 @@
             android:layout_weight="1"
             android:text="@string/resign" />
     </LinearLayout>
+
+    <!-- Bottom tabs: the actions stay above them, so a game in progress never hides
+         the way to the other sections. -->
+    <include
+        android:id="@+id/tabs"
+        layout="@layout/view_tabbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
 </LinearLayout>

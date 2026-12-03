@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    The profile screen: sign-in when signed out, and when signed in — the rating with
+    the record that belongs to it (ranked games only, server rule 0.20.0), the email
+    of a password reset, the links to the game sections and the destructive actions.
+
+    The per-level statistics against the computer live on their own screen
+    (StatsActivity) and are deliberately NOT repeated here: two records with the same
+    captions but different meaning is exactly the confusion this layout avoids.
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/accountRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <!-- Top bar: back to the game, and the screen title. -->
+    <!-- Top bar: back to the previous screen, and the screen title. -->
     <LinearLayout
         android:id="@+id/accountTopBar"
         android:layout_width="match_parent"
@@ -31,7 +40,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:text="@string/account_title"
+            android:text="@string/profile_title"
             android:textSize="20sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -114,7 +123,7 @@
                     android:text="@string/account_forgot_password" />
             </LinearLayout>
 
-            <!-- Signed in: the profile, the way back to play, and the destructive rows. -->
+            <!-- Signed in: the card, the ranked record, the account, the sections. -->
             <LinearLayout
                 android:id="@+id/groupSignedIn"
                 android:layout_width="match_parent"
@@ -122,37 +131,172 @@
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <TextView
-                    android:id="@+id/tvSignedInAs"
+                <!-- Card: who this is and where the rating stands. Background of the
+                     panel and of the cells is painted in code per theme. -->
+                <LinearLayout
+                    android:id="@+id/cardProfile"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="14dp">
 
-                <TextView
-                    android:id="@+id/tvAccountRating"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textSize="15sp" />
+                    <TextView
+                        android:id="@+id/tvAvatar"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:gravity="center"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
 
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvProfileNick"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <!-- Rating and how many ranked games produced it. -->
+                        <TextView
+                            android:id="@+id/tvAccountRating"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- The record for the rating: ranked games only (0.20.0). Cells
+                     open the game history, where every rated game is listed. -->
                 <TextView
-                    android:id="@+id/tvAccountStats"
-                    android:layout_width="match_parent"
+                    android:id="@+id/tvRankedLabel"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="18dp"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/profile_ranked"
                     android:textSize="14sp" />
 
-                <!--
-                    Email: where a password reset code goes. The address is stored only
-                    after the code sent to it is typed back, so the state line below is
-                    either "confirmed", "code sent to …" or nothing at all.
-                -->
+                <LinearLayout
+                    android:id="@+id/stripRanked"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/cellWins"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:id="@+id/tvRankedWins"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/capWins"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/stats_wins"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cellLosses"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:id="@+id/tvRankedLosses"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/capLosses"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/stats_losses"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cellDraws"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:id="@+id/tvRankedDraws"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/capDraws"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/stats_draws"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Account: the address a password reset goes to. -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/account_title"
+                    android:textStyle="bold" />
+
                 <EditText
                     android:id="@+id/etEmail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
                     android:hint="@string/account_email"
                     android:importantForAutofill="no"
                     android:inputType="textEmailAddress"
@@ -195,27 +339,38 @@
                     android:text="@string/account_email_save" />
 
                 <Button
-                    android:id="@+id/btnPlay"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/account_play" />
-
-                <Button
                     android:id="@+id/btnSignOut"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="16dp"
                     android:text="@string/account_sign_out" />
 
+                <!-- Section rows (Statistics, History, Leaderboard, Blocked): built in
+                     code from data, so the set stays one list instead of four copies
+                     of the same markup. -->
+                <LinearLayout
+                    android:id="@+id/rowsGames"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical" />
+
+                <!-- Destructive last, and apart from everything else. -->
                 <Button
                     android:id="@+id/btnDelete"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="24dp"
                     android:text="@string/account_delete" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
+
+    <!-- Bottom tabs: this screen is the Profile tab (and the sign-in form behind it). -->
+    <include
+        android:id="@+id/tabs"
+        layout="@layout/view_tabbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
 </LinearLayout>

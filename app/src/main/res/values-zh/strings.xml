@@ -2,6 +2,8 @@
 <!-- Chinese translations. -->
 <resources>
     <string name="app_name">Gomoku</string>
+    <!-- Bottom tabs of the root screens. -->
+    <string name="tab_game">游戏</string>
 
     <!-- Action buttons -->
     <string name="new_game">新对局</string>
@@ -47,6 +49,7 @@
 
     <!-- Statistics -->
     <string name="stats_title">统计</string>
+    <string name="stats_subtitle">对战电脑 — 按难度</string>
     <string name="stats_wins">胜</string>
     <string name="stats_losses">负</string>
     <string name="stats_draws">和</string>
@@ -109,9 +112,10 @@
     <string name="account_delete_message">账号及其对局将被删除，此操作无法撤销。</string>
     <string name="account_delete_confirm">删除</string>
     <string name="account_delete_password">输入密码确认</string>
-    <string name="account_signed_in_as">已登录为 %1$s</string>
-    <string name="account_rating">等级分：%1$d</string>
-    <string name="account_stats">胜 %1$d · 负 %2$d · 和 %3$d</string>
+    <!-- The profile card: the rating and the record that belongs to it (ranked games). -->
+    <string name="profile_title">个人资料</string>
+    <string name="profile_summary">评分 %1$d · %2$d 局</string>
+    <string name="profile_ranked">排位对局</string>
     <string name="account_email">邮箱</string>
     <string name="account_email_save">保存邮箱</string>
     <string name="account_email_sent">确认码已发送至 %1$s</string>
@@ -120,7 +124,6 @@
     <string name="account_current_password">当前密码</string>
     <string name="account_email_password_note">输入当前密码以更换邮箱：重置码将发送到该地址。</string>
     <string name="account_forgot_password">忘记密码？</string>
-    <string name="account_play">联网对局</string>
     <string name="account_hint">昵称由 3–24 个字母、数字、下划线或连字符组成；密码 8–72 个字符。</string>
     <string name="account_working">请稍候…</string>
 

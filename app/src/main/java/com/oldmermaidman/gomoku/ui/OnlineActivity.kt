@@ -79,6 +79,11 @@ class OnlineActivity : AppCompatActivity() {
         binding.btnBlocked.setOnClickListener {
             startActivity(OnlineBlocksActivity.intent(this))
         }
+        // Bottom tabs: this screen is the Online tab; the other two open their roots.
+        binding.tabs?.let { tabs ->
+            tabs.tabGame.setOnClickListener { RootTabs.open(this, R.id.tabGame) }
+            tabs.tabProfile.setOnClickListener { RootTabs.open(this, R.id.tabProfile) }
+        }
 
         viewModel.state.observe(this) { render(it) }
     }
@@ -188,5 +193,6 @@ class OnlineActivity : AppCompatActivity() {
         val tint = ColorStateList.valueOf(theme.statusText)
         binding.btnOnlineBack.imageTintList = tint
         binding.btnOnlineAccount.imageTintList = tint
+        binding.tabs?.let { RootTabs.apply(it, R.id.tabOnline, theme) }
     }
 }

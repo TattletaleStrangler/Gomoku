@@ -347,4 +347,11 @@
         </LinearLayout>
     </ScrollView>
 
+    <!-- Bottom tabs: this screen is the Online tab, the waiting state included. -->
+    <include
+        android:id="@+id/tabs"
+        layout="@layout/view_tabbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
 </LinearLayout>

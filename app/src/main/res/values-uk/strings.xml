@@ -2,6 +2,8 @@
 <!-- Ukrainian translations. -->
 <resources>
     <string name="app_name">Gomoku</string>
+    <!-- Bottom tabs of the root screens. -->
+    <string name="tab_game">Гра</string>
 
     <!-- Action buttons -->
     <string name="new_game">Нова гра</string>
@@ -47,6 +49,7 @@
 
     <!-- Statistics table -->
     <string name="stats_title">Статистика</string>
+    <string name="stats_subtitle">Проти комп\'ютера — за рівнями складності</string>
     <string name="stats_wins">Перемоги</string>
     <string name="stats_losses">Поразки</string>
     <string name="stats_draws">Нічиї</string>
@@ -108,9 +111,10 @@
     <string name="account_delete_message">Акаунт і його партії буде видалено. Цю дію не можна скасувати.</string>
     <string name="account_delete_confirm">Видалити</string>
     <string name="account_delete_password">Пароль для підтвердження</string>
-    <string name="account_signed_in_as">Ви увійшли як %1$s</string>
-    <string name="account_rating">Рейтинг: %1$d</string>
-    <string name="account_stats">Перемоги %1$d · поразки %2$d · нічиї %3$d</string>
+    <!-- The profile card: the rating and the record that belongs to it (ranked games). -->
+    <string name="profile_title">Профіль</string>
+    <string name="profile_summary">Рейтинг %1$d · партій %2$d</string>
+    <string name="profile_ranked">Рейтингові партії</string>
     <string name="account_email">Email</string>
     <string name="account_email_save">Зберегти email</string>
     <string name="account_email_sent">Код підтвердження надіслано на %1$s</string>
@@ -119,7 +123,6 @@
     <string name="account_current_password">Поточний пароль</string>
     <string name="account_email_password_note">Введіть поточний пароль, щоб змінити email: на цю адресу приходять коди скидання.</string>
     <string name="account_forgot_password">Забули пароль?</string>
-    <string name="account_play">Грати онлайн</string>
     <string name="account_hint">Нікнейм: 3–24 літери, цифри, підкреслення або дефіс; пароль: 8–72 символи.</string>
     <string name="account_working">Зачекайте…</string>
 

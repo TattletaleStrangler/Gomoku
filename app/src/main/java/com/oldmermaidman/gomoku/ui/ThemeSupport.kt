@@ -8,6 +8,7 @@ import android.widget.Button
 import android.widget.RadioButton
 import android.widget.SeekBar
 import android.widget.TextView
+import androidx.annotation.ColorInt
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.graphics.drawable.toDrawable
@@ -91,6 +92,13 @@ object ThemeSupport {
             for (i in 0 until root.childCount) tintHierarchy(root.getChildAt(i), theme)
         }
     }
+
+    /**
+     * The same colour at a lower opacity: secondary text (captions, section labels)
+     * reads as quieter without introducing a second palette per theme.
+     */
+    fun dimmed(@ColorInt color: Int, alpha: Int = 160): Int =
+        Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color))
 
     /** Buttons keep the panel colour of the theme and dim their label when disabled. */
     fun styleButton(button: Button, theme: GomokuTheme) {

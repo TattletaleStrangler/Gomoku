@@ -2,6 +2,8 @@
 <!-- Finnish translations. -->
 <resources>
     <string name="app_name">Gomoku</string>
+    <!-- Bottom tabs of the root screens. -->
+    <string name="tab_game">Peli</string>
 
     <!-- Action buttons -->
     <string name="new_game">Uusi peli</string>
@@ -44,6 +46,7 @@
     <string name="mode_timing">%1$s — %2$d min + %3$d s</string>
 
     <string name="stats_title">Tilastot</string>
+    <string name="stats_subtitle">Tietokonetta vastaan — vaikeustasoittain</string>
     <string name="stats_wins">Voitot</string>
     <string name="stats_losses">Häviöt</string>
     <string name="stats_draws">Tasapelit</string>
@@ -102,9 +105,10 @@
     <string name="account_delete_message">Tili ja sen pelit poistetaan. Tätä ei voi peruuttaa.</string>
     <string name="account_delete_confirm">Poista</string>
     <string name="account_delete_password">Vahvista salasanalla</string>
-    <string name="account_signed_in_as">Kirjautuneena nimellä %1$s</string>
-    <string name="account_rating">Vahvuusluku: %1$d</string>
-    <string name="account_stats">Voitot %1$d · häviöt %2$d · tasapelit %3$d</string>
+    <!-- The profile card: the rating and the record that belongs to it (ranked games). -->
+    <string name="profile_title">Profiili</string>
+    <string name="profile_summary">Sijoitus %1$d · %2$d peliä</string>
+    <string name="profile_ranked">Sijoituspelit</string>
     <string name="account_email">Sähköposti</string>
     <string name="account_email_save">Tallenna sähköposti</string>
     <string name="account_email_sent">Vahvistuskoodi lähetettiin osoitteeseen %1$s</string>
@@ -113,7 +117,6 @@
     <string name="account_current_password">Nykyinen salasana</string>
     <string name="account_email_password_note">Syötä nykyinen salasana vaihtaaksesi sähköpostin: palautuskoodit lähetetään tähän osoitteeseen.</string>
     <string name="account_forgot_password">Unohditko salasanan?</string>
-    <string name="account_play">Pelaa verkossa</string>
     <string name="account_hint">Nimimerkki: 3–24 kirjainta, numeroa, alaviivaa tai yhdysmerkkiä; salasana: 8–72 merkkiä.</string>
     <string name="account_working">Odota hetki…</string>
 

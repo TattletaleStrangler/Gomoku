@@ -7,6 +7,8 @@ import android.os.Bundle
 import android.text.InputType
 import android.view.View
 import android.widget.EditText
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -35,6 +37,7 @@ class AccountActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityAccountBinding
     private val viewModel: AccountViewModel by viewModels()
+    private var theme: GomokuTheme = Themes.LIGHT
 
     /** The address already put into the field, so a re-render never fights the typing. */
     private var appliedEmail: String? = null
@@ -56,10 +59,6 @@ class AccountActivity : AppCompatActivity() {
         binding.btnForgotPassword.setOnClickListener {
             startActivity(PasswordResetActivity.intent(this))
         }
-        binding.btnPlay.setOnClickListener {
-            startActivity(OnlineActivity.intent(this))
-            finish()
-        }
         binding.btnSignOut.setOnClickListener { viewModel.signOut() }
         binding.btnDelete.setOnClickListener { confirmDelete() }
         binding.btnSaveEmail.setOnClickListener { confirmSaveEmail() }
@@ -67,7 +66,49 @@ class AccountActivity : AppCompatActivity() {
             viewModel.confirmEmail(binding.etConfirmCode.text.toString())
         }
 
+        // The record cells all lead to the game history: the ranked record is exactly
+        // what that list shows (rating deltas included).
+        val openHistory = View.OnClickListener { startActivity(OnlineHistoryActivity.intent(this)) }
+        binding.cellWins.setOnClickListener(openHistory)
+        binding.cellLosses.setOnClickListener(openHistory)
+        binding.cellDraws.setOnClickListener(openHistory)
+
+        buildSectionRows()
         viewModel.state.observe(this) { render(it) }
+
+        // Bottom tabs: this screen is the Profile tab.
+        binding.tabs?.let { tabs ->
+            tabs.tabGame.setOnClickListener { RootTabs.open(this, R.id.tabGame) }
+            tabs.tabOnline.setOnClickListener { RootTabs.open(this, R.id.tabOnline) }
+        }
+    }
+
+    /**
+     * The section rows (Statistics, History, Leaderboard, Blocked players) are built
+     * from data: four one-liners instead of four copies of the same markup, and the
+     * icon and label always travel together with the screen they open.
+     */
+    private fun buildSectionRows() {
+        val rows = listOf(
+            Triple(R.drawable.ic_chart, R.string.stats_title) { StatsActivity.intent(this) },
+            Triple(R.drawable.ic_history, R.string.online_history) { OnlineHistoryActivity.intent(this) },
+            Triple(R.drawable.ic_trophy, R.string.online_leaders) { LeaderboardActivity.intent(this) },
+            Triple(R.drawable.ic_ban, R.string.blocks_title) { OnlineBlocksActivity.intent(this) },
+        )
+        for ((icon, title, intent) in rows) {
+            val row = layoutInflater.inflate(R.layout.view_list_row, binding.rowsGames, false)
+            val iconView = row.findViewById<ImageView>(R.id.rowIcon)
+            iconView.setImageResource(icon)
+            iconView.imageTintList = ColorStateList.valueOf(theme.statusText)
+            row.findViewById<TextView>(R.id.rowTitle).apply {
+                text = getString(title)
+                setTextColor(theme.statusText)
+            }
+            row.findViewById<ImageView>(R.id.rowChevron)
+                .imageTintList = ColorStateList.valueOf(ThemeSupport.dimmed(theme.statusText))
+            row.setOnClickListener { startActivity(intent()) }
+            binding.rowsGames.addView(row)
+        }
     }
 
     override fun onStart() {
@@ -84,14 +125,19 @@ class AccountActivity : AppCompatActivity() {
         binding.tvAccountError.text = ui.error
         binding.tvAccountError.visibility = if (ui.error == null) View.GONE else View.VISIBLE
 
-        binding.tvSignedInAs.text = getString(R.string.account_signed_in_as, ui.nickname)
-        binding.tvAccountRating.text = getString(R.string.account_rating, ui.rating)
-        binding.tvAccountStats.text = getString(
-            R.string.account_stats,
-            ui.stats.wins,
-            ui.stats.losses,
-            ui.stats.draws,
+        // The card and the cells carry the RANKED record: it sits next to the rating
+        // and the server counts ranked games only (0.20.0). The per-level record
+        // against the computer lives on the statistics screen and is not repeated.
+        binding.tvProfileNick.text = ui.nickname
+        binding.tvAvatar.text = ui.nickname.take(1).uppercase()
+        binding.tvAccountRating.text = getString(
+            R.string.profile_summary,
+            ui.rating,
+            ui.stats.wins + ui.stats.losses + ui.stats.draws,
         )
+        binding.tvRankedWins.text = getString(R.string.stats_value, ui.stats.wins)
+        binding.tvRankedLosses.text = getString(R.string.stats_value, ui.stats.losses)
+        binding.tvRankedDraws.text = getString(R.string.stats_value, ui.stats.draws)
 
         renderEmail(ui)
 
@@ -99,7 +145,6 @@ class AccountActivity : AppCompatActivity() {
         binding.btnSignIn.isEnabled = enabled
         binding.btnRegister.isEnabled = enabled
         binding.btnForgotPassword.isEnabled = enabled
-        binding.btnPlay.isEnabled = enabled
         binding.btnSignOut.isEnabled = enabled
         binding.btnDelete.isEnabled = enabled
         binding.btnSaveEmail.isEnabled = enabled
@@ -180,7 +225,7 @@ class AccountActivity : AppCompatActivity() {
     }
 
     private fun applyTheme() {
-        val theme = Themes.byId(AppSettings(this).theme)
+        theme = Themes.byId(AppSettings(this).theme)
         ThemeSupport.applySystemBarInsets(binding.root)
         ThemeSupport.applyWindow(this, binding.root, theme)
         ThemeSupport.tintHierarchy(binding.root, theme)
@@ -189,5 +234,38 @@ class AccountActivity : AppCompatActivity() {
         binding.tvAccountTitle.setTextColor(theme.statusText)
         binding.tvAccountError.setTextColor(theme.timeLow)
         binding.btnAccountBack.imageTintList = ColorStateList.valueOf(theme.statusText)
+
+        // The card and the three record cells read as tiles of the panel colour.
+        val panel = panelDrawable(theme)
+        binding.cardProfile.background = panel
+        binding.cellWins.background = panelDrawable(theme)
+        binding.cellLosses.background = panelDrawable(theme)
+        binding.cellDraws.background = panelDrawable(theme)
+
+        binding.tvAvatar.setBackgroundColor(
+            ThemeSupport.dimmed(theme.accent, 40)
+        )
+        binding.tvAvatar.setTextColor(theme.accent)
+        binding.tvProfileNick.setTextColor(theme.statusText)
+        binding.tvAccountRating.setTextColor(ThemeSupport.dimmed(theme.statusText))
+        binding.tvRankedLabel.setTextColor(ThemeSupport.dimmed(theme.statusText))
+        binding.tvRankedWins.setTextColor(theme.statusText)
+        binding.tvRankedLosses.setTextColor(theme.statusText)
+        binding.tvRankedDraws.setTextColor(theme.statusText)
+        binding.capWins.setTextColor(ThemeSupport.dimmed(theme.statusText))
+        binding.capLosses.setTextColor(ThemeSupport.dimmed(theme.statusText))
+        binding.capDraws.setTextColor(ThemeSupport.dimmed(theme.statusText))
+
+        // Deleting the account is the one red action on the screen.
+        binding.btnDelete.setTextColor(theme.loss)
+
+        binding.tabs?.let { RootTabs.apply(it, R.id.tabProfile, theme) }
     }
+
+    /** The rounded panel the card and the cells sit on; a fresh drawable per view. */
+    private fun panelDrawable(theme: GomokuTheme): android.graphics.drawable.GradientDrawable =
+        android.graphics.drawable.GradientDrawable().apply {
+            cornerRadius = 8f * resources.displayMetrics.density
+            setColor(theme.panelBackground)
+        }
 }

@@ -2,6 +2,8 @@
 <!-- Hindi translations. -->
 <resources>
     <string name="app_name">Gomoku</string>
+    <!-- Bottom tabs of the root screens. -->
+    <string name="tab_game">खेल</string>
 
     <!-- Action buttons -->
     <string name="new_game">नया खेल</string>
@@ -45,6 +47,7 @@
 
     <!-- Statistics table: cumulative, per difficulty level, stored between launches -->
     <string name="stats_title">आँकड़े</string>
+    <string name="stats_subtitle">कंप्यूटर के विरुद्ध — कठिनाई के स्तर अनुसार</string>
     <string name="stats_wins">जीत</string>
     <string name="stats_losses">हार</string>
     <string name="stats_draws">ड्रॉ</string>
@@ -103,9 +106,10 @@
     <string name="account_delete_message">अकाउंट और उसकी गेम हटा दी जाएँगी। इसे वापस नहीं लाया जा सकता।</string>
     <string name="account_delete_confirm">हटाएँ</string>
     <string name="account_delete_password">पुष्टि के लिए पासवर्ड</string>
-    <string name="account_signed_in_as">%1$s के रूप में साइन इन</string>
-    <string name="account_rating">रेटिंग: %1$d</string>
-    <string name="account_stats">जीत %1$d · हार %2$d · ड्रॉ %3$d</string>
+    <!-- The profile card: the rating and the record that belongs to it (ranked games). -->
+    <string name="profile_title">प्रोफ़ाइल</string>
+    <string name="profile_summary">रेटिंग %1$d · %2$d खेल</string>
+    <string name="profile_ranked">रेटेड खेल</string>
     <string name="account_email">ईमेल</string>
     <string name="account_email_save">ईमेल सहेजें</string>
     <string name="account_email_sent">%1$s पर पुष्टिकरण कोड भेजा गया</string>
@@ -114,7 +118,6 @@
     <string name="account_current_password">वर्तमान पासवर्ड</string>
     <string name="account_email_password_note">ईमेल बदलने के लिए वर्तमान पासवर्ड दर्ज करें: रीसेट कोड इसी पते पर जाते हैं।</string>
     <string name="account_forgot_password">पासवर्ड भूल गए?</string>
-    <string name="account_play">ऑनलाइन खेलें</string>
     <string name="account_hint">निकनेम 3–24 अक्षर, अंक, अंडरस्कोर या हाइफ़न; पासवर्ड 8–72 वर्ण।</string>
     <string name="account_working">कृपया प्रतीक्षा करें…</string>
 

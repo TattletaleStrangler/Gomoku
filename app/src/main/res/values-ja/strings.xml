@@ -2,6 +2,8 @@
 <!-- Japanese translations. -->
 <resources>
     <string name="app_name">Gomoku</string>
+    <!-- Bottom tabs of the root screens. -->
+    <string name="tab_game">ゲーム</string>
 
     <!-- Action buttons -->
     <string name="new_game">新しい対局</string>
@@ -46,6 +48,7 @@
 
     <!-- Statistics -->
     <string name="stats_title">戦績</string>
+    <string name="stats_subtitle">コンピュータ戦 — 難易度別</string>
     <string name="stats_wins">勝ち</string>
     <string name="stats_losses">負け</string>
     <string name="stats_draws">引き分け</string>
@@ -108,9 +111,10 @@
     <string name="account_delete_message">アカウントとその対局は削除されます。元に戻せません。</string>
     <string name="account_delete_confirm">削除</string>
     <string name="account_delete_password">確認用パスワード</string>
-    <string name="account_signed_in_as">%1$s としてサインイン中</string>
-    <string name="account_rating">レーティング: %1$d</string>
-    <string name="account_stats">勝ち %1$d · 負け %2$d · 引き分け %3$d</string>
+    <!-- The profile card: the rating and the record that belongs to it (ranked games). -->
+    <string name="profile_title">プロフィール</string>
+    <string name="profile_summary">レーティング %1$d · 試合 %2$d 回</string>
+    <string name="profile_ranked">ランキング戦</string>
     <string name="account_email">メール</string>
     <string name="account_email_save">メールを保存</string>
     <string name="account_email_sent">確認コードを %1$s に送信しました</string>
@@ -119,7 +123,6 @@
     <string name="account_current_password">現在のパスワード</string>
     <string name="account_email_password_note">メールを変更するには現在のパスワードを入力してください。リセットコードはこのアドレスに届きます。</string>
     <string name="account_forgot_password">パスワードをお忘れですか？</string>
-    <string name="account_play">オンラインで対局</string>
     <string name="account_hint">ニックネームは3〜24文字の英数字・アンダースコア・ハイフン、パスワードは8〜72文字です。</string>
     <string name="account_working">お待ちください…</string>
 

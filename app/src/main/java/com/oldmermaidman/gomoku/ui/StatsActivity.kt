@@ -176,6 +176,7 @@ class StatsActivity : AppCompatActivity() {
 
         binding.statsTopBar.setBackgroundColor(theme.background)
         binding.tvStatsTitle.setTextColor(theme.statusText)
+        binding.tvStatsSubtitle.setTextColor(ThemeSupport.dimmed(theme.statusText))
         binding.btnStatsBack.imageTintList = ColorStateList.valueOf(theme.statusText)
     }
 }

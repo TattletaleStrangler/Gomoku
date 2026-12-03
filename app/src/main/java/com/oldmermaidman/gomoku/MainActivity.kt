@@ -20,6 +20,7 @@ import com.oldmermaidman.gomoku.ui.GomokuTheme
 import com.oldmermaidman.gomoku.ui.HistoryActivity
 import com.oldmermaidman.gomoku.ui.OnlineActivity
 import com.oldmermaidman.gomoku.ui.OnlineGameActivity
+import com.oldmermaidman.gomoku.ui.RootTabs
 import com.oldmermaidman.gomoku.ui.SettingsActivity
 import com.oldmermaidman.gomoku.ui.SoundPlayer
 import com.oldmermaidman.gomoku.ui.ThemeSupport
@@ -37,17 +38,6 @@ class MainActivity : AppCompatActivity() {
 
     /** True while the player's clock is in its last seconds. */
     private var clockLow = false
-
-    /**
-     * Online play needs an account: a signed-in player goes straight to the rooms,
-     * everyone else lands on the sign-in screen first (TZ §11.4).
-     */
-    private fun openOnline() {
-        val signedIn = (application as GomokuApp).net.tokens.hasSession()
-        startActivity(
-            if (signedIn) OnlineActivity.intent(this) else AccountActivity.intent(this)
-        )
-    }
 
     private val settingsLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -91,15 +81,19 @@ class MainActivity : AppCompatActivity() {
         binding.btnUndo.setOnClickListener { viewModel.undo() }
         binding.btnResign.setOnClickListener { viewModel.resign() }
         binding.btnTheme.setOnClickListener { viewModel.cycleTheme() }
-        binding.btnOnline.setOnClickListener { openOnline() }
-        // The profile is reachable from the main window, not only through the online
-        // section: the account screen opens with its sign-in or profile form.
-        binding.btnProfile.setOnClickListener { startActivity(AccountActivity.intent(this)) }
+        // The profile is reachable from the main window too: the nickname line and
+        // the bottom tab both open the profile screen (sign-in form when signed out).
+        binding.tvNickname.setOnClickListener { startActivity(AccountActivity.intent(this)) }
         binding.btnHistory.setOnClickListener {
             historyLauncher.launch(HistoryActivity.intent(this, viewModel.game))
         }
         binding.btnSettings.setOnClickListener {
             settingsLauncher.launch(SettingsActivity.intent(this))
+        }
+        // Bottom tabs: this screen is the Game tab; the other two open their roots.
+        binding.tabs?.let { tabs ->
+            tabs.tabOnline.setOnClickListener { RootTabs.open(this, R.id.tabOnline) }
+            tabs.tabProfile.setOnClickListener { RootTabs.open(this, R.id.tabProfile) }
         }
 
         viewModel.uiState.observe(this) { state ->
@@ -221,14 +215,13 @@ class MainActivity : AppCompatActivity() {
         binding.tvDifficulty.setTextColor(theme.accent)
 
         val tint = ColorStateList.valueOf(theme.statusText)
-        binding.btnOnline.imageTintList = tint
         binding.btnHistory.imageTintList = tint
         binding.btnTheme.imageTintList = tint
         binding.btnSettings.imageTintList = tint
-        binding.btnProfile.imageTintList = tint
         // The name is a label, not a control: it takes the accent so it reads as
         // "who is playing" rather than as another heading.
         binding.tvNickname.setTextColor(theme.accent)
+        binding.tabs?.let { RootTabs.apply(it, R.id.tabGame, theme) }
 
         styleButtons(theme)
     }

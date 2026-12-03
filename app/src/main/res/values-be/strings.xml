@@ -2,6 +2,8 @@
 <!-- Belarusian translations. -->
 <resources>
     <string name="app_name">Gomoku</string>
+    <!-- Bottom tabs of the root screens. -->
+    <string name="tab_game">Гульня</string>
 
     <!-- Action buttons -->
     <string name="new_game">Новая гульня</string>
@@ -47,6 +49,7 @@
 
     <!-- Statistics table: cumulative, per difficulty level, stored between launches -->
     <string name="stats_title">Статыстыка</string>
+    <string name="stats_subtitle">Супраць кампутара — па ўзроўнях складанасці</string>
     <string name="stats_wins">Перамогі</string>
     <string name="stats_losses">Паражэнні</string>
     <string name="stats_draws">Нічыі</string>
@@ -111,9 +114,10 @@
     <string name="account_delete_message">Акаунт і яго партыі будуць выдалены. Гэта нельга скасаваць.</string>
     <string name="account_delete_confirm">Выдаліць</string>
     <string name="account_delete_password">Пароль для пацверджання</string>
-    <string name="account_signed_in_as">Вы ўвайшлі як %1$s</string>
-    <string name="account_rating">Рэйтынг: %1$d</string>
-    <string name="account_stats">Перамогі %1$d · паражэнні %2$d · нічыі %3$d</string>
+    <!-- The profile card: the rating and the record that belongs to it (ranked games). -->
+    <string name="profile_title">Профіль</string>
+    <string name="profile_summary">Рэйтынг %1$d · гульняў %2$d</string>
+    <string name="profile_ranked">Рэйтынгавыя гульні</string>
     <string name="account_email">Email</string>
     <string name="account_email_save">Захаваць email</string>
     <string name="account_email_sent">Код пацвярджэння адасланы на %1$s</string>
@@ -122,7 +126,6 @@
     <string name="account_current_password">Цяперашні пароль</string>
     <string name="account_email_password_note">Увядзі цяперашні пароль, каб змяніць email: на гэты адрас прыходзяць коды скідання.</string>
     <string name="account_forgot_password">Забылі пароль?</string>
-    <string name="account_play">Гуляць анлайн</string>
     <string name="account_hint">Мянушка з 3–24 літар, лічбаў, знакаў падкрэслівання або злучкі; пароль з 8–72 сімвалаў.</string>
     <string name="account_working">Пачакайце…</string>
 

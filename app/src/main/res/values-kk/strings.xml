@@ -2,6 +2,8 @@
 <!-- Kazakh translations. -->
 <resources>
     <string name="app_name">Gomoku</string>
+    <!-- Bottom tabs of the root screens. -->
+    <string name="tab_game">Ойын</string>
 
     <!-- Action buttons -->
     <string name="new_game">Жаңа ойын</string>
@@ -44,6 +46,7 @@
     <string name="mode_timing">%1$s — %2$d мин + %3$d с</string>
 
     <string name="stats_title">Статистика</string>
+    <string name="stats_subtitle">Компьютерге қарсы — қиындық деңгейі бойынша</string>
     <string name="stats_wins">Жеңістер</string>
     <string name="stats_losses">Жеңілістер</string>
     <string name="stats_draws">Тең ойындар</string>
@@ -102,9 +105,10 @@
     <string name="account_delete_message">Аккаунт пен оның ойындары жойылады. Мұны болдырмау мүмкін емес.</string>
     <string name="account_delete_confirm">Жою</string>
     <string name="account_delete_password">Растау үшін құпия сөз</string>
-    <string name="account_signed_in_as">%1$s ретінде кірдіңіз</string>
-    <string name="account_rating">Рейтинг: %1$d</string>
-    <string name="account_stats">Жеңістер %1$d · жеңілістер %2$d · тең ойындар %3$d</string>
+    <!-- The profile card: the rating and the record that belongs to it (ranked games). -->
+    <string name="profile_title">Профиль</string>
+    <string name="profile_summary">Рейтинг %1$d · ойын %2$d</string>
+    <string name="profile_ranked">Рейтингтік ойындар</string>
     <string name="account_email">Email</string>
     <string name="account_email_save">Email-ті сақтау</string>
     <string name="account_email_sent">Растау коды %1$s мекенжайына жіберілді</string>
@@ -113,7 +117,6 @@
     <string name="account_current_password">Ағымдағы құпиясөз</string>
     <string name="account_email_password_note">Email-ті ауыстыру үшін ағымдағы құпиясөзді енгізіңіз: қалпына келтіру кодтары осы мекенжайға келеді.</string>
     <string name="account_forgot_password">Құпиясөзді ұмыттыңыз ба?</string>
-    <string name="account_play">Онлайн ойнау</string>
     <string name="account_hint">Никнейм: 3–24 әріп, сан, астыңғы сызық немесе дефис; құпия сөз: 8–72 таңба.</string>
     <string name="account_working">Күте тұрыңыз…</string>
 

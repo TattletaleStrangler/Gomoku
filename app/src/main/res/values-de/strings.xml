@@ -2,6 +2,8 @@
 <!-- German translations (informal address, "du"). -->
 <resources>
     <string name="app_name">Gomoku</string>
+    <!-- Bottom tabs of the root screens. -->
+    <string name="tab_game">Spiel</string>
 
     <!-- Action buttons -->
     <string name="new_game">Neues Spiel</string>
@@ -47,6 +49,7 @@
 
     <!-- Statistics table -->
     <string name="stats_title">Statistik</string>
+    <string name="stats_subtitle">Gegen den Computer — nach Schwierigkeitsgrad</string>
     <string name="stats_wins">Siege</string>
     <string name="stats_losses">Niederlagen</string>
     <string name="stats_draws">Remis</string>
@@ -110,9 +113,10 @@
     <string name="account_delete_message">Das Konto und seine Partien werden gelöscht. Das lässt sich nicht rückgängig machen.</string>
     <string name="account_delete_confirm">Löschen</string>
     <string name="account_delete_password">Passwort zur Bestätigung</string>
-    <string name="account_signed_in_as">Angemeldet als %1$s</string>
-    <string name="account_rating">Wertung: %1$d</string>
-    <string name="account_stats">Siege %1$d · Niederlagen %2$d · Remis %3$d</string>
+    <!-- The profile card: the rating and the record that belongs to it (ranked games). -->
+    <string name="profile_title">Profil</string>
+    <string name="profile_summary">Wertung %1$d · %2$d Partien</string>
+    <string name="profile_ranked">Wertungsspiele</string>
     <string name="account_email">E-Mail</string>
     <string name="account_email_save">E-Mail speichern</string>
     <string name="account_email_sent">Ein Bestätigungscode wurde an %1$s gesendet</string>
@@ -121,7 +125,6 @@
     <string name="account_current_password">Aktuelles Passwort</string>
     <string name="account_email_password_note">Das aktuelle Passwort eingeben, um die E-Mail zu ändern: die Zurücksetzungs-Codes gehen an diese Adresse.</string>
     <string name="account_forgot_password">Passwort vergessen?</string>
-    <string name="account_play">Online spielen</string>
     <string name="account_hint">Ein Nickname aus 3–24 Buchstaben, Ziffern, Unterstrich oder Bindestrich; ein Passwort aus 8–72 Zeichen.</string>
     <string name="account_working">Bitte warten…</string>
 
