@@ -134,6 +134,7 @@
     <string name="online_create_hint">Правила та контроль часу визначаєте ви: суперник увійде за кодом.</string>
     <string name="account_working">Зачекайте…</string>
 
+    <string name="more">Ще</string>
     <string name="online_title">Онлайн-гра</string>
     <string name="online_create">Створити кімнату</string>
     <string name="online_rule">Правило</string>

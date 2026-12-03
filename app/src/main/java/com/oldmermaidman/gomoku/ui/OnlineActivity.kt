@@ -1,13 +1,10 @@
 package com.oldmermaidman.gomoku.ui
 
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -104,8 +101,8 @@ class OnlineActivity : AppCompatActivity() {
         binding.btnCloseRoom.setOnClickListener { viewModel.leaveWaitingRoom() }
 
         // Passing the code on is a tap, not a retyping exercise.
-        binding.btnCopyCode.setOnClickListener { copyCode() }
-        binding.btnShareCode.setOnClickListener { shareCode() }
+        binding.btnCopyCode.setOnClickListener { CodeShare.copy(this, waitingCode.orEmpty()) }
+        binding.btnShareCode.setOnClickListener { CodeShare.share(this, waitingCode.orEmpty()) }
 
         viewModel.state.observe(this) { render(it) }
     }
@@ -200,24 +197,6 @@ class OnlineActivity : AppCompatActivity() {
         binding.tvFilterSummary.text = listOf(rule, time, color).joinToString(" · ")
     }
 
-    // ---- passing the code on ----------------------------------------------
-
-    private fun copyCode() {
-        val code = waitingCode ?: return
-        val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        clipboard.setPrimaryClip(ClipData.newPlainText(getString(R.string.online_code), code))
-        Toast.makeText(this, getString(R.string.code_copied, code), Toast.LENGTH_SHORT).show()
-    }
-
-    private fun shareCode() {
-        val code = waitingCode ?: return
-        val send = Intent(Intent.ACTION_SEND).apply {
-            type = "text/plain"
-            putExtra(Intent.EXTRA_TEXT, getString(R.string.online_share_text, code))
-        }
-        startActivity(Intent.createChooser(send, getString(R.string.share)))
-    }
-
     // ---- state -------------------------------------------------------------
 
     /** «Рендзю, Блиц 3 + 2»: the rule and the clock a waiting room is set up for. */
@@ -287,6 +266,9 @@ class OnlineActivity : AppCompatActivity() {
         binding.tvFilterSummary.setTextColor(theme.statusText)
 
         binding.filterPanel.setBackgroundColor(theme.panelBackground)
+
+        // The one main action of the screen: accent fill, like in the sample.
+        ThemeSupport.stylePrimary(binding.btnQuick, theme)
 
         val tint = ColorStateList.valueOf(theme.statusText)
         binding.btnOnlineBack.imageTintList = tint

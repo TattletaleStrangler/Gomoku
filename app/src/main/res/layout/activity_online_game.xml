@@ -181,6 +181,120 @@
         </LinearLayout>
 
         <!--
+            The «Ещё» panel (the sample): the code, the report and the block live here
+            instead of being equal buttons in the bar. It is a panel over the board like
+            every other question this screen asks — the game keeps no dialogs.
+        -->
+        <LinearLayout
+            android:id="@+id/moreOverlay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/moreMainGroup"
+                android:layout_width="260dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvMoreTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:gravity="center"
+                    android:text="@string/more"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnMoreCopy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/copy" />
+
+                <Button
+                    android:id="@+id/btnMoreReport"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/online_report" />
+
+                <!-- Blocking makes sense only where the game is decided. -->
+                <Button
+                    android:id="@+id/btnMoreBlock"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/online_block"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/btnMoreClose"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/close" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/moreReportGroup"
+                android:layout_width="260dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvReportTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:gravity="center"
+                    android:text="@string/online_report_title"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnReasonNickname"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/report_reason_nickname" />
+
+                <Button
+                    android:id="@+id/btnReasonStalling"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/report_reason_stalling" />
+
+                <Button
+                    android:id="@+id/btnReasonCheating"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/report_reason_cheating" />
+
+                <Button
+                    android:id="@+id/btnReasonOther"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/report_reason_other" />
+
+                <Button
+                    android:id="@+id/btnReportCancel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/cancel" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!--
             The result of a finished game: the outcome in large type, then what happened.
             It closes by itself, so the board stays available to look at.
         -->
@@ -223,13 +337,19 @@
         android:paddingBottom="4dp"
         android:textSize="16sp" />
 
+    <!--
+            Contextual action bar (the sample): during the game — undo, draw and
+            resign, after it — the rematch; the code, report and block live behind
+            «Ещё», so the bar never shows five equal buttons.
+        -->
     <LinearLayout
         android:id="@+id/gameBottomBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:orientation="horizontal"
-        android:padding="8dp">
+        android:padding="8dp"
+        android:paddingBottom="8dp">
 
         <Button
             android:id="@+id/btnRematch"
@@ -238,15 +358,6 @@
             android:layout_marginEnd="6dp"
             android:layout_weight="1"
             android:text="@string/online_rematch"
-            android:visibility="gone" />
-
-        <Button
-            android:id="@+id/btnBlock"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
-            android:layout_weight="1"
-            android:text="@string/online_block"
             android:visibility="gone" />
 
         <Button
@@ -269,9 +380,17 @@
             android:id="@+id/btnResign"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
             android:layout_weight="1"
             android:text="@string/resign" />
+
+        <ImageButton
+            android:id="@+id/btnMore"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="6dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/more"
+            android:src="@drawable/ic_dots" />
     </LinearLayout>
 
 </LinearLayout>

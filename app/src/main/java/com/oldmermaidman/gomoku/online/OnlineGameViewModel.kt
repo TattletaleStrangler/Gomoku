@@ -259,6 +259,29 @@ class OnlineGameViewModel(
         }
     }
 
+    /**
+     * Reports the opponent from the game's own «Ещё» panel: a short list of reasons,
+     * no free text (FEATURES.md), one report per game, and never more than the server
+     * allows (20 a day).
+     */
+    fun reportOpponent(reason: String) {
+        if (ui == null || busy) return
+        busy = true
+        publishUi()
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) { net.api.report(gameId, reason) }
+                busy = false
+                publishUi()
+                flash(context.getString(R.string.online_report_done))
+            } catch (e: ApiException) {
+                busy = false
+                publishUi()
+                flash(e)
+            }
+        }
+    }
+
     fun requestUndo() {
         val screen = ui ?: return
         // The button is only a hint: the same rule guards the call, so a stale tap after

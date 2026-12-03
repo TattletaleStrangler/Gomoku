@@ -129,6 +129,7 @@
     <string name="online_create_hint">नियम और समय आप तय करते हैं: प्रतिद्वंद्वी कोड से शामिल होगा।</string>
     <string name="account_working">कृपया प्रतीक्षा करें…</string>
 
+    <string name="more">और</string>
     <string name="online_title">ऑनलाइन खेल</string>
     <string name="online_create">रूम बनाएँ</string>
     <string name="online_rule">नियम</string>

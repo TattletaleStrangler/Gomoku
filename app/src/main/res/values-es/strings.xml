@@ -135,6 +135,7 @@
     <string name="online_create_hint">Tú fijas la regla y el tiempo: el rival entra con el código.</string>
     <string name="account_working">Espera un momento…</string>
 
+    <string name="more">Más</string>
     <string name="online_title">Partida en línea</string>
     <string name="online_create">Crear una sala</string>
     <string name="online_rule">Regla</string>

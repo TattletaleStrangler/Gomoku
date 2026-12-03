@@ -128,6 +128,7 @@
     <string name="online_create_hint">Säännön ja ajan valitset sinä: vastustaja liittyy koodilla.</string>
     <string name="account_working">Odota hetki…</string>
 
+    <string name="more">Lisää</string>
     <string name="online_title">Verkkopeli</string>
     <string name="online_create">Luo huone</string>
     <string name="online_rule">Sääntö</string>

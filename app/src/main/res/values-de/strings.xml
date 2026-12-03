@@ -136,6 +136,7 @@
     <string name="online_create_hint">Regel und Zeitkontrolle legst du fest: der Gegner tritt mit dem Code bei.</string>
     <string name="account_working">Bitte warten…</string>
 
+    <string name="more">Mehr</string>
     <string name="online_title">Onlinespiel</string>
     <string name="online_create">Raum erstellen</string>
     <string name="online_rule">Regel</string>

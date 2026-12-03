@@ -257,7 +257,7 @@ class AccountActivity : AppCompatActivity() {
         binding.capDraws.setTextColor(ThemeSupport.dimmed(theme.statusText))
 
         // Deleting the account is the one red action on the screen.
-        binding.btnDelete.setTextColor(theme.loss)
+        ThemeSupport.styleDanger(binding.btnDelete, theme)
 
         binding.tabs?.let { RootTabs.apply(it, R.id.tabProfile, theme) }
     }

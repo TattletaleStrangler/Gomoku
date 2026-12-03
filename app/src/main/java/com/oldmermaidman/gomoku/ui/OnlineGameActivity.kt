@@ -16,6 +16,7 @@ import com.oldmermaidman.gomoku.databinding.ActivityOnlineGameBinding
 import com.oldmermaidman.gomoku.model.Stone
 import com.oldmermaidman.gomoku.net.RemoteClock
 import com.oldmermaidman.gomoku.net.SocketState
+import com.oldmermaidman.gomoku.online.GameBar
 import com.oldmermaidman.gomoku.online.OnlineClockUi
 import com.oldmermaidman.gomoku.online.OnlineFinish
 import com.oldmermaidman.gomoku.online.OnlineGameUi
@@ -71,6 +72,12 @@ class OnlineGameActivity : AppCompatActivity() {
     /** The outcome already announced in large type, so it is shown once per game. */
     private var announced: OnlineOutcome? = null
 
+    /** Whether the «Ещё» panel is open over the board. */
+    private var moreOpen = false
+
+    /** True inside the panel when it shows the reasons, not the actions. */
+    private var reportMode = false
+
     private val handler = Handler(Looper.getMainLooper())
 
     /** The questions with no server deadline: they simply wait for an answer. */
@@ -95,10 +102,26 @@ class OnlineGameActivity : AppCompatActivity() {
         binding.boardView.onCellTapped = { x, y -> viewModel.move(x, y) }
         binding.btnUndo.setOnClickListener { viewModel.requestUndo() }
         binding.btnDraw.setOnClickListener { viewModel.offerDraw() }
-        // Resigning and blocking are one tap away from the game: ask before doing either.
+        // Resigning is one tap from the bar but always confirmed on the panel.
         binding.btnResign.setOnClickListener { askFor(Ask.RESIGN, exitAfter = false) }
         binding.btnRematch.setOnClickListener { viewModel.rematch() }
-        binding.btnBlock.setOnClickListener { askFor(Ask.BLOCK, exitAfter = false) }
+
+        // The «Ещё» panel: the code, the report and the block live behind it, so the
+        // bar itself never grows to five equal buttons (the sample).
+        binding.btnMore.setOnClickListener { openMore() }
+        binding.btnMoreCopy.setOnClickListener { CodeShare.copy(this, current?.snapshot?.code.orEmpty()) }
+        binding.btnMoreReport.setOnClickListener { showReportReasons(true) }
+        binding.btnMoreClose.setOnClickListener { closeMore() }
+        binding.btnMoreBlock.setOnClickListener {
+            closeMore()
+            askFor(Ask.BLOCK, exitAfter = false)
+        }
+        binding.btnReportCancel.setOnClickListener { closeMore() }
+        binding.btnReasonNickname.setOnClickListener { sendReport("NICKNAME") }
+        binding.btnReasonStalling.setOnClickListener { sendReport("STALLING") }
+        binding.btnReasonCheating.setOnClickListener { sendReport("CHEATING") }
+        binding.btnReasonOther.setOnClickListener { sendReport("OTHER") }
+
         // The same panel answers whichever request is waiting.
         binding.btnAskAccept.setOnClickListener { decide(true) }
         binding.btnAskDecline.setOnClickListener { decide(false) }
@@ -186,23 +209,21 @@ class OnlineGameActivity : AppCompatActivity() {
         renderUndoButton()
         binding.btnResign.isEnabled = !state.busy && !state.finished && state.snapshot.status == "ACTIVE"
 
-        // The bottom bar changes over: while the game runs it is undo and resign, and
-        // once it is over the same space offers a rematch and a block.
-        val finished = state.finished
-        binding.btnUndo.visibility = if (finished) View.GONE else View.VISIBLE
-        binding.btnDraw.visibility = if (finished) View.GONE else View.VISIBLE
-        binding.btnResign.visibility = if (finished) View.GONE else View.VISIBLE
-        // While an offer is pending the panel is the way to answer it; with no attempts
-        // left there is nothing left to offer.
-        binding.btnRematch.visibility =
-            if (finished && state.pendingRematch == null && state.rematchRemaining > 0) {
-                View.VISIBLE
-            } else {
-                View.GONE
-            }
-        binding.btnBlock.visibility = if (finished) View.VISIBLE else View.GONE
+        // The bar is contextual (GameBar): three actions while the game runs, the one
+        // next step once it is over — and the «Ещё» panel always.
+        val bar = GameBar.of(state.finished, state.pendingRematch != null, state.rematchRemaining)
+        binding.btnUndo.visibility = if (bar.undo) View.VISIBLE else View.GONE
+        binding.btnDraw.visibility = if (bar.draw) View.VISIBLE else View.GONE
+        binding.btnResign.visibility = if (bar.resign) View.VISIBLE else View.GONE
+        binding.btnRematch.visibility = if (bar.rematch) View.VISIBLE else View.GONE
+        binding.btnMore.visibility = if (bar.more) View.VISIBLE else View.GONE
+
+        // The panel shows what is possible right now: the code while the game is alive,
+        // the block only where the game is decided.
+        binding.btnMoreCopy.visibility = if (state.finished) View.GONE else View.VISIBLE
+        binding.btnMoreBlock.visibility = if (state.finished) View.VISIBLE else View.GONE
+
         binding.btnRematch.isEnabled = !state.busy
-        binding.btnBlock.isEnabled = !state.busy
         binding.btnDraw.isEnabled = !state.busy &&
             state.snapshot.status == "ACTIVE" &&
             state.pendingUndo == null &&
@@ -302,7 +323,50 @@ class OnlineGameActivity : AppCompatActivity() {
             }
             else -> binding.askOverlay.visibility = View.GONE
         }
+
+        // A question on the board panel wins: the «Ещё» panel steps aside while one
+        // is shown, so the screen never stacks two panels over the board.
+        if (question != null || message != null || state?.pendingUndo != null ||
+            state?.pendingDraw != null || state?.pendingRematch != null
+        ) {
+            if (moreOpen) {
+                moreOpen = false
+                reportMode = false
+            }
+        }
+        binding.moreOverlay.visibility = if (moreOpen) View.VISIBLE else View.GONE
+        binding.moreMainGroup.visibility = if (reportMode) View.GONE else View.VISIBLE
+        binding.moreReportGroup.visibility = if (reportMode) View.VISIBLE else View.GONE
+
         renderResult(state)
+    }
+
+    // ---- the «Ещё» panel --------------------------------------------------
+
+    private fun openMore() {
+        reportMode = false
+        moreOpen = true
+        renderOverlay()
+    }
+
+    private fun closeMore() {
+        moreOpen = false
+        reportMode = false
+        renderOverlay()
+    }
+
+    private fun showReportReasons(show: Boolean) {
+        reportMode = show
+        renderOverlay()
+    }
+
+    /**
+     * Sends the chosen reason. The short list stays inside the same panel — the project
+     * keeps every question of the game off system dialogs (FEATURES.md).
+     */
+    private fun sendReport(reason: String) {
+        closeMore()
+        viewModel.reportOpponent(reason)
     }
 
     /** The wording of the question the panel is asking. */
@@ -496,10 +560,21 @@ class OnlineGameActivity : AppCompatActivity() {
         binding.tvGameStatus.setTextColor(theme.statusText)
         binding.btnGameBack.imageTintList = ColorStateList.valueOf(theme.statusText)
 
-        // The ask panel and the result are rounded panels in the theme's colours, not dialogs.
+        // The ask panel, the result and the «Ещё» panel are rounded panels in the theme's
+        // colours, not dialogs.
         val density = resources.displayMetrics.density
         binding.askOverlay.background = panel(density)
         binding.resultOverlay.background = panel(density)
+        binding.moreOverlay.background = panel(density)
+        binding.tvMoreTitle.setTextColor(theme.statusText)
+        binding.tvReportTitle.setTextColor(theme.statusText)
+        binding.btnMore.imageTintList = ColorStateList.valueOf(theme.statusText)
+
+        // Hierarchy in the bar: the rematch is the main action after the game, resign
+        // is the risky one that stays visible, the block inside the panel is red too.
+        ThemeSupport.stylePrimary(binding.btnRematch, theme)
+        ThemeSupport.styleDanger(binding.btnResign, theme)
+        ThemeSupport.styleDanger(binding.btnMoreBlock, theme)
 
         binding.boardView.theme = theme
     }

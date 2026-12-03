@@ -3,7 +3,6 @@ package com.oldmermaidman.gomoku
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
-import android.widget.Button
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -227,7 +226,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun styleButtons(theme: GomokuTheme) {
-        val buttons: List<Button> = listOf(binding.btnNew, binding.btnUndo, binding.btnResign)
-        buttons.forEach { ThemeSupport.styleButton(it, theme) }
+        // The sample's hierarchy: one main action (accent), the two risky ones plain.
+        ThemeSupport.stylePrimary(binding.btnNew, theme)
+        ThemeSupport.styleButton(binding.btnUndo, theme)
+        ThemeSupport.styleDanger(binding.btnResign, theme)
     }
 }

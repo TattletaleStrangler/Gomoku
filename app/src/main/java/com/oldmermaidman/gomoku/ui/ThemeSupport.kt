@@ -100,6 +100,48 @@ object ThemeSupport {
     fun dimmed(@ColorInt color: Int, alpha: Int = 160): Int =
         Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color))
 
+    /**
+     * The label colour on the accent fill: white on the mid accents (light, warm) and a
+     * near-black on the bright blue of the dark theme, where white would barely read.
+     */
+    @ColorInt
+    fun onAccent(theme: GomokuTheme): Int = if (theme.isDark) 0xFF0E2233.toInt() else Color.WHITE
+
+    /**
+     * The screen's main action (the sample: «Играть рейтинг», «Новая игра»,
+     * «Сыграть ещё»): accent fill, label in [onAccent], dimmed when disabled.
+     */
+    fun stylePrimary(button: Button, theme: GomokuTheme) {
+        val on = onAccent(theme)
+        val disabled = Color.argb(90, Color.red(on), Color.green(on), Color.blue(on))
+        button.setTextColor(
+            ColorStateList(
+                arrayOf(intArrayOf(-android.R.attr.state_enabled), intArrayOf()),
+                intArrayOf(disabled, on),
+            )
+        )
+        if (button is MaterialButton) {
+            button.backgroundTintList = ColorStateList.valueOf(theme.accent)
+        } else {
+            button.setBackgroundColor(theme.accent)
+        }
+    }
+
+    /**
+     * A risky action that stays in the bar (the sample: resign): the label carries the
+     * loss colour, the button itself stays a plain themed one.
+     */
+    fun styleDanger(button: Button, theme: GomokuTheme) {
+        val on = theme.loss
+        val disabled = Color.argb(90, Color.red(on), Color.green(on), Color.blue(on))
+        button.setTextColor(
+            ColorStateList(
+                arrayOf(intArrayOf(-android.R.attr.state_enabled), intArrayOf()),
+                intArrayOf(disabled, on),
+            )
+        )
+    }
+
     /** Buttons keep the panel colour of the theme and dim their label when disabled. */
     fun styleButton(button: Button, theme: GomokuTheme) {
         val enabled = theme.buttonText

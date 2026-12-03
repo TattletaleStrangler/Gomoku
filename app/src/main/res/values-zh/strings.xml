@@ -135,6 +135,7 @@
     <string name="online_create_hint">规则和时间由你设定: 对手凭代码加入。</string>
     <string name="account_working">请稍候…</string>
 
+    <string name="more">更多</string>
     <string name="online_title">联网对局</string>
     <string name="online_create">创建房间</string>
     <string name="online_rule">规则</string>

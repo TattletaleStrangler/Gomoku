@@ -175,6 +175,7 @@
     <string name="online_create_hint">You set the rule and the clock: the opponent joins with the code.</string>
     <string name="account_working">Please wait…</string>
 
+    <string name="more">More</string>
     <string name="online_title">Online play</string>
     <string name="online_create">Create a room</string>
     <string name="online_rule">Rule</string>

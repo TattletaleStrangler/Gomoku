@@ -134,6 +134,7 @@
     <string name="online_create_hint">ルールと時間はあなたが決めます。相手はコードで参加します。</string>
     <string name="account_working">お待ちください…</string>
 
+    <string name="more">その他</string>
     <string name="online_title">オンライン対局</string>
     <string name="online_create">部屋を作成</string>
     <string name="online_rule">ルール</string>
