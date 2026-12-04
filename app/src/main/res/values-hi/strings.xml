@@ -310,4 +310,6 @@
 <string name="account_password_change">पासवर्ड बदलें</string>
     <string name="account_password_change_note">कम से कम 8 अक्षर। बाकी सभी डिवाइस साइन आउट हो जाएँगे।</string>
     <string name="account_password_changed">पासवर्ड बदल दिया गया</string>
+<string name="error_request_too_large">अनुरोध बहुत बड़ा है।</string>
+    <string name="error_method_not_allowed">यह क्रिया उपलब्ध नहीं है।</string>
 </resources>

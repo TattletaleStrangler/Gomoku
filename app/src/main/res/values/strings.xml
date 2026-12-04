@@ -363,4 +363,6 @@
 <string name="account_password_change">Change password</string>
     <string name="account_password_change_note">At least 8 characters. Every other device will be signed out.</string>
     <string name="account_password_changed">Password changed</string>
+<string name="error_request_too_large">The request is too large.</string>
+    <string name="error_method_not_allowed">This action is not available.</string>
 </resources>

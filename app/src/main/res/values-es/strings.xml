@@ -320,4 +320,6 @@
 <string name="account_password_change">Cambiar la contraseña</string>
     <string name="account_password_change_note">Al menos 8 caracteres. Los demás dispositivos cerrarán la sesión.</string>
     <string name="account_password_changed">Contraseña cambiada</string>
+<string name="error_request_too_large">La solicitud es demasiado grande.</string>
+    <string name="error_method_not_allowed">Esta acción no está disponible.</string>
 </resources>

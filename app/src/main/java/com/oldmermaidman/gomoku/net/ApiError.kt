@@ -61,6 +61,10 @@ enum class ApiError(@param:StringRes val messageRes: Int) {
     REQUEST_ALREADY_PENDING(R.string.error_request_pending),
     BANNED(R.string.error_banned),
     RATE_LIMITED(R.string.error_rate_limited),
+    /** The request body is bigger than the 64 KB the server accepts. */
+    PAYLOAD_TOO_LARGE(R.string.error_request_too_large),
+    /** The endpoint exists but does not answer this method (404/405 instead of 500). */
+    METHOD_NOT_ALLOWED(R.string.error_method_not_allowed),
     INTERNAL_ERROR(R.string.error_internal),
 
     /** A code this build does not know, or a response with no code at all. */

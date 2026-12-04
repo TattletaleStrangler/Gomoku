@@ -322,4 +322,6 @@
 <string name="account_password_change">Змяніць пароль</string>
     <string name="account_password_change_note">Не менш за 8 сімвалаў. Астатнія прылады выйдуць з акаўнта.</string>
     <string name="account_password_changed">Пароль зменены</string>
+<string name="error_request_too_large">Запыт завялікі.</string>
+    <string name="error_method_not_allowed">Гэта дзеянне недаступна.</string>
 </resources>

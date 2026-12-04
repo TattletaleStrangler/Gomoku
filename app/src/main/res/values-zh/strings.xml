@@ -320,4 +320,6 @@
 <string name="account_password_change">修改密码</string>
     <string name="account_password_change_note">至少 8 个字符。其他设备将退出登录。</string>
     <string name="account_password_changed">密码已修改</string>
+<string name="error_request_too_large">请求过大。</string>
+    <string name="error_method_not_allowed">此操作不可用。</string>
 </resources>

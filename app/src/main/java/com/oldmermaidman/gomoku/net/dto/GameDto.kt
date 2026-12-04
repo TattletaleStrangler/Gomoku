@@ -87,6 +87,11 @@ data class PlayerDto(
     /** Current Elo, and the change a just-finished ranked game produced. */
     val rating: Int? = null,
     val ratingDelta: Int? = null,
+    /**
+     * True when the account was anonymised: the nickname is then a `del_` placeholder
+     * and the screens show "deleted player" instead of it.
+     */
+    val deleted: Boolean = false,
 )
 
 /** One stone on the board. `color` is `BLACK` or `WHITE`. */
@@ -162,6 +167,8 @@ data class GameHistoryDto(
     val you: String? = null,
     val opponentNickname: String = "",
     val opponentRating: Int? = null,
+    /** The opponent anonymised the account: the nickname is a `del_` placeholder. */
+    val opponentDeleted: Boolean = false,
     val ratingDelta: Int? = null,
     val finishedAt: String? = null,
     val moveCount: Int = 0,

@@ -53,6 +53,8 @@ data class OnlineGameUi(
     val board: GomokuGame,
     val you: Stone,
     val opponent: String,
+    /** True when the opponent anonymised the account: the name is a `del_` placeholder. */
+    val opponentDeleted: Boolean,
     val ghost: Move?,
     val winningLine: List<Move>,
     val yourTurn: Boolean,
@@ -149,6 +151,10 @@ fun canRequestUndo(
         !screen.finished &&
         screen.snapshot.status == "ACTIVE" &&
         screen.pendingUndo == null &&
+        // An undo request and a draw offer wait for the same single answer: the server
+        // rejects the second one with REQUEST_ALREADY_PENDING, so the button must not
+        // offer it while a draw is on the table either.
+        screen.pendingDraw == null &&
         screen.undoRemaining > 0 &&
         !screen.yourTurn &&
         screen.snapshot.moves.isNotEmpty() &&
@@ -222,11 +228,14 @@ fun buildOnlineGameUi(
         }
     }
 
+    val opponentPlayer = if (you == Stone.BLACK) snapshot.white else snapshot.black
+
     return OnlineGameUi(
         snapshot = snapshot,
         board = board,
         you = you,
-        opponent = if (you == Stone.BLACK) snapshot.white?.nickname.orEmpty() else snapshot.black?.nickname.orEmpty(),
+        opponent = opponentPlayer?.nickname.orEmpty(),
+        opponentDeleted = opponentPlayer?.deleted == true,
         ghost = ghost,
         winningLine = winningLine,
         yourTurn = snapshot.status == "ACTIVE" && stoneOf(snapshot.turn) == you,

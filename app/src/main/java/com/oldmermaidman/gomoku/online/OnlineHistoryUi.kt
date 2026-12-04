@@ -43,6 +43,7 @@ fun buildHistoryRow(game: GameHistoryDto): OnlineHistoryRowUi = historyRow(
     ranked = game.ranked,
     opponentName = game.opponentNickname,
     opponentRating = game.opponentRating,
+    opponentDeleted = game.opponentDeleted,
     ratingDelta = game.ratingDelta,
     moveCount = game.moveCount,
 )
@@ -71,6 +72,7 @@ fun buildHistoryRow(snapshot: GameSnapshotDto): OnlineHistoryRowUi {
         ranked = snapshot.ranked,
         opponentName = opponent?.nickname,
         opponentRating = opponent?.rating,
+        opponentDeleted = opponent?.deleted == true,
         ratingDelta = viewer?.ratingDelta,
         moveCount = snapshot.moves.size,
     )
@@ -84,12 +86,15 @@ private fun historyRow(
     ranked: Boolean,
     opponentName: String?,
     opponentRating: Int?,
+    opponentDeleted: Boolean,
     ratingDelta: Int?,
     moveCount: Int,
 ): OnlineHistoryRowUi {
     val outcome = historyOutcome(result, you)
-    // A deleted player has no name to show and no rating worth showing next to it.
-    val deleted = opponentName.isNullOrBlank()
+    // The server marks an anonymised account explicitly: its nickname is a `del_`
+    // placeholder, not a name, and the rating next to it is not worth showing either.
+    // The blank-name fallback stays for a server that sends no player at all.
+    val deleted = opponentDeleted || opponentName.isNullOrBlank()
     return OnlineHistoryRowUi(
         resultRes = when (outcome) {
             OnlineOutcome.YOU_WIN -> R.string.history_result_win

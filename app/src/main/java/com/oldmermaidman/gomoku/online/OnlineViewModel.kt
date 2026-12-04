@@ -236,6 +236,15 @@ class OnlineViewModel(app: Application) : AndroidViewModel(app) {
                 val current = try {
                     withContext(Dispatchers.IO) { net.api.game(game.gameId) }
                 } catch (e: ApiException) {
+                    if (waitingRoomVanished(e.error)) {
+                        // The room cannot come back (closed elsewhere, swept, server
+                        // restarted, or no longer ours): stop asking about it and say
+                        // so, instead of waiting on a room that is gone.
+                        store.clear()
+                        ui = ui.copy(waiting = null, error = context.getString(R.string.error_room_closed))
+                        publish()
+                        return@launch
+                    }
                     if (e.isAuthFailure) {
                         ui = ui.copy(waiting = null, error = context.getString(e.error.messageRes))
                         publish()

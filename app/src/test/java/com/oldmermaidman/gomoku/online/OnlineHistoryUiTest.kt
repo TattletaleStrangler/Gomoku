@@ -6,6 +6,7 @@ import com.oldmermaidman.gomoku.net.dto.GameSnapshotDto
 import com.oldmermaidman.gomoku.net.dto.MoveDto
 import com.oldmermaidman.gomoku.net.dto.PlayerDto
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -23,6 +24,7 @@ class OnlineHistoryUiTest {
         ranked: Boolean = true,
         opponentNickname: String = "vikvik",
         opponentRating: Int? = 1244,
+        opponentDeleted: Boolean = false,
         ratingDelta: Int? = 12,
         moveCount: Int = 10,
         rule: String = "RENJU",
@@ -36,6 +38,7 @@ class OnlineHistoryUiTest {
         you = you,
         opponentNickname = opponentNickname,
         opponentRating = opponentRating,
+        opponentDeleted = opponentDeleted,
         ratingDelta = ratingDelta,
         moveCount = moveCount,
     )
@@ -72,13 +75,38 @@ class OnlineHistoryUiTest {
         assertNull(row.ratingDelta)
     }
 
+    /**
+     * A deleted account keeps a `del_` placeholder as its nickname and its rating, so
+     * the row must rely on the server's flag rather than on an empty name (BUGS.md, B9).
+     */
     @Test
-    fun aDeletedOpponentHasNoNameAndNoRating() {
+    fun anAnonymisedOpponentIsMarkedDeleted() {
+        val row = buildHistoryRow(
+            game(
+                opponentNickname = "del_0123456789abcdef",
+                opponentRating = 1200,
+                opponentDeleted = true,
+            )
+        )
+
+        assertTrue(row.opponentDeleted)
+        assertEquals("del_0123456789abcdef", row.opponentName)
+        assertNull(row.opponentRating)
+    }
+
+    /** A server that sends no opponent at all still gets the same "deleted" reading. */
+    @Test
+    fun aMissingOpponentIsTreatedAsDeleted() {
         val row = buildHistoryRow(game(opponentNickname = "", opponentRating = null))
 
         assertTrue(row.opponentDeleted)
         assertEquals("", row.opponentName)
         assertNull(row.opponentRating)
+    }
+
+    @Test
+    fun anOpponentWhoIsStillThereIsNotDeleted() {
+        assertFalse(buildHistoryRow(game()).opponentDeleted)
     }
 
     @Test

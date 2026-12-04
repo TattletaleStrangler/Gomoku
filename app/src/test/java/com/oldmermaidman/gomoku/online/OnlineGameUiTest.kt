@@ -299,5 +299,35 @@ class OnlineGameUiTest {
             busy = true,
         )!!
         assertFalse(canRequestUndo(busy, 5_000L, 10_000L))
+
+        // A draw offer waits for the same single answer: no second request may go out
+        // (the server would answer REQUEST_ALREADY_PENDING).
+        val drawPending = buildOnlineGameUi(
+            snapshot(
+                you = "BLACK",
+                turn = "WHITE",
+                moves = blackMoved,
+                draw = DrawDto("BLACK", "2026-11-21T03:20:14.482Z"),
+            ),
+            SocketState.OPEN,
+        )!!
+        assertFalse(canRequestUndo(drawPending, 5_000L, 10_000L))
+    }
+
+    /** The server flags an anonymised account: the name is a placeholder, not a name. */
+    @Test
+    fun `a deleted opponent is flagged instead of being shown as a name`() {
+        val deleted = buildOnlineGameUi(
+            snapshot(white = PlayerDto(nickname = "del_0123456789abcdef", deleted = true)),
+            SocketState.OPEN,
+        )!!
+        assertTrue(deleted.opponentDeleted)
+        assertEquals("del_0123456789abcdef", deleted.opponent)
+
+        val present = buildOnlineGameUi(
+            snapshot(white = PlayerDto(nickname = "bob")),
+            SocketState.OPEN,
+        )!!
+        assertFalse(present.opponentDeleted)
     }
 }

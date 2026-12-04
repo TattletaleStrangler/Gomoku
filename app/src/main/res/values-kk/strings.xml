@@ -310,4 +310,6 @@
 <string name="account_password_change">Құпия сөзді өзгерту</string>
     <string name="account_password_change_note">Кемінде 8 таңба. Басқа құрылғылар аккаунттан шығады.</string>
     <string name="account_password_changed">Құпия сөз өзгертілді</string>
+<string name="error_request_too_large">Сұрау тым үлкен.</string>
+    <string name="error_method_not_allowed">Бұл әрекет қолжетімсіз.</string>
 </resources>

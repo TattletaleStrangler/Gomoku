@@ -346,4 +346,6 @@
 <string name="account_password_change">Изменить пароль</string>
     <string name="account_password_change_note">Не короче 8 символов. Остальные устройства выйдут из аккаунта.</string>
     <string name="account_password_changed">Пароль изменён</string>
+<string name="error_request_too_large">Запрос слишком большой.</string>
+    <string name="error_method_not_allowed">Это действие недоступно.</string>
 </resources>

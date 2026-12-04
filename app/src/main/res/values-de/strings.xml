@@ -321,4 +321,6 @@
 <string name="account_password_change">Passwort ändern</string>
     <string name="account_password_change_note">Mindestens 8 Zeichen. Alle anderen Geräte werden abgemeldet.</string>
     <string name="account_password_changed">Passwort geändert</string>
+<string name="error_request_too_large">Die Anfrage ist zu groß.</string>
+    <string name="error_method_not_allowed">Diese Aktion ist nicht verfügbar.</string>
 </resources>

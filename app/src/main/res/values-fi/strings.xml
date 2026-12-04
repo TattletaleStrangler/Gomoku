@@ -310,4 +310,6 @@
 <string name="account_password_change">Vaihda salasana</string>
     <string name="account_password_change_note">Vähintään 8 merkkiä. Muut laitteet kirjataan ulos.</string>
     <string name="account_password_changed">Salasana vaihdettu</string>
+<string name="error_request_too_large">Pyyntö on liian suuri.</string>
+    <string name="error_method_not_allowed">Tämä toiminto ei ole käytettävissä.</string>
 </resources>

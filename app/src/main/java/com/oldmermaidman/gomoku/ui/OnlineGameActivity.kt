@@ -199,7 +199,10 @@ class OnlineGameActivity : AppCompatActivity() {
         binding.boardView.winningLine = state.winningLine
         binding.boardView.invalidate()
 
-        binding.tvOpponent.text = getString(R.string.online_opponent, state.opponent)
+        binding.tvOpponent.text = getString(
+            R.string.online_opponent,
+            if (state.opponentDeleted) getString(R.string.blocks_deleted) else state.opponent,
+        )
         binding.tvRole.text = getString(
             if (state.you == Stone.BLACK) R.string.online_you_black else R.string.online_you_white
         )

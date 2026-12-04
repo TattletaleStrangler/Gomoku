@@ -17,12 +17,19 @@ class AccountRulesTest {
     }
 
     @Test
-    fun passwordsAreEightToSeventyTwoCharacters() {
+    fun passwordsAreEightCharactersToSeventyTwoBytes() {
         assertTrue(AccountRules.password("12345678"))
         assertTrue(AccountRules.password("x".repeat(72)))
         assertFalse(AccountRules.password("1234567"))
         assertFalse(AccountRules.password("x".repeat(73)))
         assertFalse(AccountRules.password(""))
+
+        // BCrypt reads bytes, not characters: 37 Cyrillic letters are 74 bytes and are
+        // refused, while 24 of them (48 bytes) are fine. Before 1.40 the client counted
+        // characters and let a password through that the server then cut at 72 bytes.
+        assertFalse(AccountRules.password("я".repeat(37)))
+        assertTrue(AccountRules.password("я".repeat(24)))
+        assertFalse(AccountRules.password("я".repeat(36) + "ab"))
     }
 
     @Test

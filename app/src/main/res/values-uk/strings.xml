@@ -319,4 +319,6 @@
 <string name="account_password_change">Змінити пароль</string>
     <string name="account_password_change_note">Щонайменше 8 символів. Інші пристрої вийдуть з акаунта.</string>
     <string name="account_password_changed">Пароль змінено</string>
+<string name="error_request_too_large">Запит завеликий.</string>
+    <string name="error_method_not_allowed">Ця дія недоступна.</string>
 </resources>
