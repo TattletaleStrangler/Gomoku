@@ -4,16 +4,18 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
+import android.text.InputFilter
 import android.text.InputType
 import android.view.View
 import android.widget.EditText
-import android.widget.ImageView
-import android.widget.TextView
+import android.widget.LinearLayout
+import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.oldmermaidman.gomoku.R
 import com.oldmermaidman.gomoku.databinding.ActivityAccountBinding
+import com.oldmermaidman.gomoku.databinding.ViewListRowBinding
 import com.oldmermaidman.gomoku.online.AccountUi
 import com.oldmermaidman.gomoku.online.AccountViewModel
 import com.oldmermaidman.gomoku.prefs.AppSettings
@@ -23,9 +25,9 @@ import com.oldmermaidman.gomoku.prefs.AppSettings
  *
  * The screen is separate from the game for the same reason the settings screen is: a
  * dialog would interrupt play, while a full screen has room for the profile, the record,
- * the email of a password reset and the destructive actions. The two dialogs here —
- * before deleting the account and before changing the email — are both outside the game
- * and both cost the password.
+ * the email of a password reset and the destructive actions. The dialogs here — before
+ * deleting the account, before changing the email and before changing the password — are
+ * all outside the game and all cost the current password.
  *
  * The chosen theme is applied programmatically, like everywhere else in the app.
  */
@@ -33,6 +35,9 @@ class AccountActivity : AppCompatActivity() {
 
     companion object {
         fun intent(context: Context): Intent = Intent(context, AccountActivity::class.java)
+
+        /** Same border as the server's BCrypt limit, so the dialog cannot type past it. */
+        private const val PASSWORD_MAX = 72
     }
 
     private lateinit var binding: ActivityAccountBinding
@@ -41,6 +46,9 @@ class AccountActivity : AppCompatActivity() {
 
     /** The address already put into the field, so a re-render never fights the typing. */
     private var appliedEmail: String? = null
+
+    /** The last session end already reflected in the password field, so it clears once. */
+    private var handledSessionEnd = 0L
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -74,7 +82,14 @@ class AccountActivity : AppCompatActivity() {
         binding.cellDraws.setOnClickListener(openHistory)
 
         buildSectionRows()
-        viewModel.state.observe(this) { render(it) }
+        bindPasswordRow()
+        viewModel.state.observe(this) { state ->
+            render(state)
+            if (state.passwordChanged) {
+                Toast.makeText(this, R.string.account_password_changed, Toast.LENGTH_SHORT).show()
+                viewModel.consumePasswordChanged()
+            }
+        }
 
         // Bottom tabs: this screen is the Profile tab.
         binding.tabs?.let { RootTabs.bind(this, it, R.id.tabProfile) }
@@ -87,25 +102,38 @@ class AccountActivity : AppCompatActivity() {
      */
     private fun buildSectionRows() {
         val rows = listOf(
-            Triple(R.drawable.ic_chart, R.string.stats_title) { StatsActivity.intent(this) },
-            Triple(R.drawable.ic_history, R.string.online_history) { OnlineHistoryActivity.intent(this) },
-            Triple(R.drawable.ic_trophy, R.string.online_leaders) { LeaderboardActivity.intent(this) },
-            Triple(R.drawable.ic_ban, R.string.blocks_title) { OnlineBlocksActivity.intent(this) },
+            Triple(R.drawable.ic_chart, R.string.stats_title) { startActivity(StatsActivity.intent(this)) },
+            Triple(R.drawable.ic_history, R.string.online_history) { startActivity(OnlineHistoryActivity.intent(this)) },
+            Triple(R.drawable.ic_trophy, R.string.online_leaders) { startActivity(LeaderboardActivity.intent(this)) },
+            Triple(R.drawable.ic_ban, R.string.blocks_title) { startActivity(OnlineBlocksActivity.intent(this)) },
         )
-        for ((icon, title, intent) in rows) {
-            val row = layoutInflater.inflate(R.layout.view_list_row, binding.rowsGames, false)
-            val iconView = row.findViewById<ImageView>(R.id.rowIcon)
-            iconView.setImageResource(icon)
-            iconView.imageTintList = ColorStateList.valueOf(theme.statusText)
-            row.findViewById<TextView>(R.id.rowTitle).apply {
-                text = getString(title)
-                setTextColor(theme.statusText)
-            }
-            row.findViewById<ImageView>(R.id.rowChevron)
-                .imageTintList = ColorStateList.valueOf(ThemeSupport.dimmed(theme.statusText))
-            row.setOnClickListener { startActivity(intent()) }
-            binding.rowsGames.addView(row)
+        for ((icon, title, open) in rows) {
+            val row = ViewListRowBinding.inflate(layoutInflater, binding.rowsGames, false)
+            bindRow(row, icon, title, open)
+            binding.rowsGames.addView(row.root)
         }
+    }
+
+    /** The «Password» row of the sample: change under the current password. */
+    private fun bindPasswordRow() {
+        binding.rowPassword?.let { row ->
+            bindRow(row, R.drawable.ic_key, R.string.account_password, ::confirmChangePassword)
+        }
+    }
+
+    /** One navigable row: icon, title, chevron and the action, painted for the theme. */
+    private fun bindRow(
+        row: ViewListRowBinding,
+        icon: Int,
+        title: Int,
+        open: () -> Unit,
+    ) {
+        row.rowIcon.setImageResource(icon)
+        row.rowIcon.imageTintList = ColorStateList.valueOf(theme.statusText)
+        row.rowTitle.setText(getString(title))
+        row.rowTitle.setTextColor(theme.statusText)
+        row.rowChevron.imageTintList = ColorStateList.valueOf(ThemeSupport.dimmed(theme.statusText))
+        row.root.setOnClickListener { open() }
     }
 
     override fun onStart() {
@@ -136,6 +164,8 @@ class AccountActivity : AppCompatActivity() {
         binding.tvRankedLosses.text = getString(R.string.stats_value, ui.stats.losses)
         binding.tvRankedDraws.text = getString(R.string.stats_value, ui.stats.draws)
 
+        forgetPassword(ui)
+
         renderEmail(ui)
 
         val enabled = !ui.busy
@@ -146,6 +176,19 @@ class AccountActivity : AppCompatActivity() {
         binding.btnDelete.isEnabled = enabled
         binding.btnSaveEmail.isEnabled = enabled
         binding.btnConfirmEmail.isEnabled = enabled
+    }
+
+    /**
+     * The password never outlives the session it was typed for: the field is emptied when
+     * a sign-in succeeds and when the session ends (sign-out, deletion, rejected refresh).
+     * The nickname stays — retyping it is the annoying part, the password is the secret.
+     */
+    private fun forgetPassword(ui: AccountUi) {
+        val ended = ui.sessionEnded != handledSessionEnd
+        handledSessionEnd = ui.sessionEnded
+        if ((ended || ui.signedIn) && binding.etPassword.text.isNotEmpty()) {
+            binding.etPassword.setText("")
+        }
     }
 
     /**
@@ -216,6 +259,43 @@ class AccountActivity : AppCompatActivity() {
             .setView(password)
             .setPositiveButton(R.string.account_email_save) { _, _ ->
                 viewModel.saveEmail(binding.etEmail.text.toString(), password.text.toString())
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    /**
+     * Changing the password costs the current one — the server re-checks it, and a
+     * stolen session alone must not let anybody lock the owner out. The dialog keeps
+     * both fields in one panel, like the email change next to it.
+     */
+    private fun confirmChangePassword() {
+        val density = resources.displayMetrics.density
+        val inset = (20 * density).toInt()
+
+        val current = EditText(this).apply {
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            hint = getString(R.string.account_current_password)
+            filters = arrayOf(InputFilter.LengthFilter(PASSWORD_MAX))
+        }
+        val next = EditText(this).apply {
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            hint = getString(R.string.reset_new_password)
+            filters = arrayOf(InputFilter.LengthFilter(PASSWORD_MAX))
+        }
+        val fields = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(inset, inset / 2, inset, 0)
+            addView(current)
+            addView(next)
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle(R.string.account_password_change)
+            .setMessage(R.string.account_password_change_note)
+            .setView(fields)
+            .setPositiveButton(R.string.account_password_change) { _, _ ->
+                viewModel.changePassword(current.text.toString(), next.text.toString())
             }
             .setNegativeButton(R.string.cancel, null)
             .show()

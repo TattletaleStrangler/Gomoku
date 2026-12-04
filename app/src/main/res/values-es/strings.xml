@@ -317,4 +317,7 @@
     <!-- A waiting room says what exactly is being waited for. -->
     <string name="online_waiting_friend">Esperando a un amigo con el código %1$s · %2$s</string>
     <string name="online_waiting_ranked">Buscando un rival aleatorio · %1$s</string>
+<string name="account_password_change">Cambiar la contraseña</string>
+    <string name="account_password_change_note">Al menos 8 caracteres. Los demás dispositivos cerrarán la sesión.</string>
+    <string name="account_password_changed">Contraseña cambiada</string>
 </resources>

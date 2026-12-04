@@ -360,4 +360,7 @@
     <!-- A waiting room says what exactly is being waited for. -->
     <string name="online_waiting_friend">Waiting for a friend with code %1$s · %2$s</string>
     <string name="online_waiting_ranked">Looking for a random opponent · %1$s</string>
+<string name="account_password_change">Change password</string>
+    <string name="account_password_change_note">At least 8 characters. Every other device will be signed out.</string>
+    <string name="account_password_changed">Password changed</string>
 </resources>

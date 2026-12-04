@@ -317,4 +317,7 @@
     <!-- Waiting room -->
     <string name="online_waiting_friend">等待好友，代码 %1$s · %2$s</string>
     <string name="online_waiting_ranked">正在寻找随机对手 · %1$s</string>
+<string name="account_password_change">修改密码</string>
+    <string name="account_password_change_note">至少 8 个字符。其他设备将退出登录。</string>
+    <string name="account_password_changed">密码已修改</string>
 </resources>

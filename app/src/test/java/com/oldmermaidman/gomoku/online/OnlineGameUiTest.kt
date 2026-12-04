@@ -37,6 +37,7 @@ class OnlineGameUiTest {
         white: PlayerDto? = null,
         draw: DrawDto? = null,
         drawRemaining: Int = 3,
+        ranked: Boolean = false,
     ) = GameSnapshotDto(
         gameId = "g",
         code = "0317",
@@ -58,7 +59,28 @@ class OnlineGameUiTest {
         lastUndoneMove = lastUndoneMove,
         draw = draw,
         drawRemaining = drawRemaining,
+        ranked = ranked,
     )
+
+    /**
+     * The «Ещё» panel offers the code only while there is one worth passing on: a ranked
+     * game is reached by quick match, and a finished game has nothing left to join. The
+     * hub hides the same button for a ranked room, so the two screens agree.
+     */
+    @Test
+    fun `the code is offered only in a live casual game`() {
+        val casual = buildOnlineGameUi(snapshot(), SocketState.OPEN)!!
+        assertTrue(casual.canShareCode)
+
+        val ranked = buildOnlineGameUi(snapshot(ranked = true), SocketState.OPEN)!!
+        assertFalse(ranked.canShareCode)
+
+        val finished = buildOnlineGameUi(
+            snapshot(status = "FINISHED", turn = null, result = "BLACK_WIN", finishReason = "FIVE"),
+            SocketState.OPEN,
+        )!!
+        assertFalse(finished.canShareCode)
+    }
 
     @Test
     fun fiveInARowIsAWinningLine() {

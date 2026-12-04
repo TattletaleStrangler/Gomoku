@@ -318,4 +318,7 @@
     <!-- A waiting room says what exactly is being waited for. -->
     <string name="online_waiting_friend">Warten auf einen Freund mit Code %1$s · %2$s</string>
     <string name="online_waiting_ranked">Suche nach einem zufälligen Gegner · %1$s</string>
+<string name="account_password_change">Passwort ändern</string>
+    <string name="account_password_change_note">Mindestens 8 Zeichen. Alle anderen Geräte werden abgemeldet.</string>
+    <string name="account_password_changed">Passwort geändert</string>
 </resources>

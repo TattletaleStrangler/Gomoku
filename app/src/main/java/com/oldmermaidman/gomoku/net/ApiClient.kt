@@ -16,6 +16,7 @@ import com.oldmermaidman.gomoku.net.dto.JoinGameRequest
 import com.oldmermaidman.gomoku.net.dto.LeaderboardRowDto
 import com.oldmermaidman.gomoku.net.dto.LobbyGameDto
 import com.oldmermaidman.gomoku.net.dto.MoveRequest
+import com.oldmermaidman.gomoku.net.dto.PasswordChangeRequest
 import com.oldmermaidman.gomoku.net.dto.PasswordResetConfirmRequest
 import com.oldmermaidman.gomoku.net.dto.PasswordResetRequest
 import com.oldmermaidman.gomoku.net.dto.ProfileDto
@@ -136,6 +137,25 @@ class ApiClient(
     suspend fun confirmEmail(code: String): ProfileDto = decode(
         call("POST", url("me/email/confirm"), json.encodeToString(ConfirmCodeRequest(code))),
     )
+
+    /**
+     * Changes the password under the current one. The refresh token of this device goes
+     * with the request: the server keeps this session alive and ends every other one, so
+     * a stolen token cannot survive the change.
+     */
+    suspend fun changePassword(currentPassword: String, newPassword: String) {
+        call(
+            "POST",
+            url("me/password"),
+            json.encodeToString(
+                PasswordChangeRequest(
+                    currentPassword = currentPassword,
+                    newPassword = newPassword,
+                    refreshToken = tokens.session()?.refreshToken,
+                )
+            ),
+        )
+    }
 
     /**
      * Asks for a password reset code. Open — the player is signed out by definition —
@@ -392,7 +412,7 @@ class ApiClient(
         }
         var response = execute(method, url, body, access)
 
-        if (response.code == 401 && authorized) {
+        if (response.code == 401 && authorized && tokenProblem(response)) {
             response.close()
             access = refreshSession(access).accessToken
             response = execute(method, url, body, access)
@@ -422,6 +442,19 @@ class ApiClient(
         }
     }
 
+    /**
+     * True when a 401 means "this access token is no longer good" rather than "the
+     * password you typed is wrong". The server answers `BAD_CREDENTIALS` with 401 too —
+     * deleting the account, changing the email or the password all cost the current
+     * password — and refreshing there would only spend the single-use refresh token on a
+     * retry that cannot succeed.
+     */
+    private fun tokenProblem(response: Response): Boolean {
+        val text = runCatching { response.peekBody(1_024).string() }.getOrNull().orEmpty()
+        val code = runCatching { json.decodeFromString<ErrorDto>(text) }.getOrNull()?.code
+        return code == null || code in TOKEN_PROBLEM_CODES
+    }
+
     /** Turns an error response into an [ApiException]; the code is the contract. */
     private fun errorFrom(status: Int, text: String): ApiException {
         val dto = runCatching { json.decodeFromString<ErrorDto>(text) }.getOrNull()
@@ -446,5 +479,13 @@ class ApiClient(
     private companion object {
         const val TAG = "ApiClient"
         val JSON_MEDIA = "application/json; charset=utf-8".toMediaType()
+
+        /** The codes a 401 can carry when the session itself is the problem. */
+        val TOKEN_PROBLEM_CODES = setOf(
+            "TOKEN_EXPIRED",
+            "TOKEN_INVALID",
+            "UNAUTHORIZED",
+            "ACCOUNT_DELETED",
+        )
     }
 }

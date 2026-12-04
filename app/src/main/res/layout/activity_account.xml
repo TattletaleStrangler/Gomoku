@@ -338,6 +338,14 @@
                     android:layout_marginTop="4dp"
                     android:text="@string/account_email_save" />
 
+                <!-- The password row of the sample: change under the current password. -->
+                <include
+                    android:id="@+id/rowPassword"
+                    layout="@layout/view_list_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" />
+
                 <Button
                     android:id="@+id/btnSignOut"
                     android:layout_width="match_parent"

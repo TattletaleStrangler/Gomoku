@@ -319,4 +319,7 @@
     <!-- A waiting room says what exactly is being waited for. -->
     <string name="online_waiting_friend">Чакаем сябра з кодам %1$s · %2$s</string>
     <string name="online_waiting_ranked">Шукаем выпадковага суперніка · %1$s</string>
+<string name="account_password_change">Змяніць пароль</string>
+    <string name="account_password_change_note">Не менш за 8 сімвалаў. Астатнія прылады выйдуць з акаўнта.</string>
+    <string name="account_password_changed">Пароль зменены</string>
 </resources>

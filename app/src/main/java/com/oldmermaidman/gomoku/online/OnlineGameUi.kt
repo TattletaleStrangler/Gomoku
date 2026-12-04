@@ -57,6 +57,8 @@ data class OnlineGameUi(
     val winningLine: List<Move>,
     val yourTurn: Boolean,
     val finished: Boolean,
+    /** True for a quick-play game: it moved the rating and was never joined by a code. */
+    val ranked: Boolean,
     val outcome: OnlineOutcome,
     val finish: OnlineFinish,
     /** The viewer's Elo change, set only after a ranked game has finished. */
@@ -76,7 +78,15 @@ data class OnlineGameUi(
     val socket: SocketState,
     /** True while a command is on its way; the board ignores taps then. */
     val busy: Boolean,
-)
+) {
+
+    /**
+     * The «Ещё» panel offers the room code only while there is a code worth passing on:
+     * a ranked game is found by quick match, not by its code (the hub hides the same
+     * button for a ranked room), and a finished game has nothing left to join.
+     */
+    val canShareCode: Boolean get() = !finished && !ranked
+}
 
 /**
  * How long an undo request stays possible after a move (FEATURES.md). The server owns
@@ -221,6 +231,7 @@ fun buildOnlineGameUi(
         winningLine = winningLine,
         yourTurn = snapshot.status == "ACTIVE" && stoneOf(snapshot.turn) == you,
         finished = finished,
+        ranked = snapshot.ranked,
         outcome = outcome,
         finish = finish,
         ratingDelta = when (you) {

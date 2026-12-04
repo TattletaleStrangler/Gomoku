@@ -316,4 +316,7 @@
     <!-- A waiting room says what exactly is being waited for. -->
     <string name="online_waiting_friend">Чекаємо на друга з кодом %1$s · %2$s</string>
     <string name="online_waiting_ranked">Шукаємо випадкового суперника · %1$s</string>
+<string name="account_password_change">Змінити пароль</string>
+    <string name="account_password_change_note">Щонайменше 8 символів. Інші пристрої вийдуть з акаунта.</string>
+    <string name="account_password_changed">Пароль змінено</string>
 </resources>

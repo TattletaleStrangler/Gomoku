@@ -343,4 +343,7 @@
     <!-- Комната ожидания говорит, чего именно ждём. -->
     <string name="online_waiting_friend">Ждём друга с кодом %1$s · %2$s</string>
     <string name="online_waiting_ranked">Ищем случайного соперника · %1$s</string>
+<string name="account_password_change">Изменить пароль</string>
+    <string name="account_password_change_note">Не короче 8 символов. Остальные устройства выйдут из аккаунта.</string>
+    <string name="account_password_changed">Пароль изменён</string>
 </resources>

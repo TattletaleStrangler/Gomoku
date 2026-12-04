@@ -25,8 +25,16 @@ data class AccountUi(
     val email: String? = null,
     /** The address waiting for its confirmation code — the code field is shown for it. */
     val pendingEmail: String? = null,
+    /**
+     * Bumped every time a session ends (sign-out, deletion, rejected refresh). The screen
+     * watches it and empties the password field: a password typed for one session must not
+     * stay in the form for the next person holding the device.
+     */
+    val sessionEnded: Long = 0,
     val busy: Boolean = false,
     val error: String? = null,
+    /** One-shot: the password was just changed, the screen shows a confirmation. */
+    val passwordChanged: Boolean = false,
 )
 
 /**
@@ -67,11 +75,12 @@ class AccountViewModel(app: Application) : AndroidViewModel(app) {
         publish()
         viewModelScope.launch {
             withContext(Dispatchers.IO) { net.api.logout() }
-            ui = AccountUi()
+            ui = endedSession()
             publish()
         }
     }
 
+    /** Deletes the account on the server and forgets the session. */
     fun deleteAccount(password: String) {
         if (ui.busy) return
         if (password.isBlank()) {
@@ -84,7 +93,7 @@ class AccountViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 withContext(Dispatchers.IO) { net.api.deleteAccount(password) }
-                ui = AccountUi()
+                ui = endedSession()
             } catch (e: ApiException) {
                 ui = ui.copy(busy = false, error = message(e))
             }
@@ -138,6 +147,38 @@ class AccountViewModel(app: Application) : AndroidViewModel(app) {
                 publish()
             }
         }
+    }
+
+    /**
+     * Changes the password under the current one. The refresh token of this device goes
+     * with the call, so the server keeps this session and ends every other one; the nick
+     * and the rating stay as they are, only the credential changes.
+     */
+    fun changePassword(rawCurrent: String, rawNew: String) {
+        if (ui.busy) return
+        if (rawCurrent.isEmpty() || !AccountRules.password(rawNew)) {
+            ui = ui.copy(error = context.getString(R.string.error_validation))
+            publish()
+            return
+        }
+        ui = ui.copy(busy = true, error = null)
+        publish()
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) { net.api.changePassword(rawCurrent, rawNew) }
+                ui = ui.copy(busy = false, error = null, passwordChanged = true)
+            } catch (e: ApiException) {
+                ui = ui.copy(busy = false, error = message(e))
+            }
+            publish()
+        }
+    }
+
+    /** The screen has shown the confirmation; forget the request. */
+    fun consumePasswordChanged() {
+        if (!ui.passwordChanged) return
+        ui = ui.copy(passwordChanged = false)
+        publish()
     }
 
     /** Re-reads the profile and the record, for example after returning to the screen. */
@@ -195,13 +236,19 @@ class AccountViewModel(app: Application) : AndroidViewModel(app) {
         } catch (e: ApiException) {
             if (e.isAuthFailure) {
                 net.tokens.clear()
-                ui = AccountUi()
+                ui = endedSession()
             } else {
                 ui = ui.copy(busy = false, error = message(e))
             }
             publish()
         }
     }
+
+    /**
+     * A fresh state that still remembers that a session ended, so the screen can empty
+     * the password field exactly once instead of guessing from a re-render.
+     */
+    private fun endedSession(): AccountUi = AccountUi(sessionEnded = ui.sessionEnded + 1)
 
     /** The server's view of the account is the one the screen shows. */
     private fun applyProfile(profile: ProfileDto) {

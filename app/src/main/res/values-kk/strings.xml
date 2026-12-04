@@ -307,4 +307,7 @@
     <string name="history_result_draw">Тең ойын</string>
     <string name="history_no_rating">рейтингсіз</string>
     <string name="history_moves">жүрістер: %1$d</string>
+<string name="account_password_change">Құпия сөзді өзгерту</string>
+    <string name="account_password_change_note">Кемінде 8 таңба. Басқа құрылғылар аккаунттан шығады.</string>
+    <string name="account_password_changed">Құпия сөз өзгертілді</string>
 </resources>

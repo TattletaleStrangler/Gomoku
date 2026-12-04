@@ -197,6 +197,62 @@ class ApiClientTest {
     }
 
     @Test
+    fun changingThePasswordCarriesTheCurrentOneAndTheSession() = runBlocking {
+        tokens.save(Session("a", "r", Long.MAX_VALUE, "u", "ann"))
+        server.enqueue(MockResponse().setResponseCode(204))
+
+        client.changePassword("password-123", "new-password-456")
+
+        val request = server.takeRequest()
+        assertEquals("POST", request.method)
+        assertEquals("/api/v1/me/password", request.path)
+        assertEquals("Bearer a", request.getHeader("Authorization"))
+        val body = request.body.readUtf8()
+        assertTrue(body.contains("\"currentPassword\":\"password-123\""))
+        assertTrue(body.contains("\"newPassword\":\"new-password-456\""))
+        // The device's own refresh token goes along, so the server keeps this session
+        // and ends every other one.
+        assertTrue(body.contains("\"refreshToken\":\"r\""))
+    }
+
+    @Test
+    fun a401WithNoCodeIsStillTreatedAsAnExpiredToken() = runBlocking {
+        tokens.save(Session("a", "refresh-1", Long.MAX_VALUE, "u", "ann"))
+        // A filter or a proxy may answer 401 without the JSON body the API uses.
+        server.enqueue(MockResponse().setResponseCode(401))
+        server.enqueue(
+            MockResponse().setBody(
+                """{"accessToken":"b","refreshToken":"refresh-2","expiresIn":900,""" +
+                    """"user":{"id":"u","nickname":"ann"}}"""
+            )
+        )
+        server.enqueue(MockResponse().setBody("""{"id":"u","nickname":"ann","stats":{}}"""))
+
+        assertEquals("ann", client.profile().nickname)
+        assertEquals("/api/v1/me", server.takeRequest().path)
+        assertEquals("/api/v1/auth/refresh", server.takeRequest().path)
+        assertEquals("/api/v1/me", server.takeRequest().path)
+    }
+
+    @Test
+    fun aWrongCurrentPasswordComesBackAsBadCredentials() = runBlocking {
+        tokens.save(Session("a", "r", Long.MAX_VALUE, "u", "ann"))
+        server.enqueue(
+            MockResponse().setResponseCode(401).setBody("""{"code":"BAD_CREDENTIALS"}""")
+        )
+
+        try {
+            client.changePassword("not-my-password", "new-password-456")
+            fail("expected ApiException")
+        } catch (e: ApiException) {
+            assertEquals(ApiError.BAD_CREDENTIALS, e.error)
+        }
+
+        // A 401 that names a wrong password is not an expired token: no refresh, no retry.
+        assertEquals(1, server.requestCount)
+    }
+
+    @Test
     fun thePasswordResetCallsAreOpenAndCarryTheirBodies() = runBlocking {
         server.enqueue(MockResponse().setResponseCode(204))
         client.requestPasswordReset("ann", "owner@example.com")

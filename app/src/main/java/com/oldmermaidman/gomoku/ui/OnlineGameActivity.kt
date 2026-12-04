@@ -218,9 +218,9 @@ class OnlineGameActivity : AppCompatActivity() {
         binding.btnRematch.visibility = if (bar.rematch) View.VISIBLE else View.GONE
         binding.btnMore.visibility = if (bar.more) View.VISIBLE else View.GONE
 
-        // The panel shows what is possible right now: the code while the game is alive,
-        // the block only where the game is decided.
-        binding.btnMoreCopy.visibility = if (state.finished) View.GONE else View.VISIBLE
+        // The panel shows what is possible right now: the code while the game is alive and
+        // was opened by a code, the block only where the game is decided.
+        binding.btnMoreCopy.visibility = if (state.canShareCode) View.VISIBLE else View.GONE
         binding.btnMoreBlock.visibility = if (state.finished) View.VISIBLE else View.GONE
 
         binding.btnRematch.isEnabled = !state.busy

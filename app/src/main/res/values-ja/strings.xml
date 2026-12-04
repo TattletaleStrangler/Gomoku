@@ -316,4 +316,7 @@
     <!-- Waiting room -->
     <string name="online_waiting_friend">コード %1$s の友達を待っています · %2$s</string>
     <string name="online_waiting_ranked">ランダムな相手を探しています · %1$s</string>
+<string name="account_password_change">パスワードを変更</string>
+    <string name="account_password_change_note">8 文字以上。他の端末はサインアウトされます。</string>
+    <string name="account_password_changed">パスワードを変更しました</string>
 </resources>

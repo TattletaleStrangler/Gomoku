@@ -87,6 +87,17 @@ data class PasswordResetConfirmRequest(
     val newPassword: String,
 )
 
+/**
+ * `POST /me/password`: the current password proves the session is the owner's, and the
+ * refresh token of this device is kept while every other session ends.
+ */
+@Serializable
+data class PasswordChangeRequest(
+    val currentPassword: String,
+    val newPassword: String,
+    val refreshToken: String? = null,
+)
+
 /** One row of `GET /leaderboard`: a player with at least one finished game. */
 @Serializable
 data class LeaderboardRowDto(
