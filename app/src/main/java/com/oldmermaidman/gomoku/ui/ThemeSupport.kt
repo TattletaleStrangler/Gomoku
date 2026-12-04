@@ -2,6 +2,7 @@ package com.oldmermaidman.gomoku.ui
 
 import android.content.res.ColorStateList
 import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
@@ -99,6 +100,25 @@ object ThemeSupport {
      */
     fun dimmed(@ColorInt color: Int, alpha: Int = 160): Int =
         Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color))
+
+    /**
+     * A rounded panel in the theme's colours: one place for the shape the cards, cells,
+     * badges and the panels over the board all use. [strokeDp] of zero means no outline;
+     * filled with the panel colour unless [fill] says otherwise (an avatar circle sits
+     * on a tint of the accent).
+     */
+    fun rounded(
+        theme: GomokuTheme,
+        density: Float,
+        radiusDp: Float,
+        fill: Int = theme.panelBackground,
+        strokeDp: Float = 0f,
+        strokeColor: Int = theme.boardLine,
+    ): GradientDrawable = GradientDrawable().apply {
+        cornerRadius = radiusDp * density
+        setColor(fill)
+        if (strokeDp > 0f) setStroke((strokeDp * density).toInt().coerceAtLeast(1), strokeColor)
+    }
 
     /**
      * The label colour on the accent fill: white on the mid accents (light, warm) and a

@@ -15,19 +15,17 @@ data class GameBar(
     val draw: Boolean,
     val resign: Boolean,
     val rematch: Boolean,
-    /** The «Ещё» panel is never gone: copy, report and block live behind it. */
-    val more: Boolean = true,
 ) {
 
     companion object {
 
-        fun of(finished: Boolean, rematchPending: Boolean, rematchTries: Int): GameBar =
+        fun of(finished: Boolean, rematchPending: Boolean, rematchRemaining: Int): GameBar =
             if (finished) {
                 GameBar(
                     undo = false,
                     draw = false,
                     resign = false,
-                    rematch = !rematchPending && rematchTries > 0,
+                    rematch = !rematchPending && rematchRemaining > 0,
                 )
             } else {
                 GameBar(undo = true, draw = true, resign = true, rematch = false)

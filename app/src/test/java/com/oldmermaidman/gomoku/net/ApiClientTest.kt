@@ -301,6 +301,85 @@ class ApiClientTest {
         }
     }
 
+    // ---- the sign-in gate of TZ §11.3 --------------------------------------
+
+    @Test
+    fun `a fresh session is returned without a request`() = runBlocking {
+        tokens.save(Session("access", "refresh-1", System.currentTimeMillis() + 600_000, "u", "ann"))
+
+        assertEquals("access", client.validSession()?.accessToken)
+        assertEquals(0, server.requestCount)
+    }
+
+    @Test
+    fun `a stale session is exchanged by validSession`() = runBlocking {
+        tokens.save(Session("old", "refresh-1", 0L, "u", "ann"))
+        server.enqueue(
+            MockResponse().setBody(
+                """{"accessToken":"new","refreshToken":"refresh-2","expiresIn":900,""" +
+                    """"user":{"id":"u","nickname":"ann"}}"""
+            )
+        )
+
+        assertEquals("new", client.validSession()?.accessToken)
+        assertEquals("/api/v1/auth/refresh", server.takeRequest().path)
+    }
+
+    @Test
+    fun `a rejected refresh leaves nobody signed in`() = runBlocking {
+        tokens.save(Session("old", "refresh-1", 0L, "u", "ann"))
+        server.enqueue(MockResponse().setResponseCode(401).setBody("""{"code":"TOKEN_INVALID"}"""))
+
+        assertNull(client.validSession())
+        assertNull(tokens.session())
+    }
+
+    @Test
+    fun `a network failure is reported, not treated as signed out`() = runBlocking {
+        tokens.save(Session("old", "refresh-1", 0L, "u", "ann"))
+        server.shutdown()
+
+        try {
+            client.validSession()
+            fail("expected ApiException")
+        } catch (e: ApiException) {
+            assertEquals(ApiError.NETWORK, e.error)
+        }
+        // The tokens survive: the player is offline, not logged out.
+        assertTrue(tokens.hasSession())
+    }
+
+    @Test
+    fun `forceRefresh spends the refresh token even for a fresh session`() = runBlocking {
+        tokens.save(Session("access", "refresh-1", Long.MAX_VALUE, "u", "ann"))
+        server.enqueue(
+            MockResponse().setBody(
+                """{"accessToken":"b","refreshToken":"refresh-2","expiresIn":900,""" +
+                    """"user":{"id":"u","nickname":"ann"}}"""
+            )
+        )
+
+        assertEquals("b", client.forceRefresh()?.accessToken)
+        assertEquals("/api/v1/auth/refresh", server.takeRequest().path)
+    }
+
+    @Test
+    fun `logout forgets the session even when the server is unreachable`() = runBlocking {
+        tokens.save(Session("a", "refresh-1", Long.MAX_VALUE, "u", "ann"))
+        server.shutdown()
+
+        client.logout()
+
+        assertNull(tokens.session())
+    }
+
+    @Test
+    fun `without a stored session there is nothing to refresh`() = runBlocking {
+        assertNull(client.validSession())
+        assertNull(client.forceRefresh())
+        assertEquals(0, server.requestCount)
+    }
+
     private companion object {
         const val SNAPSHOT = """
             {

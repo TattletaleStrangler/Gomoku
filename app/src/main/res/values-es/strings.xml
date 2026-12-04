@@ -322,4 +322,10 @@
     <string name="account_password_changed">Contraseña cambiada</string>
 <string name="error_request_too_large">La solicitud es demasiado grande.</string>
     <string name="error_method_not_allowed">Esta acción no está disponible.</string>
+<string name="profile_history_sub">Repeticiones y resultados</string>
+    <string name="profile_leaders_sub">Mejores jugadores</string>
+    <string name="profile_blocks_sub">Jugadores que has bloqueado</string>
+    <string name="online_lobby_sub">Salas esperando rival</string>
+    <string name="online_create_sub">Crear una sala y pasar el código</string>
+    <string name="online_join_sub">Cuatro dígitos de un amigo</string>
 </resources>

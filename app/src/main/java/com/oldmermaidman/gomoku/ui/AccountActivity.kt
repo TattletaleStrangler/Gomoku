@@ -38,6 +38,9 @@ class AccountActivity : AppCompatActivity() {
 
         /** Same border as the server's BCrypt limit, so the dialog cannot type past it. */
         private const val PASSWORD_MAX = 72
+
+        /** The corner radius of the profile card and its record cells. */
+        private const val PANEL_RADIUS_DP = 8f
     }
 
     private lateinit var binding: ActivityAccountBinding
@@ -97,19 +100,28 @@ class AccountActivity : AppCompatActivity() {
 
     /**
      * The section rows (Statistics, History, Leaderboard, Blocked players) are built
-     * from data: four one-liners instead of four copies of the same markup, and the
-     * icon and label always travel together with the screen they open.
+     * from data: one list instead of four copies of the same markup, and the icon, the
+     * title and the second line of the sample always travel together with the screen
+     * they open.
      */
     private fun buildSectionRows() {
         val rows = listOf(
-            Triple(R.drawable.ic_chart, R.string.stats_title) { startActivity(StatsActivity.intent(this)) },
-            Triple(R.drawable.ic_history, R.string.online_history) { startActivity(OnlineHistoryActivity.intent(this)) },
-            Triple(R.drawable.ic_trophy, R.string.online_leaders) { startActivity(LeaderboardActivity.intent(this)) },
-            Triple(R.drawable.ic_ban, R.string.blocks_title) { startActivity(OnlineBlocksActivity.intent(this)) },
+            SectionRow(R.drawable.ic_chart, R.string.stats_title, R.string.stats_subtitle) {
+                startActivity(StatsActivity.intent(this))
+            },
+            SectionRow(R.drawable.ic_history, R.string.online_history, R.string.profile_history_sub) {
+                startActivity(OnlineHistoryActivity.intent(this))
+            },
+            SectionRow(R.drawable.ic_trophy, R.string.online_leaders, R.string.profile_leaders_sub) {
+                startActivity(LeaderboardActivity.intent(this))
+            },
+            SectionRow(R.drawable.ic_ban, R.string.blocks_title, R.string.profile_blocks_sub) {
+                startActivity(OnlineBlocksActivity.intent(this))
+            },
         )
-        for ((icon, title, open) in rows) {
+        for (section in rows) {
             val row = ViewListRowBinding.inflate(layoutInflater, binding.rowsGames, false)
-            bindRow(row, icon, title, open)
+            bindRow(row, section.icon, section.title, section.sub, section.open)
             binding.rowsGames.addView(row.root)
         }
     }
@@ -117,24 +129,44 @@ class AccountActivity : AppCompatActivity() {
     /** The «Password» row of the sample: change under the current password. */
     private fun bindPasswordRow() {
         binding.rowPassword?.let { row ->
-            bindRow(row, R.drawable.ic_key, R.string.account_password, ::confirmChangePassword)
+            bindRow(
+                row,
+                R.drawable.ic_key,
+                R.string.account_password,
+                R.string.account_password_change,
+                ::confirmChangePassword,
+            )
         }
     }
 
-    /** One navigable row: icon, title, chevron and the action, painted for the theme. */
+    /** One navigable row: icon, title, the optional second line, chevron and the action. */
     private fun bindRow(
         row: ViewListRowBinding,
         icon: Int,
         title: Int,
+        sub: Int? = null,
         open: () -> Unit,
     ) {
         row.rowIcon.setImageResource(icon)
         row.rowIcon.imageTintList = ColorStateList.valueOf(theme.statusText)
         row.rowTitle.setText(getString(title))
         row.rowTitle.setTextColor(theme.statusText)
+        row.rowSub.visibility = if (sub == null) View.GONE else View.VISIBLE
+        if (sub != null) {
+            row.rowSub.setText(getString(sub))
+            row.rowSub.setTextColor(ThemeSupport.dimmed(theme.statusText))
+        }
         row.rowChevron.imageTintList = ColorStateList.valueOf(ThemeSupport.dimmed(theme.statusText))
         row.root.setOnClickListener { open() }
     }
+
+    /** One row of [buildSectionRows]: what it shows and where it leads. */
+    private class SectionRow(
+        val icon: Int,
+        val title: Int,
+        val sub: Int?,
+        val open: () -> Unit,
+    )
 
     override fun onStart() {
         super.onStart()
@@ -154,7 +186,7 @@ class AccountActivity : AppCompatActivity() {
         // and the server counts ranked games only (0.20.0). The per-level record
         // against the computer lives on the statistics screen and is not repeated.
         binding.tvProfileNick.text = ui.nickname
-        binding.tvAvatar.text = ui.nickname.take(1).uppercase()
+        binding.tvAvatar.text = avatarLetter(ui.nickname)
         binding.tvAccountRating.text = getString(
             R.string.profile_summary,
             ui.rating,
@@ -313,11 +345,11 @@ class AccountActivity : AppCompatActivity() {
         binding.btnAccountBack.imageTintList = ColorStateList.valueOf(theme.statusText)
 
         // The card and the three record cells read as tiles of the panel colour.
-        val panel = panelDrawable(theme)
-        binding.cardProfile.background = panel
-        binding.cellWins.background = panelDrawable(theme)
-        binding.cellLosses.background = panelDrawable(theme)
-        binding.cellDraws.background = panelDrawable(theme)
+        val density = resources.displayMetrics.density
+        binding.cardProfile.background = ThemeSupport.rounded(theme, density, PANEL_RADIUS_DP)
+        binding.cellWins.background = ThemeSupport.rounded(theme, density, PANEL_RADIUS_DP)
+        binding.cellLosses.background = ThemeSupport.rounded(theme, density, PANEL_RADIUS_DP)
+        binding.cellDraws.background = ThemeSupport.rounded(theme, density, PANEL_RADIUS_DP)
 
         binding.tvAvatar.setBackgroundColor(
             ThemeSupport.dimmed(theme.accent, 40)
@@ -338,11 +370,4 @@ class AccountActivity : AppCompatActivity() {
 
         binding.tabs?.let { RootTabs.apply(it, R.id.tabProfile, theme) }
     }
-
-    /** The rounded panel the card and the cells sit on; a fresh drawable per view. */
-    private fun panelDrawable(theme: GomokuTheme): android.graphics.drawable.GradientDrawable =
-        android.graphics.drawable.GradientDrawable().apply {
-            cornerRadius = 8f * resources.displayMetrics.density
-            setColor(theme.panelBackground)
-        }
 }

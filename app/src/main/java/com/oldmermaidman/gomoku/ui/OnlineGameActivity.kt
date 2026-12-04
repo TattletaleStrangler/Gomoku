@@ -213,13 +213,13 @@ class OnlineGameActivity : AppCompatActivity() {
         binding.btnResign.isEnabled = !state.busy && !state.finished && state.snapshot.status == "ACTIVE"
 
         // The bar is contextual (GameBar): three actions while the game runs, the one
-        // next step once it is over — and the «Ещё» panel always.
+        // next step once it is over. The «Ещё» button is always there (copy, report and
+        // block live behind it), so it is not part of the model.
         val bar = GameBar.of(state.finished, state.pendingRematch != null, state.rematchRemaining)
         binding.btnUndo.visibility = if (bar.undo) View.VISIBLE else View.GONE
         binding.btnDraw.visibility = if (bar.draw) View.VISIBLE else View.GONE
         binding.btnResign.visibility = if (bar.resign) View.VISIBLE else View.GONE
         binding.btnRematch.visibility = if (bar.rematch) View.VISIBLE else View.GONE
-        binding.btnMore.visibility = if (bar.more) View.VISIBLE else View.GONE
 
         // The panel shows what is possible right now: the code while the game is alive and
         // was opened by a code, the block only where the game is decided.
@@ -583,9 +583,6 @@ class OnlineGameActivity : AppCompatActivity() {
     }
 
     /** A rounded panel in the colours of the current theme. */
-    private fun panel(density: Float): GradientDrawable = GradientDrawable().apply {
-        cornerRadius = 20f * density
-        setColor(theme.panelBackground)
-        setStroke((1.5f * density).toInt(), theme.boardLine)
-    }
+    private fun panel(density: Float): GradientDrawable =
+        ThemeSupport.rounded(theme, density, 20f, strokeDp = 1.5f)
 }

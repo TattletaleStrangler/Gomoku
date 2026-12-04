@@ -321,4 +321,10 @@
     <string name="account_password_changed">パスワードを変更しました</string>
 <string name="error_request_too_large">リクエストが大きすぎます。</string>
     <string name="error_method_not_allowed">この操作は利用できません。</string>
+<string name="profile_history_sub">リプレイと結果</string>
+    <string name="profile_leaders_sub">トッププレイヤー</string>
+    <string name="profile_blocks_sub">ブロックしたプレイヤー</string>
+    <string name="online_lobby_sub">対戦相手を待つ部屋</string>
+    <string name="online_create_sub">部屋を作ってコードを渡す</string>
+    <string name="online_join_sub">友だちからの4桁</string>
 </resources>

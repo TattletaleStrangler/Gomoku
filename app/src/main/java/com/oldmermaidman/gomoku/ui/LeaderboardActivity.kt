@@ -79,10 +79,12 @@ class LeaderboardActivity : AppCompatActivity() {
     private fun styleRow(item: ItemLeaderRowBinding, mine: Boolean) {
         val d = resources.displayMetrics.density
         item.rowRank.setTextColor(ThemeSupport.dimmed(theme.statusText))
-        item.rowAvatar.background = android.graphics.drawable.GradientDrawable().apply {
-            cornerRadius = 20 * d
-            setColor(ThemeSupport.dimmed(theme.accent, if (mine) 90 else 36))
-        }
+        item.rowAvatar.background = ThemeSupport.rounded(
+            theme,
+            d,
+            20f,
+            fill = ThemeSupport.dimmed(theme.accent, if (mine) 90 else 36),
+        )
         item.rowAvatar.setTextColor(theme.accent)
         item.rowTitle.setTextColor(if (mine) theme.accent else theme.statusText)
         item.rowRecord.setTextColor(ThemeSupport.dimmed(theme.statusText))

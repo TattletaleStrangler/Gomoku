@@ -348,4 +348,10 @@
     <string name="account_password_changed">Пароль изменён</string>
 <string name="error_request_too_large">Запрос слишком большой.</string>
     <string name="error_method_not_allowed">Это действие недоступно.</string>
+<string name="profile_history_sub">Повторы и результаты</string>
+    <string name="profile_leaders_sub">Лучшие игроки</string>
+    <string name="profile_blocks_sub">Игроки, которых вы заблокировали</string>
+    <string name="online_lobby_sub">Комнаты, которые ждут соперника</string>
+    <string name="online_create_sub">Создать комнату и передать код</string>
+    <string name="online_join_sub">Четыре цифры от друга</string>
 </resources>

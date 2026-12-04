@@ -312,4 +312,10 @@
     <string name="account_password_changed">Salasana vaihdettu</string>
 <string name="error_request_too_large">Pyyntö on liian suuri.</string>
     <string name="error_method_not_allowed">Tämä toiminto ei ole käytettävissä.</string>
+<string name="profile_history_sub">Toistot ja tulokset</string>
+    <string name="profile_leaders_sub">Parhaat pelaajat</string>
+    <string name="profile_blocks_sub">Estämäsi pelaajat</string>
+    <string name="online_lobby_sub">Huoneet, jotka odottavat vastustajaa</string>
+    <string name="online_create_sub">Luo huone ja välitä koodi</string>
+    <string name="online_join_sub">Neljä numeroa ystävältä</string>
 </resources>

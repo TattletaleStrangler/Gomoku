@@ -2,6 +2,7 @@ package com.oldmermaidman.gomoku
 
 import com.oldmermaidman.gomoku.ui.Locales
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
@@ -26,8 +27,12 @@ class LocalizationTest {
         RegexOption.DOT_MATCHES_ALL
     )
 
-    /** `%1$s`, `%1$d`, `%2$02d` and the escaped percent of `%%`. */
-    private val specifier = Regex("""%\d+\$[sd]|%%""")
+    /**
+     * `%1$s`, `%1$d`, `%2$02d` and the escaped percent of `%%`. The flags before the width
+     * matter: without them a translation could drop the zero padding of `clock_format`
+     * (`%2$02d` → `%2$d`) and show "3:5" instead of "3:05" while still passing.
+     */
+    private val specifier = Regex("""%%|%\d+\$[-#+ 0,(]*\d*(?:\.\d+)?[A-Za-z]""")
 
     private data class Entry(val value: String, val translatable: Boolean)
 
@@ -80,6 +85,22 @@ class LocalizationTest {
                 val actual = specifier.findAll(translated[key]?.value.orEmpty()).map { it.value }.toList()
                 assertEquals("$tag: $key", expected, actual)
             }
+        }
+    }
+
+    /**
+     * A key that exists but holds nothing passes every other check: Android then shows an
+     * empty line, which looks like a missing label and is never noticed in review. The
+     * default file is checked too — it is the one every other language falls back to.
+     */
+    @Test
+    fun `no string is empty`() {
+        val blankInDefault = defaultStrings().filterValues { it.value.isBlank() }.keys
+        assertTrue("blank in values/strings.xml: $blankInDefault", blankInDefault.isEmpty())
+
+        for (tag in localeDirectories()) {
+            val blank = parse(File(res, "values-$tag/strings.xml")).filterValues { it.value.isBlank() }.keys
+            assertTrue("$tag: blank translations $blank", blank.isEmpty())
         }
     }
 

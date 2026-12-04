@@ -178,22 +178,6 @@ class OnlineGameUiTest {
     }
 
     @Test
-    fun theRematchOfferIsVisibleOnTheFinishedScreen() {
-        val offered = buildOnlineGameUi(
-            snapshot(you = "BLACK", status = "FINISHED", turn = null, result = "BLACK_WIN")
-                .copy(rematchGameId = "r"),
-            SocketState.OPEN,
-        )!!
-        assertTrue(offered.rematchOffered)
-
-        val none = buildOnlineGameUi(
-            snapshot(you = "BLACK", status = "FINISHED", turn = null, result = "BLACK_WIN"),
-            SocketState.OPEN,
-        )!!
-        assertFalse(none.rematchOffered)
-    }
-
-    @Test
     fun aPendingDrawBelongsToTheOfferer() {
         val draw = DrawDto(requestedBy = "BLACK", deadline = "2026-11-21T03:20:14.482Z")
 

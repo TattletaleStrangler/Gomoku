@@ -312,4 +312,10 @@
     <string name="account_password_changed">पासवर्ड बदल दिया गया</string>
 <string name="error_request_too_large">अनुरोध बहुत बड़ा है।</string>
     <string name="error_method_not_allowed">यह क्रिया उपलब्ध नहीं है।</string>
+<string name="profile_history_sub">रीप्ले और नतीजे</string>
+    <string name="profile_leaders_sub">सर्वश्रेष्ठ खिलाड़ी</string>
+    <string name="profile_blocks_sub">आपके ब्लॉक किए गए खिलाड़ी</string>
+    <string name="online_lobby_sub">प्रतिद्वंद्वी की प्रतीक्षा कर रहे कमरे</string>
+    <string name="online_create_sub">कमरा बनाएँ और कोड दें</string>
+    <string name="online_join_sub">दोस्त से चार अंक</string>
 </resources>

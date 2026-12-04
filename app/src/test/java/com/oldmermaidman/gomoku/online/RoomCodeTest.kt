@@ -30,5 +30,11 @@ class RoomCodeTest {
     fun onlyTheOuterSpacesAreTrimmed() {
         assertEquals("4821", RoomCode.normalize("  4821 "))
         assertEquals("4821", RoomCode.normalize("4821"))
+
+        // A space inside is not a formatting artefact but a different string: trimming is
+        // the only normalisation, so "48 21" arrives at the server as typed and is
+        // refused there (as it is here).
+        assertEquals("48 21", RoomCode.normalize("48 21"))
+        assertFalse(RoomCode.isValid(RoomCode.normalize("48 21")))
     }
 }

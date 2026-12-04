@@ -322,4 +322,10 @@
     <string name="account_password_changed">密码已修改</string>
 <string name="error_request_too_large">请求过大。</string>
     <string name="error_method_not_allowed">此操作不可用。</string>
+<string name="profile_history_sub">回放与结果</string>
+    <string name="profile_leaders_sub">最佳玩家</string>
+    <string name="profile_blocks_sub">你屏蔽的玩家</string>
+    <string name="online_lobby_sub">等待对手的房间</string>
+    <string name="online_create_sub">创建房间并传递房号</string>
+    <string name="online_join_sub">朋友发来的四位数字</string>
 </resources>

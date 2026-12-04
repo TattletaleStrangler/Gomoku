@@ -65,8 +65,6 @@ data class OnlineGameUi(
     val finish: OnlineFinish,
     /** The viewer's Elo change, set only after a ranked game has finished. */
     val ratingDelta: Int?,
-    /** True when a rematch of this finished game has already been offered. */
-    val rematchOffered: Boolean,
     val undoRemaining: Int,
     val pendingUndo: PendingUndo?,
     /** The pending draw offer, or null; the panel shows it the same way as an undo. */
@@ -248,7 +246,6 @@ fun buildOnlineGameUi(
             Stone.WHITE -> snapshot.white?.ratingDelta
             else -> null
         },
-        rematchOffered = snapshot.rematchGameId != null,
         undoRemaining = snapshot.undoRemaining.coerceAtLeast(0),
         pendingUndo = pending,
         pendingDraw = pendingDraw,

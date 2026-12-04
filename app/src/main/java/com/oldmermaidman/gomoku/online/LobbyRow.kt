@@ -1,6 +1,7 @@
 package com.oldmermaidman.gomoku.online
 
 import com.oldmermaidman.gomoku.net.dto.LobbyGameDto
+import com.oldmermaidman.gomoku.ui.avatarLetter
 
 /**
  * One row of the open-games list, structured (the sample in
@@ -30,8 +31,8 @@ data class LobbyRow(
         else -> nickname
     }
 
-    /** The letter in the avatar circle; «?» rather than an empty circle. */
-    fun avatar(): String = nickname.trim().firstOrNull()?.uppercase() ?: "?"
+    /** The letter in the avatar circle, the same one the profile card shows. */
+    fun avatar(): String = avatarLetter(nickname)
 
     companion object {
 

@@ -25,6 +25,14 @@ fun colorName(color: String): Int = when (color) {
     else -> R.string.online_color_any
 }
 
+/**
+ * The letter in an avatar circle: the first letter of the nickname, upper-cased, or «?»
+ * when there is nothing to show. One rule for the profile card and the lobby rows, so
+ * the same player never gets two different circles.
+ */
+fun avatarLetter(nickname: String): String =
+    nickname.trim().firstOrNull()?.uppercase() ?: "?"
+
 /** How a finished game reads for the player who is looking at it. */
 fun resultName(result: String, you: Stone?): Int = when (result) {
     "DRAW" -> R.string.online_result_draw

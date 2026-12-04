@@ -9,8 +9,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
+import com.oldmermaidman.gomoku.GomokuApp
 import com.oldmermaidman.gomoku.R
 import com.oldmermaidman.gomoku.databinding.ActivityOnlineBinding
+import com.oldmermaidman.gomoku.databinding.ViewListRowBinding
 import com.oldmermaidman.gomoku.online.OnlineUi
 import com.oldmermaidman.gomoku.online.OnlineViewModel
 import com.oldmermaidman.gomoku.online.RoomForm
@@ -59,6 +61,16 @@ class OnlineActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // The hub needs an account, and the profile is where the sign-in form lives:
+        // without a session the tab lands there and this screen does not even inflate
+        // (the same gate the main screen used for online play before 1.33).
+        if (!(application as GomokuApp).net.tokens.hasSession()) {
+            startActivity(AccountActivity.intent(this))
+            finish()
+            return
+        }
+
         binding = ActivityOnlineBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -120,29 +132,39 @@ class OnlineActivity : AppCompatActivity() {
 
     private fun wireRows() {
         binding.rowLobby?.let { row ->
-            row.rowIcon.setImageResource(R.drawable.ic_globe)
-            row.rowIcon.imageTintList = ColorStateList.valueOf(theme.statusText)
-            row.rowTitle.text = getString(R.string.online_lobby)
-            row.rowTitle.setTextColor(theme.statusText)
-            row.rowChevron.imageTintList = ColorStateList.valueOf(ThemeSupport.dimmed(theme.statusText))
-            row.root.setOnClickListener { startActivity(OnlineLobbyActivity.intent(this)) }
+            bindRow(row, R.drawable.ic_globe, R.string.online_lobby, R.string.online_lobby_sub) {
+                startActivity(OnlineLobbyActivity.intent(this))
+            }
         }
         binding.rowCreate?.let { row ->
-            row.rowIcon.setImageResource(R.drawable.ic_users)
-            row.rowIcon.imageTintList = ColorStateList.valueOf(theme.statusText)
-            row.rowTitle.text = getString(R.string.online_create_action)
-            row.rowTitle.setTextColor(theme.statusText)
-            row.rowChevron.imageTintList = ColorStateList.valueOf(ThemeSupport.dimmed(theme.statusText))
-            row.root.setOnClickListener { createLauncher.launch(OnlineCreateActivity.intent(this, currentSetup())) }
+            bindRow(row, R.drawable.ic_users, R.string.online_create_action, R.string.online_create_sub) {
+                createLauncher.launch(OnlineCreateActivity.intent(this, currentSetup()))
+            }
         }
         binding.rowJoin?.let { row ->
-            row.rowIcon.setImageResource(R.drawable.ic_code)
-            row.rowIcon.imageTintList = ColorStateList.valueOf(theme.statusText)
-            row.rowTitle.text = getString(R.string.online_join)
-            row.rowTitle.setTextColor(theme.statusText)
-            row.rowChevron.imageTintList = ColorStateList.valueOf(ThemeSupport.dimmed(theme.statusText))
-            row.root.setOnClickListener { joinLauncher.launch(OnlineJoinActivity.intent(this)) }
+            bindRow(row, R.drawable.ic_code, R.string.online_join, R.string.online_join_sub) {
+                joinLauncher.launch(OnlineJoinActivity.intent(this))
+            }
         }
+    }
+
+    /** One of the three rows: icon, title, the second line of the sample, and the screen. */
+    private fun bindRow(
+        row: ViewListRowBinding,
+        icon: Int,
+        title: Int,
+        sub: Int,
+        open: () -> Unit,
+    ) {
+        row.rowIcon.setImageResource(icon)
+        row.rowIcon.imageTintList = ColorStateList.valueOf(theme.statusText)
+        row.rowTitle.setText(title)
+        row.rowTitle.setTextColor(theme.statusText)
+        row.rowSub.setText(sub)
+        row.rowSub.setTextColor(ThemeSupport.dimmed(theme.statusText))
+        row.rowSub.visibility = View.VISIBLE
+        row.rowChevron.imageTintList = ColorStateList.valueOf(ThemeSupport.dimmed(theme.statusText))
+        row.root.setOnClickListener { open() }
     }
 
     /** The hub's own settings, so the create form opens the way quick match is set. */
@@ -235,7 +257,9 @@ class OnlineActivity : AppCompatActivity() {
             }
             binding.tvWaitingCode.visibility = if (waiting.ranked) View.GONE else View.VISIBLE
             binding.copyShareRow.visibility = if (waiting.ranked) View.GONE else View.VISIBLE
-            binding.tvWaitingHint.visibility = View.GONE
+            // A friend's room says what to do with the code; a ranked room has no code to
+            // pass on, so the line stays out of it.
+            binding.tvWaitingHint.visibility = if (waiting.ranked) View.GONE else View.VISIBLE
         }
 
         val busy = ui.busy

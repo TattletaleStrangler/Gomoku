@@ -323,4 +323,10 @@
     <string name="account_password_changed">Passwort geändert</string>
 <string name="error_request_too_large">Die Anfrage ist zu groß.</string>
     <string name="error_method_not_allowed">Diese Aktion ist nicht verfügbar.</string>
+<string name="profile_history_sub">Wiederholungen und Ergebnisse</string>
+    <string name="profile_leaders_sub">Beste Spieler</string>
+    <string name="profile_blocks_sub">Von Ihnen blockierte Spieler</string>
+    <string name="online_lobby_sub">Räume, die auf einen Gegner warten</string>
+    <string name="online_create_sub">Raum erstellen und Code weitergeben</string>
+    <string name="online_join_sub">Vier Ziffern von einem Freund</string>
 </resources>

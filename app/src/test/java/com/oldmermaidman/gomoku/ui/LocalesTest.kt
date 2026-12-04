@@ -1,5 +1,6 @@
 package com.oldmermaidman.gomoku.ui
 
+import com.oldmermaidman.gomoku.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -42,11 +43,32 @@ class LocalesTest {
         assertTrue(Locales.SUPPORTED.contains(Locales.FALLBACK))
     }
 
+    /**
+     * Every shipped tag has its own name resource, and the mapping is exact. The previous
+     * version only asked for a non-zero id, which any tag passes: the `else` branch hands
+     * back `language_en`, so a tag without a name looked fine.
+     */
     @Test
-    fun `every shipped language is listed once and has a name`() {
-        assertEquals(Locales.SUPPORTED.size, Locales.SUPPORTED.toSet().size)
-        for (tag in Locales.SUPPORTED) {
-            assertTrue("no name for $tag", Locales.labelRes(tag) != 0)
+    fun `every shipped language has its own name`() {
+        val expected = mapOf(
+            "ru" to R.string.language_ru,
+            "uk" to R.string.language_uk,
+            "be" to R.string.language_be,
+            "kk" to R.string.language_kk,
+            "en" to R.string.language_en,
+            "es" to R.string.language_es,
+            "de" to R.string.language_de,
+            "fi" to R.string.language_fi,
+            "hi" to R.string.language_hi,
+            "zh" to R.string.language_zh,
+            "ja" to R.string.language_ja,
+        )
+
+        assertEquals("shipped tags and their names differ", expected.keys, Locales.SUPPORTED.toSet())
+        for ((tag, name) in expected) {
+            assertEquals("name of $tag", name, Locales.labelRes(tag))
         }
+        assertEquals("two languages share a name", expected.size, expected.values.toSet().size)
+        assertEquals("an unknown tag falls back to English", R.string.language_en, Locales.labelRes("fr"))
     }
 }

@@ -3,7 +3,6 @@ package com.oldmermaidman.gomoku.ui
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
-import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.View
 import androidx.activity.viewModels
@@ -206,26 +205,22 @@ class OnlineLobbyActivity : AppCompatActivity() {
         val d = resources.displayMetrics.density
         val tint = ThemeSupport.dimmed(theme.accent, 36)
 
-        item.rowAvatar.background = GradientDrawable().apply {
-            cornerRadius = 20 * d
-            setColor(tint)
-        }
+        item.rowAvatar.background = ThemeSupport.rounded(theme, d, 20f, fill = tint)
         item.rowAvatar.setTextColor(theme.accent)
         item.rowTitle.setTextColor(theme.statusText)
 
         listOf(item.badgeRule, item.badgeTime, item.badgeColor).forEach { badge ->
-            badge.background = GradientDrawable().apply {
-                cornerRadius = 11 * d
-                setColor(tint)
-            }
+            badge.background = ThemeSupport.rounded(theme, d, 11f, fill = tint)
             badge.setTextColor(theme.accent)
         }
 
-        item.rowAction.background = GradientDrawable().apply {
-            cornerRadius = 16 * d
-            setColor(theme.panelBackground)
-            setStroke(maxOf(1, (1 * d).toInt()), ThemeSupport.dimmed(theme.accent, 140))
-        }
+        item.rowAction.background = ThemeSupport.rounded(
+            theme,
+            d,
+            16f,
+            strokeDp = 1f,
+            strokeColor = ThemeSupport.dimmed(theme.accent, 140),
+        )
         item.rowAction.setTextColor(theme.accent)
     }
 
@@ -240,9 +235,6 @@ class OnlineLobbyActivity : AppCompatActivity() {
         binding.tvFilterTitle.setTextColor(theme.accent)
         binding.tvFilterSummary.setTextColor(theme.statusText)
         binding.ivFilterArrow.imageTintList = ColorStateList.valueOf(theme.accent)
-        binding.filterPanel.background = GradientDrawable().apply {
-            setColor(theme.panelBackground)
-            cornerRadius = 8 * resources.displayMetrics.density
-        }
+        binding.filterPanel.background = ThemeSupport.rounded(theme, resources.displayMetrics.density, 8f)
     }
 }

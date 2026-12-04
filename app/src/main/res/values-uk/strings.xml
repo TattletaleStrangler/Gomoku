@@ -321,4 +321,10 @@
     <string name="account_password_changed">Пароль змінено</string>
 <string name="error_request_too_large">Запит завеликий.</string>
     <string name="error_method_not_allowed">Ця дія недоступна.</string>
+<string name="profile_history_sub">Повтори й результати</string>
+    <string name="profile_leaders_sub">Найкращі гравці</string>
+    <string name="profile_blocks_sub">Гравці, яких ви заблокували</string>
+    <string name="online_lobby_sub">Кімнати, що чекають на суперника</string>
+    <string name="online_create_sub">Створити кімнату й передати код</string>
+    <string name="online_join_sub">Чотири цифри від друга</string>
 </resources>

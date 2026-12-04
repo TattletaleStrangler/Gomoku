@@ -324,4 +324,10 @@
     <string name="account_password_changed">Пароль зменены</string>
 <string name="error_request_too_large">Запыт завялікі.</string>
     <string name="error_method_not_allowed">Гэта дзеянне недаступна.</string>
+<string name="profile_history_sub">Паўторы і вынікі</string>
+    <string name="profile_leaders_sub">Найлепшыя гульцы</string>
+    <string name="profile_blocks_sub">Гульцы, якіх вы заблакавалі</string>
+    <string name="online_lobby_sub">Комнаты, якія чакаюць суперніка</string>
+    <string name="online_create_sub">Стварыць пакой і перадаць код</string>
+    <string name="online_join_sub">Чатыры лічбы ад сябра</string>
 </resources>

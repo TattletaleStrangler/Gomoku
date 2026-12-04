@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    One navigable row of a list: icon, title, chevron. Inflated in code (the profile
-    screen builds its rows from data), coloured through RootTabs/ThemeSupport because
-    the theme lives in code, not in a theme overlay.
+    One navigable row of a list (the sample in samples/gomoku-ui-sample.html): icon, a
+    title with an optional second line under it, chevron. Inflated in code (the profile
+    and the online hub build their rows from data), coloured through RootTabs/ThemeSupport
+    because the theme lives in code, not in a theme overlay.
+
+    The second line is hidden unless the screen sets it: the sample explains each section
+    in a word or two («Создать комнату и передать код»), and that is the sub-line.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/listRow"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="?attr/selectableItemBackground"
+    android:baselineAligned="false"
     android:clickable="true"
     android:focusable="true"
     android:gravity="center_vertical"
@@ -24,13 +29,30 @@
         android:importantForAccessibility="no"
         android:src="@drawable/ic_chart" />
 
-    <TextView
-        android:id="@+id/rowTitle"
+    <!-- Title over the optional sub-line; the column takes the free width. -->
+    <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="14dp"
         android:layout_weight="1"
-        android:textSize="16sp" />
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/rowTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/rowSub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="13sp"
+            android:visibility="gone" />
+    </LinearLayout>
 
     <ImageView
         android:id="@+id/rowChevron"

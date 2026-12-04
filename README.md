@@ -18,12 +18,21 @@
 
 ---
 
-## 0. Текущее состояние (версия 1.40)
+## 0. Текущее состояние (версия 1.41)
 
 Краткая сводка, чтобы не восстанавливать контекст по истории коммитов.
 
-**Реализовано** (200 JVM-тестов, `./gradlew testDebugUnitTest`):
+**Реализовано** (209 JVM-тестов, `./gradlew testDebugUnitTest`):
 
+- **P3: тесты, документация и мелочи** (1.41): строки-разделы профиля и хаба получили
+  вторую строку-подпись, как в образце (7 подписей ×11 локалей); без сессии таб
+  «Онлайн» сразу открывает «Профиль» с формой входа; «Передайте этот код сопернику»
+  снова видно в комнате с другом (и скрыто в рейтинговой). Тесты стали честнее:
+  `LocalizationTest` видит `%2$02d` и пустые переводы, `LocalesTest` сверяет точное
+  соответствие «тег → ресурс», `DtoSerializationTest` проверяет тела всех
+  account-запросов, `ApiClientTest` — `validSession/forceRefresh/logout`. Убраны
+  мёртвое поле `rematchOffered` и всегда-`true` `GameBar.more`, панели собирает
+  один `ThemeSupport.rounded`, буква аватара — один `avatarLetter`;
 - **поведение P2 исправлено** (1.40 / 0.23.0, разбор — `BUGS.md`): удалённый соперник
   приходит с флагом `deleted` и показывается «Удалённый игрок» без рейтинга
   (префикс `del_` больше не угадывается); длина пароля считается в UTF-8-байтах
@@ -74,8 +83,9 @@
   (`res/layout/view_tabbar.xml`, `ui/RootTabs.kt`) — каждый раздел подписан словом и
   виден под большим пальцем; таб открывает свой корень через
   `CLEAR_TOP + SINGLE_TOP`, поэтому прыжки по табам не копят экраны, а «назад» идёт
-  по реальной истории. Иконки «Профиль» и «Онлайн» из шапки главного экрана убраны —
-  их место заняли табы; ник под названием по-прежнему открывает профиль. Четвёртый
+  по реальной истории. Иконки «Профиль» и «Онлайн» из шапки главного экрана убраны
+  (в 1.38 они исчезли и из ландшафтной вёрстки — там их заменила та же панель);
+  ник под названием по-прежнему открывает профиль. Четвёртый
   таб «Друзья» сознательно не выведен: он добавится одной строкой в `RootTabs` вместе
   с бэкендом друзей (образец — `samples/gomoku-ui-sample.html`);
 - **профиль — экран с рейтинговой статистикой** (1.31 → 1.33): карточка с ником и
@@ -191,10 +201,16 @@ Gomoku/
 │           ├── prefs/                        # AppSettings, OnlineStateStore
 │           ├── net/                          # ApiClient, GameSocket, TokenStore, RemoteClock, dto/
 │           ├── online/                       # AccountViewModel, OnlineViewModel, OnlineGameViewModel, RoomCode,
-│           │                                 #   AccountRules, PasswordResetViewModel, OnlineLobbyViewModel, LobbyFilters
-│           └── ui/                           # BoardView, GomokuTheme, SettingsActivity, StatsActivity + StatsTable,
+│           │                                 #   RoomForm, RoomPolling, GameBar, LobbyRow, LobbyFilters,
+│           │                                 #   AccountRules, OnlineGameUi, OnlineHistoryUi, PasswordResetViewModel,
+│           │                                 #   OnlineLobbyViewModel, LeaderboardViewModel, OnlineBlocksViewModel
+│           └── ui/                           # BoardView, GomokuTheme, ThemeSupport, RootTabs, CodeShare, Locales,
+│                                             #   OnlineNames, SettingsActivity, StatsActivity + StatsTable,
 │                                             #   AccountActivity, PasswordResetActivity, HistoryActivity,
-│                                             #   CrashLogActivity, OnlineActivity, OnlineLobbyActivity, OnlineGameActivity
+│                                             #   CrashLogActivity, OnlineActivity, OnlineLobbyActivity,
+│                                             #   OnlineCreateActivity, OnlineJoinActivity, OnlineGameActivity,
+│                                             #   OnlineHistoryActivity, OnlineHistoryRow, OnlineReplayActivity,
+│                                             #   LeaderboardActivity, OnlineBlocksActivity
 │       ├── src/debug/AndroidManifest.xml     # cleartext HTTP только в debug-сборке
 │       └── res/xml/                          # data_extraction_rules, backup_rules: gomoku_auth вне бэкапа
 └── tools/

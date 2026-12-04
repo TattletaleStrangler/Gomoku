@@ -312,4 +312,10 @@
     <string name="account_password_changed">Құпия сөз өзгертілді</string>
 <string name="error_request_too_large">Сұрау тым үлкен.</string>
     <string name="error_method_not_allowed">Бұл әрекет қолжетімсіз.</string>
+<string name="profile_history_sub">Қайталаулар мен нәтижелер</string>
+    <string name="profile_leaders_sub">Үздік ойыншылар</string>
+    <string name="profile_blocks_sub">Сіз бұғаттаған ойыншылар</string>
+    <string name="online_lobby_sub">Қарсыласты күтіп тұрған бөлмелер</string>
+    <string name="online_create_sub">Бөлме құрып, кодты беру</string>
+    <string name="online_join_sub">Досыңыздан төрт цифр</string>
 </resources>

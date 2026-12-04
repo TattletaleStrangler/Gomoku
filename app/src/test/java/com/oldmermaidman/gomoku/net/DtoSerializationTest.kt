@@ -1,8 +1,12 @@
 package com.oldmermaidman.gomoku.net
 
 import com.oldmermaidman.gomoku.net.dto.BlockedPlayerDto
+import com.oldmermaidman.gomoku.net.dto.ConfirmCodeRequest
 import com.oldmermaidman.gomoku.net.dto.CreateGameRequest
+import com.oldmermaidman.gomoku.net.dto.CredentialsRequest
+import com.oldmermaidman.gomoku.net.dto.DeleteAccountRequest
 import com.oldmermaidman.gomoku.net.dto.DrawDecisionRequest
+import com.oldmermaidman.gomoku.net.dto.EmailRequest
 import com.oldmermaidman.gomoku.net.dto.GameEventDto
 import com.oldmermaidman.gomoku.net.dto.GameHistoryDto
 import com.oldmermaidman.gomoku.net.dto.GameSnapshotDto
@@ -10,11 +14,16 @@ import com.oldmermaidman.gomoku.net.dto.JoinGameRequest
 import com.oldmermaidman.gomoku.net.dto.LeaderboardRowDto
 import com.oldmermaidman.gomoku.net.dto.LobbyGameDto
 import com.oldmermaidman.gomoku.net.dto.MoveRequest
+import com.oldmermaidman.gomoku.net.dto.PasswordChangeRequest
+import com.oldmermaidman.gomoku.net.dto.PasswordResetConfirmRequest
+import com.oldmermaidman.gomoku.net.dto.PasswordResetRequest
 import com.oldmermaidman.gomoku.net.dto.QuickGameRequest
+import com.oldmermaidman.gomoku.net.dto.RefreshTokenRequest
 import com.oldmermaidman.gomoku.net.dto.RematchDecisionRequest
 import com.oldmermaidman.gomoku.net.dto.ReportRequest
 import com.oldmermaidman.gomoku.net.dto.UndoDecisionRequest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Test
 
@@ -60,6 +69,22 @@ class DtoSerializationTest {
         assertEquals(3, snapshot.undoRemaining)
         assertNull(snapshot.undo)
         assertNull(snapshot.lastUndoneMove)
+        // An older server sends no flag at all: a live player must read as not deleted.
+        assertFalse(snapshot.black!!.deleted)
+    }
+
+    /** The server flags an anonymised account in the snapshot and in the history. */
+    @Test
+    fun anAnonymisedPlayerIsFlagged() {
+        val snapshot = json.decodeFromString<GameSnapshotDto>(
+            """{"gameId":"g","white":{"nickname":"del_0123456789abcdef","deleted":true}}""",
+        )
+        assertEquals(true, snapshot.white?.deleted)
+
+        val history = json.decodeFromString<List<GameHistoryDto>>(
+            """[{"gameId":"g","opponentNickname":"del_0123456789abcdef","opponentDeleted":true}]""",
+        )
+        assertEquals(true, history[0].opponentDeleted)
     }
 
     @Test
@@ -97,8 +122,49 @@ class DtoSerializationTest {
         assertNull(event.game)
     }
 
+    /**
+     * The request bodies of the account endpoints — the half of the protocol the client
+     * sends rather than receives. No other test spells these out, and a renamed field
+     * would otherwise reach the server as a 400 with no test pointing at the cause.
+     */
     @Test
-    fun requestBodiesCarryEveryField() {
+    fun theAccountRequestsMatchTheWire() {
+        assertEquals(
+            """{"nickname":"ann","password":"password-123"}""",
+            json.encodeToString(CredentialsRequest("ann", "password-123")),
+        )
+        assertEquals("""{"refreshToken":"r"}""", json.encodeToString(RefreshTokenRequest("r")))
+        assertEquals(
+            """{"password":"password-123"}""",
+            json.encodeToString(DeleteAccountRequest("password-123")),
+        )
+        assertEquals(
+            """{"email":"a@b.co","password":"password-123"}""",
+            json.encodeToString(EmailRequest("a@b.co", "password-123")),
+        )
+        assertEquals("""{"code":"482912"}""", json.encodeToString(ConfirmCodeRequest("482912")))
+        assertEquals(
+            """{"nickname":"ann","email":"a@b.co"}""",
+            json.encodeToString(PasswordResetRequest("ann", "a@b.co")),
+        )
+        assertEquals(
+            """{"nickname":"ann","code":"482912","newPassword":"new-password-456"}""",
+            json.encodeToString(PasswordResetConfirmRequest("ann", "482912", "new-password-456")),
+        )
+        // The device's own refresh token is optional: without it the server revokes every
+        // session, so the key must disappear rather than travel as null.
+        assertEquals(
+            """{"currentPassword":"password-123","newPassword":"new-password-456"}""",
+            json.encodeToString(PasswordChangeRequest("password-123", "new-password-456")),
+        )
+        assertEquals(
+            """{"currentPassword":"password-123","newPassword":"new-password-456","refreshToken":"r"}""",
+            json.encodeToString(PasswordChangeRequest("password-123", "new-password-456", "r")),
+        )
+    }
+
+    @Test
+    fun theGameRequestsMatchTheWire() {
         assertEquals("""{"ply":1,"x":7,"y":7}""", json.encodeToString(MoveRequest(1, 7, 7)))
         assertEquals("""{"accept":false}""", json.encodeToString(UndoDecisionRequest(false)))
     }

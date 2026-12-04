@@ -365,4 +365,10 @@
     <string name="account_password_changed">Password changed</string>
 <string name="error_request_too_large">The request is too large.</string>
     <string name="error_method_not_allowed">This action is not available.</string>
+<string name="profile_history_sub">Replays and results</string>
+    <string name="profile_leaders_sub">Best players</string>
+    <string name="profile_blocks_sub">Players you have blocked</string>
+    <string name="online_lobby_sub">Rooms waiting for an opponent</string>
+    <string name="online_create_sub">Create a room and pass the code</string>
+    <string name="online_join_sub">Four digits from a friend</string>
 </resources>
