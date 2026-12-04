@@ -88,6 +88,21 @@
             android:label="@string/online_title"
             android:parentActivityName=".ui.AccountActivity" />
 
+        <!-- The two forms of the hub (1.34): a room with a friend and a room by code.
+             Both are started from OnlineActivity and answer with a result; without
+             these declarations the rows crashed with ActivityNotFoundException. -->
+        <activity
+            android:name=".ui.OnlineCreateActivity"
+            android:exported="false"
+            android:label="@string/online_create"
+            android:parentActivityName=".ui.OnlineActivity" />
+
+        <activity
+            android:name=".ui.OnlineJoinActivity"
+            android:exported="false"
+            android:label="@string/online_join"
+            android:parentActivityName=".ui.OnlineActivity" />
+
         <activity
             android:name=".ui.OnlineGameActivity"
             android:exported="false"

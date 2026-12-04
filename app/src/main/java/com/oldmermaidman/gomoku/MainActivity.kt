@@ -90,10 +90,7 @@ class MainActivity : AppCompatActivity() {
             settingsLauncher.launch(SettingsActivity.intent(this))
         }
         // Bottom tabs: this screen is the Game tab; the other two open their roots.
-        binding.tabs?.let { tabs ->
-            tabs.tabOnline.setOnClickListener { RootTabs.open(this, R.id.tabOnline) }
-            tabs.tabProfile.setOnClickListener { RootTabs.open(this, R.id.tabProfile) }
-        }
+        binding.tabs?.let { RootTabs.bind(this, it, R.id.tabGame) }
 
         viewModel.uiState.observe(this) { state ->
             val theme = Themes.byId(viewModel.currentSettings.theme)

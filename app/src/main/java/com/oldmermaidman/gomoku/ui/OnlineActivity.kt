@@ -105,6 +105,10 @@ class OnlineActivity : AppCompatActivity() {
         binding.btnShareCode.setOnClickListener { CodeShare.share(this, waitingCode.orEmpty()) }
 
         viewModel.state.observe(this) { render(it) }
+
+        // Bottom tabs: this screen is the Online tab; the other two open their roots.
+        // The hub is a root too, so it wires the bar like the game and profile screens.
+        binding.tabs?.let { RootTabs.bind(this, it, R.id.tabOnline) }
     }
 
     override fun onStart() {

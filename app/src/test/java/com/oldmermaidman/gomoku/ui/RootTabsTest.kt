@@ -26,6 +26,17 @@ class RootTabsTest {
         assertEquals(listOf(R.id.tabGame, R.id.tabOnline, R.id.tabProfile), RootTabs.tabs)
     }
 
+    /**
+     * A root screen wires every tab but itself: the current tab would restart the very
+     * screen on display, so it is the only row without a listener.
+     */
+    @Test
+    fun `the current tab is the only one left unwired`() {
+        assertEquals(listOf(R.id.tabGame, R.id.tabProfile), RootTabs.others(R.id.tabOnline))
+        assertEquals(listOf(R.id.tabOnline, R.id.tabProfile), RootTabs.others(R.id.tabGame))
+        assertEquals(listOf(R.id.tabGame, R.id.tabOnline), RootTabs.others(R.id.tabProfile))
+    }
+
     @Test(expected = IllegalStateException::class)
     fun `an unknown tab id is a programming error, not a silent no-op`() {
         RootTabs.target(-1)

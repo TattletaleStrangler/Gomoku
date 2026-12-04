@@ -77,10 +77,7 @@ class AccountActivity : AppCompatActivity() {
         viewModel.state.observe(this) { render(it) }
 
         // Bottom tabs: this screen is the Profile tab.
-        binding.tabs?.let { tabs ->
-            tabs.tabGame.setOnClickListener { RootTabs.open(this, R.id.tabGame) }
-            tabs.tabOnline.setOnClickListener { RootTabs.open(this, R.id.tabOnline) }
-        }
+        binding.tabs?.let { RootTabs.bind(this, it, R.id.tabProfile) }
     }
 
     /**

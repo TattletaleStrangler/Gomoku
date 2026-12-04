@@ -29,6 +29,24 @@ object RootTabs {
     /** The tab layouts in the order they appear in the bar. */
     val tabs: List<Int> = listOf(R.id.tabGame, R.id.tabOnline, R.id.tabProfile)
 
+    /**
+     * The tabs a screen has to wire: every tab except the one it is. The current tab is
+     * left alone — tapping it would restart the very screen that is on display.
+     */
+    fun others(current: Int): List<Int> = tabs.filter { it != current }
+
+    /**
+     * Wires every tab but [current] to open its root. Called from every root screen, so
+     * the bar never goes dead: the call is the one rule a new root has to follow, and
+     * `AndroidWiringTest` fails when a root screen forgets it.
+     */
+    fun bind(activity: Activity, binding: ViewTabbarBinding, current: Int) {
+        val rows = rows(binding)
+        for (id in others(current)) {
+            rows[id]?.setOnClickListener { open(activity, id) }
+        }
+    }
+
     /** Which root screen a tab opens. The only navigation rule of the app's shell. */
     fun target(tabId: Int): Class<out Activity> = when (tabId) {
         R.id.tabGame -> MainActivity::class.java
@@ -57,17 +75,20 @@ object RootTabs {
             Color.argb(70, Color.red(theme.boardLine), Color.green(theme.boardLine), Color.blue(theme.boardLine))
         )
 
-        val views = mapOf(
-            R.id.tabGame to binding.tabGame,
-            R.id.tabOnline to binding.tabOnline,
-            R.id.tabProfile to binding.tabProfile,
-        )
+        val views = rows(binding)
         for ((id, row) in views) {
             val active = id == current
             val tint = if (active) theme.accent else ThemeSupport.dimmed(theme.statusText)
             tintTree(row, tint, active)
         }
     }
+
+    /** The three tab rows of [binding], by tab id; the one map both [bind] and [apply] use. */
+    private fun rows(binding: ViewTabbarBinding): Map<Int, LinearLayout> = mapOf(
+        R.id.tabGame to binding.tabGame,
+        R.id.tabOnline to binding.tabOnline,
+        R.id.tabProfile to binding.tabProfile,
+    )
 
     /** Icon and label of one tab: colour, and a bolder label, mark the active one. */
     private fun tintTree(row: LinearLayout, color: Int, active: Boolean) {
