@@ -53,7 +53,8 @@
                 android:textSize="12sp" />
 
             <!-- Who is signed in; hidden while nobody is. The line itself opens the
-                 profile tab, so the account stays reachable from the game screen. -->
+                 profile tab, so the account stays reachable from the game screen.
+                 48 dp tall: it is a target, not a caption (UI_REVIEW §7.6). -->
             <TextView
                 android:id="@+id/tvNickname"
                 android:layout_width="match_parent"
@@ -62,33 +63,33 @@
                 android:clickable="true"
                 android:ellipsize="end"
                 android:focusable="true"
+                android:gravity="center_vertical"
                 android:maxLines="1"
-                android:paddingTop="2dp"
-                android:paddingBottom="2dp"
+                android:minHeight="48dp"
                 android:textSize="12sp"
                 android:visibility="gone" />
         </LinearLayout>
 
         <ImageButton
             android:id="@+id/btnHistory"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/history_title"
             android:src="@drawable/ic_history" />
 
         <ImageButton
             android:id="@+id/btnTheme"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/theme"
             android:src="@drawable/ic_palette" />
 
         <ImageButton
             android:id="@+id/btnSettings"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/settings_title"
             android:src="@drawable/ic_settings" />
@@ -109,20 +110,34 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:accessibilityLiveRegion="polite"
             android:gravity="center"
             android:textSize="16sp" />
 
-        <!-- Shown only in a timed mode; its colour follows the theme. -->
+        <!-- Shown only in a timed mode; its colour follows the theme. The digits
+             are tabular so a ticking clock does not shuffle the line (UI_REVIEW §6.4). -->
         <TextView
             android:id="@+id/tvClock"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFeatureSettings="tnum"
             android:paddingStart="8dp"
             android:paddingEnd="0dp"
             android:textSize="16sp"
             android:textStyle="bold"
             android:visibility="gone" />
     </LinearLayout>
+
+    <!-- Why the resign button is dead in the two-player mode (UI_REVIEW B4): the
+         button stays visible as the owner asked, and this line explains it. -->
+    <TextView
+        android:id="@+id/tvHotseatNote"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/hotseat_no_resign_hint"
+        android:textSize="12sp"
+        android:visibility="gone" />
 
     <!-- Square, adaptive board. -->
     <FrameLayout

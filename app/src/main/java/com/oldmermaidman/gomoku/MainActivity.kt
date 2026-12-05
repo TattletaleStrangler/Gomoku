@@ -105,6 +105,16 @@ class MainActivity : AppCompatActivity() {
             binding.tvStatus.text = state.status
             binding.tvDifficulty.text = state.difficultyLabel
 
+            // The board is one view; its state is what a screen reader gets. The
+            // virtual cells of BoardView's accessibility helper add the stones on top
+            // (UI_REVIEW §7.2), but even without them the row must not be silent.
+            binding.boardView.contentDescription = state.status
+
+            // Two players have nobody to resign to: the line says so in words,
+            // because a dead button alone reads as a bug (UI_REVIEW B4).
+            binding.tvHotseatNote.visibility =
+                if (state.game.hotseat) View.VISIBLE else View.GONE
+
             // A game lost on time cannot be taken back (see GomokuViewModel.undo).
             binding.btnUndo.isEnabled = !state.thinking && state.game.history.isNotEmpty() &&
                 !state.game.timeLoss
@@ -212,6 +222,7 @@ class MainActivity : AppCompatActivity() {
         binding.tvTitle.setTextColor(theme.statusText)
         binding.tvStatus.setTextColor(theme.statusText)
         binding.tvDifficulty.setTextColor(theme.accentText)
+        binding.tvHotseatNote.setTextColor(ThemeSupport.dimmed(theme.statusText))
 
         val tint = ColorStateList.valueOf(theme.statusText)
         binding.btnHistory.imageTintList = tint

@@ -3,10 +3,17 @@ package com.oldmermaidman.gomoku.ui
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.Rect
 import android.graphics.Typeface
+import android.os.Bundle
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import androidx.customview.widget.ExploreByTouchHelper
+import com.oldmermaidman.gomoku.R
+import com.oldmermaidman.gomoku.model.Coordinates
 import com.oldmermaidman.gomoku.model.GomokuGame
 import com.oldmermaidman.gomoku.model.Move
 import com.oldmermaidman.gomoku.model.Stone
@@ -16,6 +23,12 @@ import kotlin.math.roundToInt
 /**
  * Draws the board, stones, move numbers and the last-move highlight, and reports
  * taps as zero-based (x, y) grid coordinates.
+ *
+ * The board is one view, which is exactly why TalkBack loses the game on it: the
+ * 15×15 grid is exposed as virtual nodes (one per cell, named «H8, black stone»)
+ * through [BoardAccessibility], so a screen-reader user can walk the position and
+ * activate a cell (UI_REVIEW §7.2). The root view's own contentDescription carries
+ * the state line, set by the screen.
  */
 class BoardView @JvmOverloads constructor(
     context: Context,
@@ -234,8 +247,10 @@ class BoardView @JvmOverloads constructor(
 
     /**
      * Performs the tap that [onTouchEvent] registered. Keeping the actual action
-     * here — rather than only calling super — is what lets accessibility services
-     * activate the board, and it satisfies lint's EmptySuperCall check.
+     * here — rather than only calling super — is what lets assistive services
+     * activate the board, and it satisfies lint's EmptySuperCall check. Before the
+     * first touch there is no cell to tap: the virtual nodes of
+     * [BoardAccessibility] are what an assistive service uses to choose one.
      */
     override fun performClick(): Boolean {
         super.performClick()
@@ -244,5 +259,78 @@ class BoardView @JvmOverloads constructor(
             onCellTapped?.invoke(pendingX, pendingY)
         }
         return true
+    }
+
+    /** The board as 15×15 virtual cells; id = y * size + x. */
+    private val accessibility = BoardAccessibility(this)
+
+    init {
+        ViewCompat.setAccessibilityDelegate(this, accessibility)
+    }
+
+    private inner class BoardAccessibility(view: View) : ExploreByTouchHelper(view) {
+
+        private val cellRect = Rect()
+
+        private fun cellOf(id: Int): Pair<Int, Int>? {
+            val g = game ?: return null
+            if (id == INVALID_ID || id < 0 || id >= g.size * g.size) return null
+            return (id % g.size) to (id / g.size)
+        }
+
+        /** The cell under a point of the view, or [INVALID_ID] outside the grid. */
+        override fun getVirtualViewAt(x: Float, y: Float): Int {
+            val g = game ?: return INVALID_ID
+            computeGeometry()
+            val col = ((x - originX) / cellSize).roundToInt()
+            val row = ((y - originY) / cellSize).roundToInt()
+            if (col !in 0 until g.size || row !in 0 until g.size) return INVALID_ID
+            return row * g.size + col
+        }
+
+        override fun getVisibleVirtualViews(virtualViewIds: MutableList<Int>) {
+            val g = game ?: return
+            for (id in 0 until g.size * g.size) virtualViewIds.add(id)
+        }
+
+        override fun onPopulateNodeForVirtualView(virtualViewId: Int, node: AccessibilityNodeInfoCompat) {
+            val g = game ?: return
+            val cell = cellOf(virtualViewId) ?: return
+            val (cx, cy) = cell
+            computeGeometry()
+            val px = originX + cx * cellSize
+            val py = originY + cy * cellSize
+            val half = cellSize / 2f
+            cellRect.set(
+                (px - half).toInt().coerceAtLeast(0),
+                (py - half).toInt().coerceAtLeast(0),
+                (px + half).toInt().coerceAtMost(width),
+                (py + half).toInt().coerceAtMost(height),
+            )
+            node.setBoundsInScreen(cellRect)
+            node.isClickable = true
+            val stoneText = context.getString(
+                when (g.board[cy][cx]) {
+                    Stone.BLACK -> R.string.board_stone_black
+                    Stone.WHITE -> R.string.board_stone_white
+                    Stone.EMPTY -> R.string.board_cell_free
+                }
+            )
+            node.contentDescription = "${Coordinates.label(cx, cy)}, $stoneText"
+            node.addAction(AccessibilityNodeInfoCompat.ACTION_CLICK)
+        }
+
+        override fun onPerformActionForVirtualView(
+            virtualViewId: Int,
+            action: Int,
+            arguments: Bundle?,
+        ): Boolean {
+            val cell = cellOf(virtualViewId) ?: return false
+            if (action != AccessibilityNodeInfoCompat.ACTION_CLICK) return false
+            pendingX = cell.first
+            pendingY = cell.second
+            performClick()
+            return true
+        }
     }
 }

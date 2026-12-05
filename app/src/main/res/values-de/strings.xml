@@ -81,6 +81,9 @@
     <string name="move_index">%1$d.</string>
     <string name="side_black">Schwarz</string>
     <string name="side_white">Weiß</string>
+    <string name="board_stone_white">weißer Stein</string>
+    <string name="board_stone_black">schwarzer Stein</string>
+    <string name="board_cell_free">frei</string>
 
     <!-- Status -->
     <string name="your_turn">Du bist am Zug</string>
@@ -206,6 +209,7 @@
     <string name="block_confirm_text">%1$s erscheint nicht mehr in der Schnellsuche oder in der Liste offener Partien. Du kannst ihn unter Online → Blockierte Spieler wieder zulassen.</string>
     <string name="block_confirm_text_generic">Dieser Spieler erscheint nicht mehr in der Schnellsuche oder in der Liste offener Partien. Du kannst ihn unter Online → Blockierte Spieler wieder zulassen.</string>
     <string name="online_code">Raumcode</string>
+    <string name="code_cell">Ziffer %1$d von %2$d</string>
     <string name="online_join_action">Beitreten</string>
     <string name="online_waiting">Warten auf einen Gegner</string>
     <string name="online_waiting_hint">Gib diesen Code deinem Gegner.</string>
@@ -342,6 +346,7 @@
     <string name="opponent_hotseat_short">Zwei Spieler</string>
     <string name="hotseat_turn_black">Schwarz ist am Zug</string>
     <string name="hotseat_turn_white">Weiß ist am Zug</string>
+    <string name="hotseat_no_resign_hint">Im Zwei-Spieler-Modus gibt es keine Aufgabe</string>
     <string name="time_loss_black">Schwarz hat keine Zeit mehr — Weiß gewinnt</string>
     <string name="time_loss_white">Weiß hat keine Zeit mehr — Schwarz gewinnt</string>
     <string name="stats_hotseat_note">Eine Partie zu zweit auf einem Gerät wird nicht gezählt.</string>

@@ -108,6 +108,9 @@
     <string name="move_index">%1$d.</string>
     <string name="side_black">black</string>
     <string name="side_white">white</string>
+    <string name="board_stone_white">white stone</string>
+    <string name="board_stone_black">black stone</string>
+    <string name="board_cell_free">empty</string>
 
     <!-- Status -->
     <string name="your_turn">Your turn</string>
@@ -245,6 +248,7 @@
     <string name="block_confirm_text">%1$s will no longer appear in quick match or in the list of open games. You can let them back in Online → Blocked players.</string>
     <string name="block_confirm_text_generic">This player will no longer appear in quick match or in the list of open games. You can let them back in Online → Blocked players.</string>
     <string name="online_code">Room code</string>
+    <string name="code_cell">Digit %1$d of %2$d</string>
     <string name="online_join_action">Join</string>
     <string name="online_waiting">Waiting for an opponent</string>
     <string name="online_waiting_hint">Give this code to your opponent.</string>
@@ -388,6 +392,7 @@
     <string name="opponent_hotseat_short">Two players</string>
     <string name="hotseat_turn_black">Black\'s turn</string>
     <string name="hotseat_turn_white">White\'s turn</string>
+    <string name="hotseat_no_resign_hint">Two-player games have no resignation</string>
     <string name="time_loss_black">Black ran out of time — white wins</string>
     <string name="time_loss_white">White ran out of time — black wins</string>
     <string name="stats_hotseat_note">A game for two on one device is not counted.</string>

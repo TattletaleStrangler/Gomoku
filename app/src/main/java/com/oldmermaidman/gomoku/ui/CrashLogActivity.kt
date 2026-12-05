@@ -28,13 +28,16 @@ class CrashLogActivity : AppCompatActivity() {
     private lateinit var binding: ActivityCrashLogBinding
     private lateinit var store: CrashStore
 
+    /** Kept as a field: the clear-confirmation dialog has to wear it too. */
+    private var theme: GomokuTheme = Themes.LIGHT
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityCrashLogBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         store = CrashStore.inFilesDir(filesDir)
-        val theme = Themes.byId(AppSettings(this).theme)
+        theme = Themes.byId(AppSettings(this).theme)
 
         ThemeSupport.applySystemBarInsets(binding.root)
         ThemeSupport.applyWindow(this, binding.root, theme)
@@ -90,7 +93,8 @@ class CrashLogActivity : AppCompatActivity() {
     }
 
     private fun confirmClear() {
-        AlertDialog.Builder(this)
+        // The dialog wears the theme of the screen behind it (UI_REVIEW §8.5).
+        AlertDialog.Builder(ThemeSupport.dialogContext(this, theme))
             .setTitle(R.string.crash_log_clear_title)
             .setMessage(R.string.crash_log_clear_message)
             .setPositiveButton(R.string.clear) { _, _ ->

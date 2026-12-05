@@ -77,6 +77,9 @@
     <string name="move_index">%1$d.</string>
     <string name="side_black">қара</string>
     <string name="side_white">ақ</string>
+    <string name="board_stone_white">ақ тас</string>
+    <string name="board_stone_black">қара тас</string>
+    <string name="board_cell_free">бос</string>
 
     <!-- Status -->
     <string name="your_turn">Сіздің жүрісіңіз</string>
@@ -198,6 +201,7 @@
     <string name="block_confirm_text">%1$s енді жылдам іздеуде және ашық ойындар тізімінде көрінбейді. Оны «Онлайн» → «Бұғатталған ойыншылар» бөлімінде қайтаруға болады.</string>
     <string name="block_confirm_text_generic">Бұл ойыншы енді жылдам іздеуде және ашық ойындар тізімінде көрінбейді. Оны «Онлайн» → «Бұғатталған ойыншылар» бөлімінде қайтаруға болады.</string>
     <string name="online_code">Бөлме коды</string>
+    <string name="code_cell">%1$d-цифра, %2$d-ден</string>
     <string name="online_join_action">Кіру</string>
     <string name="online_waiting">Қарсылас күтілуде</string>
     <string name="online_waiting_hint">Осы кодты қарсыласыңызға беріңіз.</string>
@@ -331,6 +335,7 @@
     <string name="opponent_hotseat_short">Екеуі</string>
     <string name="hotseat_turn_black">Қаралардың жүрісі</string>
     <string name="hotseat_turn_white">Ақтардың жүрісі</string>
+    <string name="hotseat_no_resign_hint">Екеуле ойында берілмейді</string>
     <string name="time_loss_black">Қаралардың уақыты бітті — ақтар жеңді</string>
     <string name="time_loss_white">Ақтардың уақыты бітті — қаралар жеңді</string>
     <string name="stats_hotseat_note">Бір құрылғыда екеу ойнаған партия статистикаға есептелмейді.</string>

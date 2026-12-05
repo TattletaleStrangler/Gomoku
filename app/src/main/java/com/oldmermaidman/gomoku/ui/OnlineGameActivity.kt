@@ -207,6 +207,9 @@ class OnlineGameActivity : AppCompatActivity() {
             if (state.you == Stone.BLACK) R.string.online_you_black else R.string.online_you_white
         )
         binding.tvGameStatus.text = statusText(state)
+        // The board is one view; the state line is what a screen reader gets from
+        // it, the stones come from its virtual cells (UI_REVIEW §7.2).
+        binding.boardView.contentDescription = statusText(state)
 
         binding.btnUndo.text = getString(R.string.online_undo, state.undoRemaining)
         renderUndoButton()

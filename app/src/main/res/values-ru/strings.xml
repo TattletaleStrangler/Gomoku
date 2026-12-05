@@ -85,7 +85,7 @@
         is rolled back solely by the "continue" button.
     -->
     <string name="history_title">История партии</string>
-    <string name="history_moves_count">Ходов: %1$d</string>
+    <string name="history_moves_count">Всего ходов: %1$d</string>
     <string name="history_selected">Ход %1$d: %2$s, %3$s</string>
     <string name="history_empty">Ходов пока нет</string>
     <string name="history_continue">Продолжить с этого хода</string>
@@ -93,6 +93,9 @@
     <string name="move_index">%1$d.</string>
     <string name="side_black">чёрные</string>
     <string name="side_white">белые</string>
+    <string name="board_stone_white">белый камень</string>
+    <string name="board_stone_black">чёрный камень</string>
+    <string name="board_cell_free">пусто</string>
 
     <!-- Status -->
     <string name="your_turn">Ваш ход</string>
@@ -146,7 +149,7 @@
     <string name="account_delete_password">Пароль для подтверждения</string>
     <!-- The profile card: the rating and the record that belongs to it (ranked games). -->
     <string name="profile_title">Профиль</string>
-    <string name="profile_summary">Рейтинг %1$d · партий %2$d</string>
+    <string name="profile_summary">Рейтинг %1$d · всего партий %2$d</string>
     <string name="profile_ranked">Рейтинговые партии</string>
     <string name="account_email">Email</string>
     <string name="account_email_save">Сохранить email</string>
@@ -228,6 +231,7 @@
     <string name="block_confirm_text">%1$s больше не будет попадаться вам в быстром подборе и в списке открытых игр. Разблокировать его можно в разделе «Онлайн» → «Заблокированные».</string>
     <string name="block_confirm_text_generic">Этот игрок больше не будет попадаться вам в быстром подборе и в списке открытых игр. Разблокировать его можно в разделе «Онлайн» → «Заблокированные».</string>
     <string name="online_code">Код комнаты</string>
+    <string name="code_cell">Цифра %1$d из %2$d</string>
     <string name="online_join_action">Войти</string>
     <string name="online_waiting">Ожидание соперника</string>
     <string name="online_waiting_hint">Передайте этот код сопернику.</string>
@@ -371,6 +375,7 @@
     <string name="opponent_hotseat_short">Вдвоём</string>
     <string name="hotseat_turn_black">Ход чёрных</string>
     <string name="hotseat_turn_white">Ход белых</string>
+    <string name="hotseat_no_resign_hint">В игре вдвоём сдачи нет</string>
     <string name="time_loss_black">У чёрных вышло время — побеждают белые</string>
     <string name="time_loss_white">У белых вышло время — побеждают чёрные</string>
     <string name="stats_hotseat_note">Партия вдвоём на одном устройстве в статистику не идёт.</string>

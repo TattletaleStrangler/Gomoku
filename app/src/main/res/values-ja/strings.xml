@@ -80,6 +80,9 @@
     <string name="move_index">%1$d.</string>
     <string name="side_black">黒</string>
     <string name="side_white">白</string>
+    <string name="board_stone_white">白石</string>
+    <string name="board_stone_black">黒石</string>
+    <string name="board_cell_free">空</string>
 
     <!-- Status -->
     <string name="your_turn">あなたの手番</string>
@@ -204,6 +207,7 @@
     <string name="block_confirm_text">%1$s はクイックマッチと募集中の対局に表示されなくなります。オンライン → ブロックした相手 から解除できます。</string>
     <string name="block_confirm_text_generic">このプレイヤーはクイックマッチと募集中の対局に表示されなくなります。オンライン → ブロックした相手 から解除できます。</string>
     <string name="online_code">部屋コード</string>
+    <string name="code_cell">数字 %1$d（全 %2$d 桁）</string>
     <string name="online_join_action">参加</string>
     <string name="online_waiting">相手を待っています</string>
     <string name="online_waiting_hint">このコードを相手に伝えてください。</string>
@@ -340,6 +344,7 @@
     <string name="opponent_hotseat_short">2人で</string>
     <string name="hotseat_turn_black">黒の手番</string>
     <string name="hotseat_turn_white">白の手番</string>
+    <string name="hotseat_no_resign_hint">2人対局では投了できません</string>
     <string name="time_loss_black">黒が時間切れ — 白の勝ち</string>
     <string name="time_loss_white">白が時間切れ — 黒の勝ち</string>
     <string name="stats_hotseat_note">同じ端末での二人対局は集計されません。</string>

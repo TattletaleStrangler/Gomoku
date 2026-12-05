@@ -50,19 +50,27 @@
             android:paddingEnd="24dp"
             android:paddingBottom="24dp">
 
-            <!-- Section: what the game itself plays like. -->
+            <!-- Section: what the game itself plays like. Section headers read as
+                 small spaced caps in the accent; group labels are the 15 sp line
+                 above the choices (UI_REVIEW §6.3): before, both were 14 sp and
+                 the screen was one long grey wall. -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
+                android:letterSpacing="0.08"
+                android:tag="section"
                 android:text="@string/tab_game"
+                android:textAllCaps="true"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="@string/language" />
+                android:text="@string/language"
+                android:textSize="15sp" />
 
             <Button
                 android:id="@+id/btnLanguage"
@@ -84,7 +92,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="@string/opponent" />
+                android:text="@string/opponent"
+                android:textSize="15sp" />
 
             <RadioGroup
                 android:id="@+id/rgOpponent"
@@ -129,7 +138,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="@string/play_as" />
+                    android:text="@string/play_as"
+                    android:textSize="15sp" />
 
                 <RadioGroup
                     android:id="@+id/rgColor"
@@ -161,7 +171,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="@string/difficulty" />
+                    android:text="@string/difficulty"
+                    android:textSize="15sp" />
 
                 <RadioGroup
                     android:id="@+id/rgLevel"
@@ -197,7 +208,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="@string/game_mode" />
+                android:text="@string/game_mode"
+                android:textSize="15sp" />
 
             <RadioGroup
                 android:id="@+id/rgMode"
@@ -231,7 +243,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                android:letterSpacing="0.08"
+                android:tag="section"
                 android:text="@string/settings_board"
+                android:textAllCaps="true"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <androidx.appcompat.widget.SwitchCompat
@@ -252,7 +268,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                android:letterSpacing="0.08"
+                android:tag="section"
                 android:text="@string/settings_sound"
+                android:textAllCaps="true"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <androidx.appcompat.widget.SwitchCompat
@@ -295,7 +315,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                android:letterSpacing="0.08"
+                android:tag="section"
                 android:text="@string/choose_theme"
+                android:textAllCaps="true"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <RadioGroup
@@ -338,7 +362,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                android:letterSpacing="0.08"
+                android:tag="section"
                 android:text="@string/settings_app"
+                android:textAllCaps="true"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <!-- Statistics has a screen of its own; its button just opens it. -->

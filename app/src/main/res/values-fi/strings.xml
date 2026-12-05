@@ -77,6 +77,9 @@
     <string name="move_index">%1$d.</string>
     <string name="side_black">musta</string>
     <string name="side_white">valkoinen</string>
+    <string name="board_stone_white">valkoinen kivi</string>
+    <string name="board_stone_black">musta kivi</string>
+    <string name="board_cell_free">tyhjä</string>
 
     <!-- Status -->
     <string name="your_turn">Sinun vuorosi</string>
@@ -198,6 +201,7 @@
     <string name="block_confirm_text">%1$s ei enää näy pikahaussa tai avoimien pelien luettelossa. Voit päästää hänet takaisin kohdassa Verkko → Estetyt pelaajat.</string>
     <string name="block_confirm_text_generic">Tämä pelaaja ei enää näy pikahaussa tai avoimien pelien luettelossa. Voit päästää hänet takaisin kohdassa Verkko → Estetyt pelaajat.</string>
     <string name="online_code">Huonekoodi</string>
+    <string name="code_cell">Numero %1$d / %2$d</string>
     <string name="online_join_action">Liity</string>
     <string name="online_waiting">Odotetaan vastustajaa</string>
     <string name="online_waiting_hint">Anna tämä koodi vastustajallesi.</string>
@@ -331,6 +335,7 @@
     <string name="opponent_hotseat_short">Kaksi pelaajaa</string>
     <string name="hotseat_turn_black">Mustan vuoro</string>
     <string name="hotseat_turn_white">Valkean vuoro</string>
+    <string name="hotseat_no_resign_hint">Kaksinpelissä ei luovuteta</string>
     <string name="time_loss_black">Mustalta loppui aika — valkea voittaa</string>
     <string name="time_loss_white">Valkealta loppui aika — musta voittaa</string>
     <string name="stats_hotseat_note">Kahden pelaajan peliä samalla laitteella ei lasketa.</string>

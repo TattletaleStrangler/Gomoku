@@ -74,7 +74,7 @@
 
     <!-- Move history screen. -->
     <string name="history_title">Гісторыя хадоў</string>
-    <string name="history_moves_count">Хадоў: %1$d</string>
+    <string name="history_moves_count">Усяго хадоў: %1$d</string>
     <string name="history_selected">Ход %1$d: %2$s, %3$s</string>
     <string name="history_empty">Ходаў пакуль няма</string>
     <string name="history_continue">Працягнуць з гэтага ходу</string>
@@ -82,6 +82,9 @@
     <string name="move_index">%1$d.</string>
     <string name="side_black">чорныя</string>
     <string name="side_white">белыя</string>
+    <string name="board_stone_white">белы камень</string>
+    <string name="board_stone_black">чорны камень</string>
+    <string name="board_cell_free">пуста</string>
 
     <!-- Status -->
     <string name="your_turn">Ваш ход</string>
@@ -125,7 +128,7 @@
     <string name="account_delete_password">Пароль для пацверджання</string>
     <!-- The profile card: the rating and the record that belongs to it (ranked games). -->
     <string name="profile_title">Профіль</string>
-    <string name="profile_summary">Рэйтынг %1$d · гульняў %2$d</string>
+    <string name="profile_summary">Рэйтынг %1$d · усяго гульняў %2$d</string>
     <string name="profile_ranked">Рэйтынгавыя гульні</string>
     <string name="account_email">Email</string>
     <string name="account_email_save">Захаваць email</string>
@@ -207,6 +210,7 @@
     <string name="block_confirm_text">%1$s больш не будзе трапляцца вам у хуткім падборы і ў спісе адкрытых гульняў. Разблакаваць яго можна ў раздзеле «Анлайн» → «Заблакаваныя гульцы».</string>
     <string name="block_confirm_text_generic">Гэты гулец больш не будзе трапляцца вам у хуткім падборы і ў спісе адкрытых гульняў. Разблакаваць яго можна ў раздзеле «Анлайн» → «Заблакаваныя гульцы».</string>
     <string name="online_code">Код пакоя</string>
+    <string name="code_cell">Лічба %1$d з %2$d</string>
     <string name="online_join_action">Далучыцца</string>
     <string name="online_waiting">Чаканне суперніка</string>
     <string name="online_waiting_hint">Перадайце гэты код суперніку.</string>
@@ -343,6 +347,7 @@
     <string name="opponent_hotseat_short">Удваіх</string>
     <string name="hotseat_turn_black">Ход чорных</string>
     <string name="hotseat_turn_white">Ход белых</string>
+    <string name="hotseat_no_resign_hint">У гульні ўдваіх здачы няма</string>
     <string name="time_loss_black">У чорных скончыўся час — перамагаюць белыя</string>
     <string name="time_loss_white">У белых скончыўся час — перамагаюць чорныя</string>
     <string name="stats_hotseat_note">Партыя ўдваіх на адной прыладзе не ўлічваецца ў статыстыцы.</string>

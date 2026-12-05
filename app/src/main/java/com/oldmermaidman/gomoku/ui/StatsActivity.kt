@@ -154,7 +154,8 @@ class StatsActivity : AppCompatActivity() {
     // ---- reset ------------------------------------------------------------
 
     private fun confirmReset() {
-        AlertDialog.Builder(this)
+        // A dialog in the theme the screen already wears (UI_REVIEW §8.5).
+        AlertDialog.Builder(ThemeSupport.dialogContext(this, theme))
             .setTitle(R.string.reset_stats_title)
             .setMessage(R.string.reset_stats_message)
             .setPositiveButton(R.string.reset) { _, _ ->

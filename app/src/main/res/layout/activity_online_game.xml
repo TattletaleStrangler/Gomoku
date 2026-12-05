@@ -326,11 +326,13 @@
         </LinearLayout>
     </FrameLayout>
 
-    <!-- Status: whose turn it is, or how the game ended. -->
+    <!-- Status: whose turn it is, or how the game ended. A live region: the line
+         changes while the player is on this screen (UI_REVIEW §7.1). -->
     <TextView
         android:id="@+id/tvGameStatus"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
         android:gravity="center"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"

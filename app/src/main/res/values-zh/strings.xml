@@ -81,6 +81,9 @@
     <string name="move_index">%1$d.</string>
     <string name="side_black">黑棋</string>
     <string name="side_white">白棋</string>
+    <string name="board_stone_white">白子</string>
+    <string name="board_stone_black">黑子</string>
+    <string name="board_cell_free">空</string>
 
     <!-- Status -->
     <string name="your_turn">轮到你</string>
@@ -205,6 +208,7 @@
     <string name="block_confirm_text">%1$s 将不再出现在快速匹配和公开对局列表中。你可以在「联网」→「已屏蔽玩家」中恢复。</string>
     <string name="block_confirm_text_generic">该玩家将不再出现在快速匹配和公开对局列表中。你可以在「联网」→「已屏蔽玩家」中恢复。</string>
     <string name="online_code">房间代码</string>
+    <string name="code_cell">第 %1$d 位（共 %2$d 位）</string>
     <string name="online_join_action">加入</string>
     <string name="online_waiting">等待对手</string>
     <string name="online_waiting_hint">把这个代码告诉对手。</string>
@@ -341,6 +345,7 @@
     <string name="opponent_hotseat_short">双人同屏</string>
     <string name="hotseat_turn_black">黑方走棋</string>
     <string name="hotseat_turn_white">白方走棋</string>
+    <string name="hotseat_no_resign_hint">双人同屏对局无法认输</string>
     <string name="time_loss_black">黑方超时 — 白方胜</string>
     <string name="time_loss_white">白方超时 — 黑方胜</string>
     <string name="stats_hotseat_note">同一设备上的双人对局不计入统计。</string>

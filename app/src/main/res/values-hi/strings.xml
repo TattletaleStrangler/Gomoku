@@ -78,6 +78,9 @@
     <string name="move_index">%1$d.</string>
     <string name="side_black">काला</string>
     <string name="side_white">सफ़ेद</string>
+    <string name="board_stone_white">सफ़ेद पत्थर</string>
+    <string name="board_stone_black">काला पत्थर</string>
+    <string name="board_cell_free">खाली</string>
 
     <!-- Status -->
     <string name="your_turn">आपकी चाल</string>
@@ -199,6 +202,7 @@
     <string name="block_confirm_text">%1$s अब त्वरित मैच या खुली गेम की सूची में नहीं दिखेंगे। आप उन्हें ऑनलाइन → ब्लॉक किए गए खिलाड़ी में वापस ला सकते हैं।</string>
     <string name="block_confirm_text_generic">यह खिलाड़ी अब त्वरित मैच या खुली गेम की सूची में नहीं दिखेगा। आप उसे ऑनलाइन → ब्लॉक किए गए खिलाड़ी में वापस ला सकते हैं।</string>
     <string name="online_code">रूम कोड</string>
+    <string name="code_cell">अंक %1$d / %2$d</string>
     <string name="online_join_action">जुड़ें</string>
     <string name="online_waiting">प्रतिद्वंद्वी की प्रतीक्षा</string>
     <string name="online_waiting_hint">यह कोड अपने प्रतिद्वंद्वी को दें।</string>
@@ -331,6 +335,7 @@
     <string name="opponent_hotseat_short">दो खिलाड़ी</string>
     <string name="hotseat_turn_black">काले की चाल</string>
     <string name="hotseat_turn_white">सफ़ेद की चाल</string>
+    <string name="hotseat_no_resign_hint">दो-खिलाड़ी खेल में समर्पण नहीं</string>
     <string name="time_loss_black">काले का समय समाप्त — सफ़ेद जीता</string>
     <string name="time_loss_white">सफ़ेद का समय समाप्त — काला जीता</string>
     <string name="stats_hotseat_note">एक डिवाइस पर दो खिलाड़ियों की बाज़ी नहीं गिनी जाती।</string>

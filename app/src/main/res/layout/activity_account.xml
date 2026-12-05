@@ -63,34 +63,53 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
+                android:accessibilityLiveRegion="polite"
                 android:textSize="14sp"
                 android:visibility="gone" />
 
-            <!-- Signed out: sign in, or create an account. -->
+            <!-- Signed out: sign in, or create an account. Every field has a visible
+                 label paired through labelFor (UI_REVIEW §7.3): a hint alone disappears
+                 with the first character, and TalkBack then reads an unnamed box. -->
             <LinearLayout
                 android:id="@+id/groupSignedOut"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:labelFor="@id/etNickname"
+                    android:text="@string/account_nickname"
+                    android:textSize="14sp" />
+
                 <EditText
                     android:id="@+id/etNickname"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
                     android:autofillHints="username"
-                    android:hint="@string/account_nickname"
                     android:inputType="text"
-                    android:maxLength="24" />
+                    android:maxLength="24"
+                    android:minHeight="48dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:labelFor="@id/etPassword"
+                    android:text="@string/account_password"
+                    android:textSize="14sp" />
 
                 <EditText
                     android:id="@+id/etPassword"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="4dp"
                     android:autofillHints="password"
-                    android:hint="@string/account_password"
                     android:inputType="textPassword"
-                    android:maxLength="72" />
+                    android:maxLength="72"
+                    android:minHeight="48dp" />
 
                 <TextView
                     android:id="@+id/tvAccountHint"
@@ -293,14 +312,22 @@
                     android:text="@string/account_title"
                     android:textStyle="bold" />
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:labelFor="@id/etEmail"
+                    android:text="@string/account_email"
+                    android:textSize="14sp" />
+
                 <EditText
                     android:id="@+id/etEmail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/account_email"
+                    android:layout_marginTop="4dp"
                     android:importantForAutofill="no"
                     android:inputType="textEmailAddress"
-                    android:maxLength="254" />
+                    android:maxLength="254"
+                    android:minHeight="48dp" />
 
                 <TextView
                     android:id="@+id/tvEmailState"
@@ -321,6 +348,7 @@
                     android:importantForAutofill="no"
                     android:inputType="number"
                     android:maxLength="6"
+                    android:minHeight="48dp"
                     android:visibility="gone" />
 
                 <Button

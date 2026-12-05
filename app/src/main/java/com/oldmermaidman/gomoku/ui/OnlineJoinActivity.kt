@@ -57,6 +57,11 @@ class OnlineJoinActivity : AppCompatActivity() {
 
     /** Each cell takes one digit and passes focus on; backspace steps back. */
     private fun wireCells() {
+        // Four identical boxes are four anonymous fields to TalkBack; naming them
+        // "digit 1 of 4" makes the code's length speak out loud (UI_REVIEW §7.5).
+        cells.forEachIndexed { index, cell ->
+            cell.contentDescription = getString(R.string.code_cell, index + 1, cells.size)
+        }
         cells.forEachIndexed { index, cell ->
             cell.addTextChangedListener(object : TextWatcher {
                 override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) = Unit

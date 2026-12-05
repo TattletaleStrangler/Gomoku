@@ -302,7 +302,8 @@ class SettingsActivity : AppCompatActivity() {
         btnLanguage.text = languageLabel(settings.language)
         btnLanguage.setOnClickListener {
             val tags = listOf(AppSettings.LANGUAGE_SYSTEM) + Locales.SUPPORTED
-            AlertDialog.Builder(this)
+            // The list wears the theme the screen wears, not the system's DayNight.
+            AlertDialog.Builder(ThemeSupport.dialogContext(this, selectedTheme()))
                 .setTitle(R.string.language)
                 .setSingleChoiceItems(
                     tags.map { languageLabel(it) }.toTypedArray(),

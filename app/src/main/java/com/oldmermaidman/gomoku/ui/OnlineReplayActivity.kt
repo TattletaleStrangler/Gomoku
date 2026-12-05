@@ -52,7 +52,7 @@ class OnlineReplayActivity : AppCompatActivity() {
         } else {
             getString(R.string.block_confirm_text, nickname)
         }
-        AlertDialog.Builder(this)
+        AlertDialog.Builder(ThemeSupport.dialogContext(this, theme))
             .setTitle(R.string.block_confirm_title)
             .setMessage(text)
             .setPositiveButton(R.string.yes) { _, _ -> viewModel.blockOpponent() }
@@ -130,7 +130,7 @@ class OnlineReplayActivity : AppCompatActivity() {
      */
     private fun askReportReason() {
         val labels = reportReasons.map { getString(it.second) }.toTypedArray()
-        AlertDialog.Builder(this)
+        AlertDialog.Builder(ThemeSupport.dialogContext(this, theme))
             .setTitle(R.string.online_report_title)
             .setItems(labels) { _, which -> viewModel.report(reportReasons[which].first) }
             .show()

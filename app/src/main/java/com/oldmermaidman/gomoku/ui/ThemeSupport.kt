@@ -22,7 +22,9 @@ import android.widget.SeekBar
 import android.widget.TextView
 import androidx.annotation.ColorInt
 import androidx.annotation.StringRes
+import androidx.annotation.StyleRes
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.view.ContextThemeWrapper
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.ViewCompat
@@ -106,7 +108,14 @@ object ThemeSupport {
                 root.thumbTintList = ColorStateList.valueOf(theme.accent)
             }
             is Button -> styleButton(root, theme)
-            is TextView -> root.setTextColor(theme.statusText)
+            is TextView ->
+                // A view tagged "section" is a settings header: it takes the
+                // accent, not the body colour, so the hierarchy reads at a glance.
+                if (root.tag == TAG_SECTION) {
+                    root.setTextColor(theme.accentText)
+                } else {
+                    root.setTextColor(theme.statusText)
+                }
         }
         if (root is ViewGroup) {
             for (i in 0 until root.childCount) tintHierarchy(root.getChildAt(i), theme)
@@ -436,10 +445,31 @@ object ThemeSupport {
 
     private const val BUTTON_RADIUS_DP = 8f
 
+    /** The tag a settings section header carries, to be painted in the accent. */
+    private const val TAG_SECTION = "section"
+
     /** ~11 % of the accent over the surface: the dot still reads ≥3:1 on it. */
     private const val ROW_TINT_ALPHA = 28
 
     private val DISABLED_STATE = intArrayOf(-android.R.attr.state_enabled)
     private val CHECKED_STATE = intArrayOf(android.R.attr.state_checked)
     private val ANY_STATE = intArrayOf()
+
+    /**
+     * A context that builds dialogs in the [theme] the player actually chose, not
+     * the system's DayNight (UI_REVIEW §8.5): the panel, the text and the accent of
+     * the overlay match the theme, so a language list opened from the warm screen is
+     * warm, not grey-blue — and the password fields created inside such a dialog
+     * match it too. Only non-game screens use this; the game itself has no dialogs.
+     */
+    fun dialogContext(context: Context, theme: GomokuTheme): Context =
+        ContextThemeWrapper(context, dialogOverlay(theme))
+
+    /** The three dialog overlays mirror the three palettes; see themes.xml. */
+    @StyleRes
+    fun dialogOverlay(theme: GomokuTheme): Int = when (theme.id) {
+        Themes.DARK.id -> R.style.DialogOverlay_Dark
+        Themes.WARM.id -> R.style.DialogOverlay_Warm
+        else -> R.style.DialogOverlay_Light
+    }
 }

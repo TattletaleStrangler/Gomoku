@@ -53,6 +53,9 @@ class AccountActivity : AppCompatActivity() {
     /** The last session end already reflected in the password field, so it clears once. */
     private var handledSessionEnd = 0L
 
+    /** The error already announced; focus moves to a field once per new error. */
+    private var lastError: String? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityAccountBinding.inflate(layoutInflater)
@@ -182,6 +185,19 @@ class AccountActivity : AppCompatActivity() {
         binding.tvAccountError.text = ui.error
         binding.tvAccountError.visibility = if (ui.error == null) View.GONE else View.VISIBLE
 
+        // A rejected sign-in sends the player to the field that needs the fix,
+        // once per error — not on every re-render of the same one (UI_REVIEW §7.4).
+        if (ui.error != lastError) {
+            lastError = ui.error
+            if (ui.error != null && !signedIn) {
+                val blank = binding.etNickname.text.isEmpty() || binding.etPassword.text.isEmpty()
+                if (blank) {
+                    (if (binding.etNickname.text.isEmpty()) binding.etNickname else binding.etPassword)
+                        .requestFocus()
+                }
+            }
+        }
+
         // The card and the cells carry the RANKED record: it sits next to the rating
         // and the server counts ranked games only (0.20.0). The per-level record
         // against the computer lives on the statistics screen and is not repeated.
@@ -259,12 +275,13 @@ class AccountActivity : AppCompatActivity() {
      * it anyway, and a destructive action deserves one deliberate step.
      */
     private fun confirmDelete() {
-        val password = EditText(this).apply {
+        val dialogContext = ThemeSupport.dialogContext(this, theme)
+        val password = EditText(dialogContext).apply {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             hint = getString(R.string.account_delete_password)
         }
 
-        AlertDialog.Builder(this)
+        AlertDialog.Builder(dialogContext)
             .setTitle(R.string.account_delete_title)
             .setMessage(R.string.account_delete_message)
             .setView(password)
@@ -280,12 +297,13 @@ class AccountActivity : AppCompatActivity() {
  * goes, so a stolen session alone must not be enough to redirect one (the owner's rule).
  */
     private fun confirmSaveEmail() {
-        val password = EditText(this).apply {
+        val dialogContext = ThemeSupport.dialogContext(this, theme)
+        val password = EditText(dialogContext).apply {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             hint = getString(R.string.account_current_password)
         }
 
-        AlertDialog.Builder(this)
+        AlertDialog.Builder(dialogContext)
             .setTitle(R.string.account_email_save)
             .setMessage(R.string.account_email_password_note)
             .setView(password)
@@ -302,27 +320,28 @@ class AccountActivity : AppCompatActivity() {
      * both fields in one panel, like the email change next to it.
      */
     private fun confirmChangePassword() {
+        val dialogContext = ThemeSupport.dialogContext(this, theme)
         val density = resources.displayMetrics.density
         val inset = (20 * density).toInt()
 
-        val current = EditText(this).apply {
+        val current = EditText(dialogContext).apply {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             hint = getString(R.string.account_current_password)
             filters = arrayOf(InputFilter.LengthFilter(PASSWORD_MAX))
         }
-        val next = EditText(this).apply {
+        val next = EditText(dialogContext).apply {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             hint = getString(R.string.reset_new_password)
             filters = arrayOf(InputFilter.LengthFilter(PASSWORD_MAX))
         }
-        val fields = LinearLayout(this).apply {
+        val fields = LinearLayout(dialogContext).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(inset, inset / 2, inset, 0)
             addView(current)
             addView(next)
         }
 
-        AlertDialog.Builder(this)
+        AlertDialog.Builder(dialogContext)
             .setTitle(R.string.account_password_change)
             .setMessage(R.string.account_password_change_note)
             .setView(fields)

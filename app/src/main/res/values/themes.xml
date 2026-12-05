@@ -14,4 +14,38 @@
         <item name="android:navigationBarColor">@color/bg_default</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
+
+    <!--
+        Dialog overlays (UI_REVIEW §8.5): the app themes itself in code, but an
+        AlertDialog is a second window that used to inherit the system DayNight and
+        its base blue accent — a dark dialog on the warm theme, buttons nobody had
+        picked. Each overlay carries one theme's panel, text and accent; the hex
+        values mirror GomokuTheme, which stays the single source of truth.
+    -->
+    <style name="DialogOverlay.Light" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="android:colorBackground">#FFFFFF</item>
+        <item name="colorOnSurface">#1A1A1A</item>
+        <item name="android:textColorPrimary">#1A1A1A</item>
+        <item name="colorPrimary">#2F6FB0</item>
+        <item name="colorSecondary">#4A90D9</item>
+    </style>
+
+    <style name="DialogOverlay.Dark" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="colorSurface">#2C2C2E</item>
+        <item name="android:colorBackground">#2C2C2E</item>
+        <item name="colorOnSurface">#FFFFFF</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="colorPrimary">#5AC8FA</item>
+        <item name="colorSecondary">#5AC8FA</item>
+    </style>
+
+    <style name="DialogOverlay.Warm" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="colorSurface">#FDFBF7</item>
+        <item name="android:colorBackground">#FDFBF7</item>
+        <item name="colorOnSurface">#2B2118</item>
+        <item name="android:textColorPrimary">#2B2118</item>
+        <item name="colorPrimary">#9A4E2B</item>
+        <item name="colorSecondary">#C0693E</item>
+    </style>
 </resources>
