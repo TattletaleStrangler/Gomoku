@@ -94,7 +94,7 @@ class CrashLogActivity : AppCompatActivity() {
 
     private fun confirmClear() {
         // The dialog wears the theme of the screen behind it (UI_REVIEW §8.5).
-        AlertDialog.Builder(ThemeSupport.dialogContext(this, theme))
+        val dialog = AlertDialog.Builder(ThemeSupport.dialogContext(this, theme))
             .setTitle(R.string.crash_log_clear_title)
             .setMessage(R.string.crash_log_clear_message)
             .setPositiveButton(R.string.clear) { _, _ ->
@@ -103,5 +103,6 @@ class CrashLogActivity : AppCompatActivity() {
             }
             .setNegativeButton(R.string.cancel, null)
             .show()
+        ThemeSupport.styleDialog(dialog, theme)
     }
 }

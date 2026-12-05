@@ -52,12 +52,13 @@ class OnlineReplayActivity : AppCompatActivity() {
         } else {
             getString(R.string.block_confirm_text, nickname)
         }
-        AlertDialog.Builder(ThemeSupport.dialogContext(this, theme))
+        val dialog = AlertDialog.Builder(ThemeSupport.dialogContext(this, theme))
             .setTitle(R.string.block_confirm_title)
             .setMessage(text)
             .setPositiveButton(R.string.yes) { _, _ -> viewModel.blockOpponent() }
             .setNegativeButton(R.string.cancel, null)
             .show()
+        ThemeSupport.styleDialog(dialog, theme)
     }
 
     /** Wire values and labels of the report reasons (FEATURES.md). */
@@ -130,10 +131,11 @@ class OnlineReplayActivity : AppCompatActivity() {
      */
     private fun askReportReason() {
         val labels = reportReasons.map { getString(it.second) }.toTypedArray()
-        AlertDialog.Builder(ThemeSupport.dialogContext(this, theme))
+        val dialog = AlertDialog.Builder(ThemeSupport.dialogContext(this, theme))
             .setTitle(R.string.online_report_title)
             .setItems(labels) { _, which -> viewModel.report(reportReasons[which].first) }
             .show()
+        ThemeSupport.styleDialog(dialog, theme)
     }
 
     /** Shows the position after [count] moves; zero is the empty board. */

@@ -29,6 +29,7 @@ class OnlineHistoryUiTest {
         moveCount: Int = 10,
         rule: String = "RENJU",
         timeControl: String = "BLITZ",
+        finishedAt: String? = "2026-12-05T12:00:00Z",
     ) = GameHistoryDto(
         gameId = "g",
         rule = rule,
@@ -41,6 +42,7 @@ class OnlineHistoryUiTest {
         opponentDeleted = opponentDeleted,
         ratingDelta = ratingDelta,
         moveCount = moveCount,
+        finishedAt = finishedAt,
     )
 
     @Test
@@ -126,6 +128,17 @@ class OnlineHistoryUiTest {
         assertEquals(10, row.moveCount)
         assertEquals(R.string.online_rule_renju, row.ruleRes)
         assertEquals(R.string.online_time_blitz, row.timeRes)
+    }
+
+    /**
+     * A row without a date is a row you cannot find the game by: the finished
+     * instant travels to the UI untouched, and the screen formats it per locale
+     * (UI_REVIEW §9.3).
+     */
+    @Test
+    fun theRowCarriesTheDayTheGameEnded() {
+        assertEquals("2026-12-05T12:00:00Z", buildHistoryRow(game()).finishedAt)
+        assertNull(buildHistoryRow(game(finishedAt = null)).finishedAt)
     }
 
     /** The replay header must read exactly like the row of the same game. */

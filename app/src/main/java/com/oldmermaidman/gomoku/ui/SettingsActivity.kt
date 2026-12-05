@@ -6,6 +6,7 @@ import android.content.Intent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
 import android.os.Bundle
+import android.graphics.drawable.GradientDrawable
 import android.view.View
 import android.widget.Button
 import android.widget.RadioButton
@@ -214,6 +215,32 @@ class SettingsActivity : AppCompatActivity() {
             tvOpponentHint.setTextColor(ThemeSupport.dimmed(theme.statusText))
         }
 
+        /**
+         * Each theme segment carries a little disc in its own colours (UI_REVIEW §11,
+         * item 17): «Тёмная» with a dark dot says what it does better than the word
+         * alone, and the dots are exactly what the preview button cycles through.
+         */
+        fun showThemeSwatches() {
+            val d = resources.displayMetrics.density
+            val size = (16 * d).toInt()
+            fun swatch(t: GomokuTheme): GradientDrawable = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(t.background)
+                setStroke((1.5f * d).toInt().coerceAtLeast(1), t.boardLine)
+                setBounds(0, 0, size, size)
+            }
+            val swatches = listOf(
+                R.id.rbThemeLight to Themes.LIGHT,
+                R.id.rbThemeDark to Themes.DARK,
+                R.id.rbThemeWarm to Themes.WARM,
+            )
+            for ((id, t) in swatches) {
+                val radio = findViewById<RadioButton>(id)
+                radio.setCompoundDrawablesRelativeWithIntrinsicBounds(swatch(t), null, null, null)
+                radio.compoundDrawablePadding = (6 * d).toInt()
+            }
+        }
+
         // The theme applies the moment it is picked — there is nothing left to confirm.
         fun previewTheme() {
             val theme = selectedTheme()
@@ -223,6 +250,7 @@ class SettingsActivity : AppCompatActivity() {
                 .setTextColor(ThemeSupport.dimmed(theme.statusText))
             refreshChoiceLabels(theme)
             refreshOpponentHint(theme)
+            showThemeSwatches()
         }
 
         fun checkedLevel(): Int = when (rgLevel.checkedRadioButtonId) {
@@ -302,8 +330,9 @@ class SettingsActivity : AppCompatActivity() {
         btnLanguage.text = languageLabel(settings.language)
         btnLanguage.setOnClickListener {
             val tags = listOf(AppSettings.LANGUAGE_SYSTEM) + Locales.SUPPORTED
+            val theme = selectedTheme()
             // The list wears the theme the screen wears, not the system's DayNight.
-            AlertDialog.Builder(ThemeSupport.dialogContext(this, selectedTheme()))
+            val dialog = AlertDialog.Builder(ThemeSupport.dialogContext(this, theme))
                 .setTitle(R.string.language)
                 .setSingleChoiceItems(
                     tags.map { languageLabel(it) }.toTypedArray(),
@@ -318,6 +347,7 @@ class SettingsActivity : AppCompatActivity() {
                 }
                 .setNegativeButton(R.string.cancel, null)
                 .show()
+            ThemeSupport.styleDialog(dialog, theme)
         }
 
         // ---- listeners -----------------------------------------------------

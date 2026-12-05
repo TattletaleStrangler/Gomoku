@@ -179,9 +179,13 @@ class HistoryActivity : AppCompatActivity() {
             side.text = getString(sideName(move.color))
             side.setTextColor(theme.statusText)
 
-            row.setBackgroundColor(
-                if (position == selectedIndex) theme.panelBackground else Color.TRANSPARENT
-            )
+            // The selected move is a tinted row, not the panel-on-background pair
+            // that differed by 5/255 and read as unselected (UI_REVIEW §9.4).
+            row.background = if (position == selectedIndex) {
+                ThemeSupport.blend(theme.panelBackground, theme.accent, 0.10f).toDrawable()
+            } else {
+                Color.TRANSPARENT.toDrawable()
+            }
             return row
         }
     }

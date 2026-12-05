@@ -41,8 +41,12 @@ class StatsActivity : AppCompatActivity() {
 
         fun intent(context: Context): Intent = Intent(context, StatsActivity::class.java)
 
-        /** The grid: one line, mid-grey, which reads on all three themes. */
-        private val GRID_COLOR = 0xFF9E9E9E.toInt()
+        /**
+         * How far the grid lines sit below the body text: a solid #9E9E9E was
+         * 2,57:1 on light and 2,36:1 on warm — under the 3:1 a UI line needs
+         * (UI_REVIEW §4). A dimmed statusText is the theme's own grey instead.
+         */
+        private const val GRID_ALPHA = 120
 
         private const val CELL_TEXT_SP = 15f
         private const val TITLE_TEXT_SP = 16f
@@ -115,13 +119,15 @@ class StatsActivity : AppCompatActivity() {
             isSingleLine = true
             gravity = Gravity.CENTER
             textSize = CELL_TEXT_SP
+            // Tabular digits: the columns must not shuffle between 9 and 10.
+            fontFeatureSettings = "tnum"
             setPadding(dp(CELL_PAD_H_DP), dp(CELL_PAD_V_DP), dp(CELL_PAD_H_DP), dp(CELL_PAD_V_DP))
             setTextColor(if (fill == null) theme.statusText else badgeTextColor(fill))
             if (bold) setTypeface(null, Typeface.BOLD)
             background = android.graphics.drawable.GradientDrawable().apply {
                 shape = android.graphics.drawable.GradientDrawable.RECTANGLE
                 setColor(fill ?: Color.TRANSPARENT)
-                setStroke(dp(1), GRID_COLOR)
+                setStroke(dp(1), ThemeSupport.dimmed(theme.statusText, GRID_ALPHA))
             }
             layoutParams = LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f
@@ -155,7 +161,7 @@ class StatsActivity : AppCompatActivity() {
 
     private fun confirmReset() {
         // A dialog in the theme the screen already wears (UI_REVIEW §8.5).
-        AlertDialog.Builder(ThemeSupport.dialogContext(this, theme))
+        val dialog = AlertDialog.Builder(ThemeSupport.dialogContext(this, theme))
             .setTitle(R.string.reset_stats_title)
             .setMessage(R.string.reset_stats_message)
             .setPositiveButton(R.string.reset) { _, _ ->
@@ -167,6 +173,7 @@ class StatsActivity : AppCompatActivity() {
             }
             .setNegativeButton(R.string.cancel, null)
             .show()
+        ThemeSupport.styleDialog(dialog, theme)
     }
 
     private fun applyTheme() {

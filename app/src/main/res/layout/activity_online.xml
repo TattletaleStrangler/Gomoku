@@ -29,8 +29,8 @@
 
         <ImageButton
             android:id="@+id/btnOnlineBack"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/online_back"
             android:src="@drawable/ic_back" />
@@ -54,8 +54,8 @@
 
         <ImageButton
             android:id="@+id/btnOnlineAccount"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/account_title"
             android:src="@drawable/ic_account" />

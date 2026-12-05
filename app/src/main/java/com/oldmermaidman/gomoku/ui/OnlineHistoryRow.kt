@@ -6,14 +6,18 @@ import com.oldmermaidman.gomoku.R
 import com.oldmermaidman.gomoku.databinding.ItemOnlineHistoryBinding
 import com.oldmermaidman.gomoku.online.OnlineHistoryRowUi
 import com.oldmermaidman.gomoku.online.OnlineOutcome
+import java.text.DateFormat
+import java.time.Instant
+import java.util.Date
 import kotlin.math.abs
 import kotlin.math.pow
 
 /**
  * Paints one [OnlineHistoryRowUi] into the shared row layout (FEATURES.md, B2): the
- * result as a rounded badge in the theme's colour, then the opponent and the facts of
- * the game. The history list and the replay header both call it, so the two read the
- * same way (the owner's item 7).
+ * result as a rounded badge, then two lines — who and how strong above, the facts of
+ * the game and its date below (UI_REVIEW §9.3/§9.4: the date was missing entirely,
+ * and six facts in one line wrapped as they pleased). The history list and the replay
+ * header both call it, so the two read the same way (the owner's item 7).
  */
 fun bindHistoryRow(binding: ItemOnlineHistoryBinding, row: OnlineHistoryRowUi, theme: GomokuTheme) {
     val badge = when (row.outcome) {
@@ -29,32 +33,46 @@ fun bindHistoryRow(binding: ItemOnlineHistoryBinding, row: OnlineHistoryRowUi, t
         cornerRadius = BADGE_CORNER_DP * context.resources.displayMetrics.density
         setColor(badge)
     }
+
+    val opponent = if (row.opponentDeleted) {
+        context.getString(R.string.blocks_deleted)
+    } else {
+        row.opponentName
+    }
+    binding.tvHistoryTitle.text =
+        listOfNotNull(opponent.takeIf { it.isNotBlank() }, row.opponentRating?.toString())
+            .joinToString(" · ")
+    binding.tvHistoryTitle.setTextColor(theme.statusText)
+
     binding.tvHistoryDetails.text = historyDetails(context, row)
-    binding.tvHistoryDetails.setTextColor(theme.statusText)
+    binding.tvHistoryDetails.setTextColor(ThemeSupport.dimmed(theme.statusText))
 }
 
 /** The badge corner radius, in dp; the panel shape the game already uses. */
 private const val BADGE_CORNER_DP = 8f
 
-/** "vikvik 1244 Renju Blitz 3 + 2 rating +12 moves: 10", in the order the owner asked for. */
+/** «Рендзю · Блиц 3 + 2 · рейтинг +12 · ходов: 10 · 05.12.2026» — the second line. */
 private fun historyDetails(context: Context, row: OnlineHistoryRowUi): String {
-    val name = if (row.opponentDeleted) {
-        context.getString(R.string.blocks_deleted)
-    } else {
-        row.opponentName
-    }
     val delta = row.ratingDelta?.let {
         context.getString(R.string.online_rating_delta, if (it >= 0) "+" else "−", abs(it))
     } ?: context.getString(R.string.history_no_rating)
     return listOfNotNull(
-        name.takeIf { it.isNotBlank() },
-        row.opponentRating?.toString(),
         context.getString(row.ruleRes),
         context.getString(row.timeRes),
         delta,
         context.getString(R.string.history_moves, row.moveCount),
-    ).joinToString(" ")
+        formatDay(row.finishedAt),
+    ).joinToString(" · ")
 }
+
+/**
+ * The day the game finished, in the locale's short date format — not a hard-coded
+ * one (UI_REVIEW §9.2). An unreadable or absent instant simply shows no date.
+ */
+private fun formatDay(instant: String?): String? = runCatching {
+    DateFormat.getDateInstance(DateFormat.SHORT)
+        .format(Date.from(Instant.parse(instant)))
+}.getOrNull()
 
 /**
  * Black or white type for a badge of [background]. The themes use both a dark green and

@@ -17,6 +17,7 @@ import com.oldmermaidman.gomoku.prefs.AppSettings
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
 /**
  * The players this account has blocked (FEATURES.md).
@@ -30,7 +31,12 @@ class OnlineBlocksActivity : AppCompatActivity() {
     companion object {
         fun intent(context: Context): Intent = Intent(context, OnlineBlocksActivity::class.java)
 
-        private val ROW_DATE: DateTimeFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy")
+        /**
+         * The day, in the locale's own short format — not a hard-coded
+         * `dd.MM.yyyy` in eleven languages (UI_REVIEW §9.2).
+         */
+        private val ROW_DATE: DateTimeFormatter =
+            DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT)
     }
 
     private lateinit var binding: ActivityOnlineBlocksBinding

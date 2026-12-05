@@ -281,7 +281,7 @@ class AccountActivity : AppCompatActivity() {
             hint = getString(R.string.account_delete_password)
         }
 
-        AlertDialog.Builder(dialogContext)
+        val dialog = AlertDialog.Builder(dialogContext)
             .setTitle(R.string.account_delete_title)
             .setMessage(R.string.account_delete_message)
             .setView(password)
@@ -290,6 +290,7 @@ class AccountActivity : AppCompatActivity() {
             }
             .setNegativeButton(R.string.cancel, null)
             .show()
+        ThemeSupport.styleDialog(dialog, theme)
     }
 
     /**
@@ -303,7 +304,7 @@ class AccountActivity : AppCompatActivity() {
             hint = getString(R.string.account_current_password)
         }
 
-        AlertDialog.Builder(dialogContext)
+        val dialog = AlertDialog.Builder(dialogContext)
             .setTitle(R.string.account_email_save)
             .setMessage(R.string.account_email_password_note)
             .setView(password)
@@ -312,6 +313,7 @@ class AccountActivity : AppCompatActivity() {
             }
             .setNegativeButton(R.string.cancel, null)
             .show()
+        ThemeSupport.styleDialog(dialog, theme)
     }
 
     /**
@@ -341,7 +343,7 @@ class AccountActivity : AppCompatActivity() {
             addView(next)
         }
 
-        AlertDialog.Builder(dialogContext)
+        val dialog = AlertDialog.Builder(dialogContext)
             .setTitle(R.string.account_password_change)
             .setMessage(R.string.account_password_change_note)
             .setView(fields)
@@ -350,6 +352,7 @@ class AccountActivity : AppCompatActivity() {
             }
             .setNegativeButton(R.string.cancel, null)
             .show()
+        ThemeSupport.styleDialog(dialog, theme)
     }
 
     private fun applyTheme() {

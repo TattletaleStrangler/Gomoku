@@ -23,6 +23,7 @@ import android.widget.TextView
 import androidx.annotation.ColorInt
 import androidx.annotation.StringRes
 import androidx.annotation.StyleRes
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.view.ContextThemeWrapper
 import androidx.appcompat.widget.SwitchCompat
@@ -464,6 +465,18 @@ object ThemeSupport {
      */
     fun dialogContext(context: Context, theme: GomokuTheme): Context =
         ContextThemeWrapper(context, dialogOverlay(theme))
+
+    /**
+     * The last mile of a themed dialog: the window background of the AppCompat
+     * alert is a fixed white rounded drawable, and no overlay repaints it — so
+     * after [android.app.Dialog.show] the panel is put back by hand. Call this
+     * with the dialog returned by `show()`.
+     */
+    fun styleDialog(dialog: AlertDialog, theme: GomokuTheme) {
+        val window = dialog.window ?: return
+        val d = window.context.resources.displayMetrics.density
+        window.setBackgroundDrawable(rounded(theme, d, 16f, fill = theme.panelBackground))
+    }
 
     /** The three dialog overlays mirror the three palettes; see themes.xml. */
     @StyleRes

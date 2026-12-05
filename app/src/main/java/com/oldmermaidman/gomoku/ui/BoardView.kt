@@ -7,6 +7,7 @@ import android.graphics.Rect
 import android.graphics.Typeface
 import android.os.Bundle
 import android.util.AttributeSet
+import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
 import androidx.core.view.ViewCompat
@@ -51,6 +52,9 @@ class BoardView @JvmOverloads constructor(
 
         /** Opacity of the ghost; clearly fainter than a real stone, still easy to see. */
         private const val GHOST_ALPHA = 150
+
+        /** Opacity of the cell preview under the finger; lighter than the ghost. */
+        private const val TOUCH_ALPHA = 90
     }
 
     var game: GomokuGame? = null
@@ -92,6 +96,14 @@ class BoardView @JvmOverloads constructor(
     private var pendingX = -1
     private var pendingY = -1
 
+    /** The cell under the finger while it is still down, or -1 (UI_REVIEW §8.1). */
+    private var touchX = -1
+    private var touchY = -1
+
+    private val coordPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        textAlign = Paint.Align.CENTER
+    }
+
     private var cellSize = 0f
     private var originX = 0f
     private var originY = 0f
@@ -124,6 +136,7 @@ class BoardView @JvmOverloads constructor(
         }
 
         drawHoshi(canvas, size)
+        drawCoordinates(canvas, size)
 
         // Move numbers map (1-based order), filled into the reused buffer.
         for (i in 0 until size) numbers[i].fill(0, 0, size)
@@ -135,6 +148,22 @@ class BoardView @JvmOverloads constructor(
                 if (s == Stone.EMPTY) continue
                 drawStone(canvas, x, y, s, numbers[y][x])
             }
+        }
+
+        // The cell under the finger, before the stone is actually placed: at 26 dp
+        // a mis-tap is normal, and seeing the target while sliding is what lets the
+        // player correct it before lifting (UI_REVIEW §8.1). Stones draw over it,
+        // so a corner cell never shows a ghost on top of a real stone.
+        if (touchX in 0 until size && touchY in 0 until size &&
+            g.board[touchY][touchX] == Stone.EMPTY && !g.gameOver
+        ) {
+            val hx = originX + touchX * cellSize
+            val hy = originY + touchY * cellSize
+            stonePaint.style = Paint.Style.FILL
+            stonePaint.alpha = TOUCH_ALPHA
+            stonePaint.color = if (g.currentTurn == Stone.BLACK) theme.blackStone else theme.whiteStone
+            canvas.drawCircle(hx, hy, stoneRadius, stonePaint)
+            stonePaint.alpha = 255
         }
 
         // Last move highlight.
@@ -219,6 +248,29 @@ class BoardView @JvmOverloads constructor(
         }
     }
 
+    /**
+     * Column letters A..O above the grid, row numbers 1..15 to its left, in the
+     * names [Coordinates] uses for the move list — so a player can match a move
+     * in history with a cell on the board (UI_REVIEW §8.1). Drawn before the
+     * stones: where a corner stone reaches into the margin, it simply covers
+     * the label rather than clashing with it.
+     */
+    private fun drawCoordinates(canvas: Canvas, size: Int) {
+        coordPaint.color = ThemeSupport.dimmed(theme.statusText)
+        coordPaint.textSize = cellSize * 0.36f
+        val baseline = coordPaint.ascent() + coordPaint.descent()
+        for (i in 0 until size) {
+            val p = originX + i * cellSize
+            canvas.drawText(Coordinates.column(i), p, originY - cellSize * 0.14f, coordPaint)
+            canvas.drawText(
+                (i + 1).toString(),
+                originX - cellSize * 0.30f,
+                originY + i * cellSize - baseline / 2f,
+                coordPaint,
+            )
+        }
+    }
+
     private fun computeGeometry() {
         val g = game ?: return
         val size = g.size
@@ -230,16 +282,44 @@ class BoardView @JvmOverloads constructor(
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
-        if (event.action == MotionEvent.ACTION_UP) {
-            val g = game ?: return true
-            computeGeometry()
-            pendingX = ((event.x - originX) / cellSize).roundToInt()
-            pendingY = ((event.y - originY) / cellSize).roundToInt()
-            if (pendingX in 0 until g.size && pendingY in 0 until g.size) {
-                // Route the tap through performClick() so assistive services that
-                // invoke the click action reach the same code path
-                // (lint: ClickableViewAccessibility).
-                performClick()
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE -> {
+                // Track the finger so the cell under it can be previewed (see onDraw).
+                val g = game
+                if (g != null) {
+                    computeGeometry()
+                    val x = ((event.x - originX) / cellSize).roundToInt()
+                    val y = ((event.y - originY) / cellSize).roundToInt()
+                    val nx = if (x in 0 until g.size) x else -1
+                    val ny = if (y in 0 until g.size) y else -1
+                    if (nx != touchX || ny != touchY) {
+                        touchX = nx
+                        touchY = ny
+                        invalidate()
+                    }
+                }
+                return true
+            }
+            MotionEvent.ACTION_UP -> {
+                touchX = -1
+                touchY = -1
+                val g = game ?: return true
+                computeGeometry()
+                pendingX = ((event.x - originX) / cellSize).roundToInt()
+                pendingY = ((event.y - originY) / cellSize).roundToInt()
+                if (pendingX in 0 until g.size && pendingY in 0 until g.size) {
+                    // Route the tap through performClick() so assistive services that
+                    // invoke the click action reach the same code path
+                    // (lint: ClickableViewAccessibility).
+                    performClick()
+                } else {
+                    invalidate()
+                }
+            }
+            MotionEvent.ACTION_CANCEL -> {
+                touchX = -1
+                touchY = -1
+                invalidate()
             }
         }
         return true
@@ -255,8 +335,13 @@ class BoardView @JvmOverloads constructor(
     override fun performClick(): Boolean {
         super.performClick()
         val g = game
-        if (g != null && pendingX in 0 until g.size && pendingY in 0 until g.size) {
-            onCellTapped?.invoke(pendingX, pendingY)
+        val tap = onCellTapped
+        if (g != null && tap != null && pendingX in 0 until g.size && pendingY in 0 until g.size) {
+            tap(pendingX, pendingY)
+            // A short confirmation that the stone went down: at 26 dp cells the
+            // tap is the feedback the eye cannot always give (UI_REVIEW §8.1).
+            // The replay board has no callback, so it also never buzzes.
+            performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
         }
         return true
     }

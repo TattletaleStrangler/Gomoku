@@ -32,6 +32,8 @@ data class OnlineHistoryRowUi(
     val ratingDelta: Int?,
     /** How many moves were made. */
     val moveCount: Int,
+    /** The instant the game finished, as the server sent it; null when unknown. */
+    val finishedAt: String? = null,
 )
 
 /** The row of one finished game, as `GET /games/history` returns it. */
@@ -46,6 +48,7 @@ fun buildHistoryRow(game: GameHistoryDto): OnlineHistoryRowUi = historyRow(
     opponentDeleted = game.opponentDeleted,
     ratingDelta = game.ratingDelta,
     moveCount = game.moveCount,
+    finishedAt = game.finishedAt,
 )
 
 /**
@@ -89,6 +92,7 @@ private fun historyRow(
     opponentDeleted: Boolean,
     ratingDelta: Int?,
     moveCount: Int,
+    finishedAt: String? = null,
 ): OnlineHistoryRowUi {
     val outcome = historyOutcome(result, you)
     // The server marks an anonymised account explicitly: its nickname is a `del_`
@@ -110,6 +114,7 @@ private fun historyRow(
         timeRes = timeName(timeControl),
         ratingDelta = if (ranked) ratingDelta else null,
         moveCount = moveCount,
+        finishedAt = finishedAt,
     )
 }
 
