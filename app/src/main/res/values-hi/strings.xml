@@ -318,4 +318,13 @@
     <string name="online_lobby_sub">प्रतिद्वंद्वी की प्रतीक्षा कर रहे कमरे</string>
     <string name="online_create_sub">कमरा बनाएँ और कोड दें</string>
     <string name="online_join_sub">दोस्त से चार अंक</string>
+    <!-- प्रतिद्वंद्वी: कंप्यूटर या एक ही डिवाइस पर बारी-बारी खेलते दो खिलाड़ी। -->
+    <string name="opponent">प्रतिद्वंद्वी</string>
+    <string name="opponent_computer">कंप्यूटर के साथ</string>
+    <string name="opponent_hotseat">दो खिलाड़ी, एक डिवाइस</string>
+    <string name="hotseat_turn_black">काले की चाल</string>
+    <string name="hotseat_turn_white">सफ़ेद की चाल</string>
+    <string name="time_loss_black">काले का समय समाप्त — सफ़ेद जीता</string>
+    <string name="time_loss_white">सफ़ेद का समय समाप्त — काला जीता</string>
+    <string name="stats_hotseat_note">एक डिवाइस पर दो खिलाड़ियों की बाज़ी नहीं गिनी जाती।</string>
 </resources>

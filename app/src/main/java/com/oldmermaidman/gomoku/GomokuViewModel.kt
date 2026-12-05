@@ -17,10 +17,13 @@ import com.oldmermaidman.gomoku.model.Move
 import com.oldmermaidman.gomoku.model.PlaceOutcome
 import com.oldmermaidman.gomoku.model.Stone
 import com.oldmermaidman.gomoku.model.TimeControl
+import com.oldmermaidman.gomoku.model.clockSideToRun
+import com.oldmermaidman.gomoku.model.countedInStatistics
 import com.oldmermaidman.gomoku.model.resultOf
 import com.oldmermaidman.gomoku.prefs.AppSettings
 import com.oldmermaidman.gomoku.rules.ForbiddenMoves
 import com.oldmermaidman.gomoku.ui.SettingsValues
+import com.oldmermaidman.gomoku.ui.changes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -81,6 +84,11 @@ private data class GameSnapshot(
  * easy one with a capped search depth (`AiStrength`). If Rapfi cannot
  * start, the hard level falls back to the built-in AI and says so in the header.
  *
+ * With two people on one device ([com.oldmermaidman.gomoku.model.GomokuGame.hotseat])
+ * the engine is never asked for a move: both sides place their own stones, each side
+ * has its own clock, the undo button takes back one stone, and the result is not
+ * counted in the statistics.
+ *
  * The outcome of a finished game is reported through the status line — there is
  * no result dialog, so nothing interrupts the game.
  *
@@ -102,15 +110,20 @@ class GomokuViewModel(app: Application) : AndroidViewModel(app) {
     private val _uiState = MutableLiveData<GameUiState>()
     val uiState: LiveData<GameUiState> = _uiState
 
-    /** The player's clock, redrawn several times a second while it runs. */
+    /** The clock of the side to move, redrawn several times a second while it runs. */
     private val _clockUi = MutableLiveData<ClockUi>()
     val clockUi: LiveData<ClockUi> = _clockUi
 
     /**
-     * The player's clock. Only the human is timed — the engine has its own per-move
-     * budget and cannot flag — and the clock runs only while the human is to move.
+     * Both clocks: against the computer only the human's ever runs — the engine has
+     * its own per-move budget and cannot flag — while two people on one device each
+     * have their own, as on a chess clock (see [clockSideToRun]).
      */
-    private var clock = GameClock(TimeControl.NONE)
+    private var blackClock = GameClock(TimeControl.NONE)
+    private var whiteClock = GameClock(TimeControl.NONE)
+
+    /** The side whose clock is running now; null while none runs. */
+    private var runningSide: Stone? = null
 
     /** Ticker that keeps the clock display and the timeout check alive. */
     private var clockJob: Job? = null
@@ -140,31 +153,41 @@ class GomokuViewModel(app: Application) : AndroidViewModel(app) {
     private var countedByThisSession = false
 
     init {
+        // The chosen opponent is the truth. The settings screen stores it the moment
+        // it is picked, so a process killed before the new game was saved leaves a
+        // match of the previous mode on disk — it must not be continued as if it
+        // belonged to the new one.
+        if (game.hotseat != settings.hotseat) {
+            game = settings.newGame()
+            resetClock()
+            settings.saveGame(game)
+        } else {
+            // The clocks continue where the previous session left them; a new game
+            // starts from the full main time of its control.
+            restoreClocks()
+        }
+
         // A game restored from disk may already be finished. It must not be added
-        // to the statistics again, but undo still has to clear its result.
-        countedResult = resultOf(game)
+        // to the statistics again, but undo still has to clear its result. A game of
+        // two people is never counted at all, so it has no result to remember.
+        countedResult = if (countedInStatistics(game)) resultOf(game) else null
         countedLevel = settings.aiLevel
         countedByThisSession = false
 
-        // The clock continues where the previous session left it; a new game
-        // starts from the full main time of its control.
-        clock = GameClock(TimeControl.byId(settings.gameMode), restoredClockMs())
-
         checkEngineInBackground()
-        if (!game.gameOver && game.currentTurn == game.aiColor) {
-            requestAiMove()
-        } else {
-            publish()
-        }
+        if (aiToMove()) requestAiMove() else publish()
     }
 
     // ---- settings ---------------------------------------------------------
 
     fun applySettings(r: SettingsValues) {
-        val colorChanged = r.playerColor != settings.playerColor
-        val modeChanged = r.gameMode != settings.gameMode
+        // The settings screen writes every value the moment it is chosen, so by the
+        // time it returns, the stored settings already hold the new ones. Only the
+        // running game can say what actually has to be restarted (see [changes]).
+        val changes = r.changes(game, blackClock.control)
 
         settings.playerColor = r.playerColor
+        settings.hotseat = r.hotseat
         settings.forbiddenMoves = r.forbidden
         settings.showMoveNumbers = r.showNumbers
         settings.soundEnabled = r.soundEnabled
@@ -176,12 +199,14 @@ class GomokuViewModel(app: Application) : AndroidViewModel(app) {
         // The forbidden-move rule applies to future moves immediately.
         game.forbiddenMoves = r.forbidden
 
-        // Changing colour restarts the game. The engine follows the difficulty
-        // and is chosen per move, so switching difficulty needs no restart.
-        if (colorChanged) startNewGame()
+        // Changing colour or the opponent restarts the game: a game against the
+        // computer and a game of two people cannot be the same match. The engine
+        // follows the difficulty and is chosen per move, so switching difficulty
+        // needs no restart. A game abandoned this way is not counted anywhere.
+        if (changes.newGame) startNewGame()
 
         // A new mode gives the running game a fresh clock on the new control.
-        if (modeChanged) resetClock()
+        if (changes.timeControl) resetClock()
 
         settings.saveGame(game)
         publish()
@@ -210,17 +235,20 @@ class GomokuViewModel(app: Application) : AndroidViewModel(app) {
 
     fun onBoardTapped(x: Int, y: Int) {
         if (thinking || game.gameOver) return
-        if (game.currentTurn != game.playerColor) return
+        // Against the computer the human owns one colour; with two people on one
+        // device the side to move is whoever is holding the device right now.
+        if (!game.hotseat && game.currentTurn != game.playerColor) return
         // Insurance against a tap in the very moment the flag falls.
         if (flagFell()) return
 
-        val outcome = game.place(x, y, game.playerColor)
+        val color = game.currentTurn
+        val outcome = game.place(x, y, color)
         if (outcome == PlaceOutcome.INVALID || outcome == PlaceOutcome.OCCUPIED) return
 
-        onPlayerMovePlayed()
+        onMovePlayed(color)
         settings.saveGame(game)
         publish()
-        if (!game.gameOver) requestAiMove()
+        if (aiToMove()) requestAiMove()
     }
 
     /**
@@ -252,7 +280,7 @@ class GomokuViewModel(app: Application) : AndroidViewModel(app) {
             settings.saveGame(game)
             publish()
             // Undoing the AI's first move (human plays white) puts black back to move.
-            if (!game.gameOver && game.currentTurn == game.aiColor) requestAiMove()
+            if (aiToMove()) requestAiMove()
         }
     }
 
@@ -292,12 +320,17 @@ class GomokuViewModel(app: Application) : AndroidViewModel(app) {
         settings.saveGame(game)
         publish()
         // Continuing from a move that leaves the AI to play starts its turn at once.
-        if (!game.gameOver && game.currentTurn == game.aiColor) requestAiMove()
+        if (aiToMove()) requestAiMove()
     }
 
+    /**
+     * The player gives up. Two people on one device have nobody to resign to, so the
+     * screen keeps the button dead (see [com.oldmermaidman.gomoku.MainActivity]) and
+     * this method refuses as well.
+     */
     fun resign() {
-        if (thinking || game.gameOver) return
-        game.humanResigns()
+        if (thinking || game.gameOver || game.hotseat) return
+        game.resign(game.playerColor)
         settings.saveGame(game)
         publish()
     }
@@ -314,7 +347,7 @@ class GomokuViewModel(app: Application) : AndroidViewModel(app) {
         resetClock()
         settings.saveGame(game)
         publish()
-        if (game.currentTurn == game.aiColor) requestAiMove()
+        if (aiToMove()) requestAiMove()
     }
 
     override fun onCleared() {
@@ -326,26 +359,27 @@ class GomokuViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---- clock ------------------------------------------------------------
 
-    /**
-     * The clock runs exactly while the player is to move in a live game and the
-     * screen is visible. Called from every published state, so starting a game,
-     * taking a move back and the engine's reply all end up here.
-     */
-    private fun syncClock() {
-        val playerToMove = !clockPaused && !game.gameOver && !thinking &&
-            game.currentTurn == game.playerColor
-        if (clock.control.timed && playerToMove) startClock() else stopClock()
-    }
+    private fun clockOf(color: Stone): GameClock =
+        if (color == Stone.BLACK) blackClock else whiteClock
 
-    private fun startClock() {
-        if (clock.running) return
-        clock.start(SystemClock.elapsedRealtime())
+    /** The clock runs exactly while a side is to move in a live game on a visible screen. */
+    private fun syncClock() {
+        val side = clockSideToRun(game, clockPaused, thinking)
+        if (!timed || side == null) {
+            stopClock()
+            return
+        }
+        if (runningSide == side) return
+
+        stopClock()
+        clockOf(side).start(SystemClock.elapsedRealtime())
+        runningSide = side
 
         clockJob?.cancel()
         clockJob = viewModelScope.launch {
             while (isActive) {
-                if (clock.isFlagged(SystemClock.elapsedRealtime())) {
-                    timeOut()
+                if (clockOf(side).isFlagged(SystemClock.elapsedRealtime())) {
+                    timeOut(side)
                     return@launch
                 }
                 publishClock()
@@ -354,38 +388,53 @@ class GomokuViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Freezes the clock and keeps what is left of it. */
+    /** Freezes the running clock and keeps what is left of it. */
     private fun stopClock() {
         clockJob?.cancel()
         clockJob = null
-        if (clock.running) {
-            clock.stop(SystemClock.elapsedRealtime())
+        val side = runningSide
+        if (side != null) {
+            clockOf(side).stop(SystemClock.elapsedRealtime())
+            runningSide = null
             saveClock()
         }
         publishClock()
     }
 
-    /** The player's move ends their turn: the clock stops and the increment is paid. */
-    private fun onPlayerMovePlayed() {
-        if (!clock.control.timed) return
-        clock.stop(SystemClock.elapsedRealtime())
-        if (!game.gameOver) clock.addIncrement()
+    /**
+     * A move ends its side's turn: that clock stops and the increment is paid. Against
+     * the computer only the human's clock is paid, because only their moves end a
+     * timed turn; with two people each side pays for its own move.
+     */
+    private fun onMovePlayed(color: Stone) {
+        if (!isTimedClock(color)) return
+        clockOf(color).stop(SystemClock.elapsedRealtime())
+        if (!game.gameOver) clockOf(color).addIncrement()
         saveClock()
         publishClock()
     }
 
+    /** True when [color]'s clock is the one that counts in this mode. */
+    private fun isTimedClock(color: Stone): Boolean =
+        clockOf(color).control.timed && (game.hotseat || color == game.playerColor)
+
     /**
      * Takes back the increments of the moves that were just undone. The time spent
      * thinking stays spent, but playing a move and taking it back again cannot buy
-     * extra time in a timed game.
+     * extra time in a timed game. Each side loses the increment of its own moves, so
+     * one undo in a game of two people only touches the clock of the side that moved.
      */
     private fun takeBackIncrements(historyBefore: List<Move>) {
-        if (!clock.control.timed) return
+        if (!timed) return
         val removed = historyBefore.drop(game.history.size)
-        val playerMoves = removed.count { it.color == game.playerColor }
-        if (playerMoves == 0) return
+        var changed = false
+        for ((color, moves) in removed.groupBy { it.color }) {
+            if (!isTimedClock(color)) continue
+            clockOf(color).removeIncrements(moves.size)
+            changed = true
+        }
+        if (!changed) return
 
-        clock.removeIncrements(playerMoves)
         saveClock()
         publishClock()
     }
@@ -395,47 +444,64 @@ class GomokuViewModel(app: Application) : AndroidViewModel(app) {
      * up yet. True when it did — the caller then has nothing left to do.
      */
     private fun flagFell(): Boolean {
-        if (!clock.isFlagged(SystemClock.elapsedRealtime())) return false
-        timeOut()
+        val side = if (game.hotseat) game.currentTurn else game.playerColor
+        if (game.gameOver || !isTimedClock(side)) return false
+        if (!clockOf(side).isFlagged(SystemClock.elapsedRealtime())) return false
+        timeOut(side)
         return true
     }
 
-    /** The player ran out of time: the game is lost, as in chess. */
-    private fun timeOut() {
+    /** [side] ran out of time: the game is lost, as in chess. */
+    private fun timeOut(side: Stone) {
         if (game.gameOver) return
 
         clockJob?.cancel()
         clockJob = null
-        clock.stop(SystemClock.elapsedRealtime())
+        clockOf(side).stop(SystemClock.elapsedRealtime())
+        runningSide = null
         saveClock()
 
-        game.timeExpired()
+        game.timeExpired(side)
         settings.saveGame(game)
-        publish()       // counts the loss in the statistics
+        publish()       // counts the loss in the statistics, except in a game of two people
         publishClock()
     }
 
-    /** Drops the running clock and starts it over from the control's main time. */
+    /** Drops both clocks and starts them over from the control's main time. */
     private fun resetClock() {
         clockJob?.cancel()
         clockJob = null
-        clock = GameClock(TimeControl.byId(settings.gameMode))
+        runningSide = null
+        val control = TimeControl.byId(settings.gameMode)
+        blackClock = GameClock(control)
+        whiteClock = GameClock(control)
         saveClock()
         publishClock()
     }
 
     /**
-     * Time the player had left when the app was last closed. A game that never had
-     * a clock, or one that has none now, starts from the full main time.
+     * Both clocks continue where the previous session left them. A game that never
+     * had a clock, or one that has none now, starts from the full main time.
      */
-    private fun restoredClockMs(): Long {
+    private fun restoreClocks() {
         val control = TimeControl.byId(settings.gameMode)
-        val saved = settings.clockRemainingMs
-        return if (control.timed && saved >= 0L) saved else control.mainTimeMs
+        blackClock = GameClock(control, restoredClockMs(Stone.BLACK, control))
+        whiteClock = GameClock(control, restoredClockMs(Stone.WHITE, control))
     }
 
+    private fun restoredClockMs(color: Stone, control: TimeControl): Long {
+        if (!control.timed) return control.mainTimeMs
+        val saved = settings.clockRemainingMs(color)
+        return if (saved >= 0L) saved else control.mainTimeMs
+    }
+
+    /**
+     * The clock the screen shows: the one of the side to move. Against the computer
+     * that is always the human's, because the engine's clock never runs.
+     */
     private fun publishClock() {
         val now = SystemClock.elapsedRealtime()
+        val clock = clockOf(if (game.hotseat) game.currentTurn else game.playerColor)
         _clockUi.value = ClockUi(
             timed = clock.control.timed,
             remainingMs = clock.remainingAt(now),
@@ -444,8 +510,11 @@ class GomokuViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun saveClock() {
-        settings.clockRemainingMs = clock.remainingMs
+        settings.saveClockRemaining(blackClock.remainingMs, whiteClock.remainingMs)
     }
+
+    /** Both clocks share the control of the settings, so one of them answers for both. */
+    private val timed: Boolean get() = blackClock.control.timed
 
     /** The screen is visible again: the clock may run. */
     fun onScreenStarted() {
@@ -460,6 +529,10 @@ class GomokuViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // ---- AI ---------------------------------------------------------------
+
+    /** True when the engine is to move. Never in a game of two people. */
+    private fun aiToMove(): Boolean =
+        !game.hotseat && !game.gameOver && game.currentTurn == game.aiColor
 
     private fun requestAiMove() {
         val gen = generation
@@ -555,8 +628,12 @@ class GomokuViewModel(app: Application) : AndroidViewModel(app) {
     /**
      * Adds a freshly finished game to the statistics, once. The result is
      * attributed to the level that was selected when the game ended.
+     *
+     * A game of two people on one device belongs to neither of them: it is played
+     * for fun and is not counted anywhere.
      */
     private fun syncScore() {
+        if (!countedInStatistics(game)) return
         val result = resultOf(game) ?: return
         if (countedResult != null) return
 
@@ -583,12 +660,19 @@ class GomokuViewModel(app: Application) : AndroidViewModel(app) {
     /** Also carries the result of a finished game — that is the only report shown. */
     private fun buildStatus(): String = when {
         game.gameOver -> when {
+            game.timeLoss && game.hotseat -> context.getString(
+                if (game.winner == Stone.WHITE) R.string.time_loss_black else R.string.time_loss_white
+            )
             game.timeLoss -> context.getString(R.string.time_loss)
             game.forbiddenLoss -> context.getString(R.string.forbidden_loss)
             game.winner == Stone.BLACK -> context.getString(R.string.black_wins)
             game.winner == Stone.WHITE -> context.getString(R.string.white_wins)
             else -> context.getString(R.string.draw)
         }
+        game.hotseat -> context.getString(
+            if (game.currentTurn == Stone.BLACK) R.string.hotseat_turn_black
+            else R.string.hotseat_turn_white
+        )
         thinking -> context.getString(R.string.computer_thinking)
         game.currentTurn == game.playerColor -> context.getString(R.string.your_turn)
         else -> context.getString(R.string.computer_turn)
@@ -604,12 +688,15 @@ class GomokuViewModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * The header shows the difficulty rather than the engine name, because the
-     * difficulty already implies which engine plays.
+     * difficulty already implies which engine plays. A game of two people has no
+     * difficulty at all, so it simply says who is playing.
      *
      * The only addition is a short hint when the "hard" level cannot use Rapfi:
      * a silent fallback to the weaker engine would otherwise mislead the player.
      */
     private fun buildDifficultyLabel(): String {
+        if (game.hotseat) return context.getString(R.string.opponent_hotseat)
+
         val base = context.getString(R.string.difficulty_label, levelName(settings.aiLevel))
 
         val hardWithoutEngine = settings.aiLevel == AppSettings.LEVEL_STRONG &&

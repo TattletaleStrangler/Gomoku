@@ -12,6 +12,15 @@ fun resultOf(game: GomokuGame): GameResult? = when {
 }
 
 /**
+ * True when the result of a finished [game] belongs in the statistics.
+ *
+ * Only games against the computer do: they measure how the player fares against a
+ * level. Two people on one device play for fun, and the result belongs to neither
+ * of them, so it is not counted anywhere.
+ */
+fun countedInStatistics(game: GomokuGame): Boolean = !game.hotseat
+
+/**
  * Wins / losses / draws of the current session.
  *
  * A result can be taken back. If the player loses, undoes the move and wins

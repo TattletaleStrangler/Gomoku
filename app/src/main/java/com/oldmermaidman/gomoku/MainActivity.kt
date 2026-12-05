@@ -108,7 +108,10 @@ class MainActivity : AppCompatActivity() {
             // A game lost on time cannot be taken back (see GomokuViewModel.undo).
             binding.btnUndo.isEnabled = !state.thinking && state.game.history.isNotEmpty() &&
                 !state.game.timeLoss
-            binding.btnResign.isEnabled = !state.thinking && !state.game.gameOver
+            // Two people on one device have nobody to resign to: the button stays
+            // visible but dead, as the owner asked.
+            binding.btnResign.isEnabled =
+                !state.thinking && !state.game.gameOver && !state.game.hotseat
 
             // Click for every stone that appears, the computer's included. The
             // first state after launch is skipped, so a restored game stays silent.

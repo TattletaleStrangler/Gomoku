@@ -318,4 +318,13 @@
     <string name="online_lobby_sub">Қарсыласты күтіп тұрған бөлмелер</string>
     <string name="online_create_sub">Бөлме құрып, кодты беру</string>
     <string name="online_join_sub">Досыңыздан төрт цифр</string>
+    <!-- Қарсылас: компьютер немесе бір құрылғыдағы екі ойыншы. -->
+    <string name="opponent">Қарсылас</string>
+    <string name="opponent_computer">Компьютермен</string>
+    <string name="opponent_hotseat">Бір құрылғыда екеу</string>
+    <string name="hotseat_turn_black">Қаралардың жүрісі</string>
+    <string name="hotseat_turn_white">Ақтардың жүрісі</string>
+    <string name="time_loss_black">Қаралардың уақыты бітті — ақтар жеңді</string>
+    <string name="time_loss_white">Ақтардың уақыты бітті — қаралар жеңді</string>
+    <string name="stats_hotseat_note">Бір құрылғыда екеу ойнаған партия статистикаға есептелмейді.</string>
 </resources>

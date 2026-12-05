@@ -1,7 +1,9 @@
 package com.oldmermaidman.gomoku.model
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Session score bookkeeping, including the "lost, undid, then won" case. */
@@ -79,5 +81,14 @@ class SessionScoreTest {
         for (x in 3..7) asWhite.place(x, 7, Stone.BLACK)
 
         assertEquals(GameResult.LOSS, resultOf(asWhite))
+    }
+
+    @Test
+    fun onlyGamesAgainstTheComputerAreCounted() {
+        val computer = GomokuGame(GomokuGame.BOARD_SIZE, Stone.BLACK, false)
+        val twoPlayers = GomokuGame(GomokuGame.BOARD_SIZE, Stone.BLACK, false, hotseat = true)
+
+        assertTrue(countedInStatistics(computer))
+        assertFalse(countedInStatistics(twoPlayers))
     }
 }

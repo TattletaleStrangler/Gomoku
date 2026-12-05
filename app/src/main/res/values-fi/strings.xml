@@ -318,4 +318,13 @@
     <string name="online_lobby_sub">Huoneet, jotka odottavat vastustajaa</string>
     <string name="online_create_sub">Luo huone ja välitä koodi</string>
     <string name="online_join_sub">Neljä numeroa ystävältä</string>
+    <!-- Vastustaja: tietokone tai kaksi pelaajaa vuorotellen samalla laitteella. -->
+    <string name="opponent">Vastustaja</string>
+    <string name="opponent_computer">Tietokonetta vastaan</string>
+    <string name="opponent_hotseat">Kaksi pelaajaa, yksi laite</string>
+    <string name="hotseat_turn_black">Mustan vuoro</string>
+    <string name="hotseat_turn_white">Valkean vuoro</string>
+    <string name="time_loss_black">Mustalta loppui aika — valkea voittaa</string>
+    <string name="time_loss_white">Valkealta loppui aika — musta voittaa</string>
+    <string name="stats_hotseat_note">Kahden pelaajan peliä samalla laitteella ei lasketa.</string>
 </resources>

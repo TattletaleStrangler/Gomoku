@@ -327,4 +327,13 @@
     <string name="online_lobby_sub">対戦相手を待つ部屋</string>
     <string name="online_create_sub">部屋を作ってコードを渡す</string>
     <string name="online_join_sub">友だちからの4桁</string>
+    <!-- 対戦相手：コンピュータ、または同じ端末で交互に打つ二人。 -->
+    <string name="opponent">対戦相手</string>
+    <string name="opponent_computer">コンピュータと</string>
+    <string name="opponent_hotseat">同じ端末で二人</string>
+    <string name="hotseat_turn_black">黒の手番</string>
+    <string name="hotseat_turn_white">白の手番</string>
+    <string name="time_loss_black">黒が時間切れ — 白の勝ち</string>
+    <string name="time_loss_white">白が時間切れ — 黒の勝ち</string>
+    <string name="stats_hotseat_note">同じ端末での二人対局は集計されません。</string>
 </resources>

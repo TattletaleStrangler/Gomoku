@@ -61,6 +61,15 @@ class AppSettings(context: Context) {
         get() = prefs.getInt(KEY_LEVEL, LEVEL_NORMAL)
         set(value) = prefs.edit { putInt(KEY_LEVEL, value) }
 
+    /**
+     * Two people on one device instead of a game against the computer. The choice
+     * belongs to the game, not to a single match, so it survives a restart; the
+     * colour and the difficulty are only used by the computer game.
+     */
+    var hotseat: Boolean
+        get() = prefs.getBoolean(KEY_HOTSEAT, false)
+        set(value) = prefs.edit { putBoolean(KEY_HOTSEAT, value) }
+
     var theme: Int
         get() = prefs.getInt(KEY_THEME, THEME_LIGHT)
         set(value) = prefs.edit { putInt(KEY_THEME, value) }
@@ -86,13 +95,27 @@ class AppSettings(context: Context) {
     fun hasLanguage(): Boolean = prefs.contains(KEY_LANGUAGE)
 
     /**
-     * Time left on the player's clock, in milliseconds, or [NO_CLOCK_SAVED] when
-     * nothing is stored yet. It belongs to the running game: a new game starts from
-     * the main time of its control again.
+     * Time left on [color]'s clock, in milliseconds, or [NO_CLOCK_SAVED] when nothing
+     * is stored yet. Both clocks of the running game are kept: a game with two people
+     * has two of them, while against the computer only the human's ever runs.
+     *
+     * A game saved by an earlier build carries only the human's time ([KEY_CLOCK_LEFT]),
+     * so the human's side falls back to it and the other one starts from the full control.
      */
-    var clockRemainingMs: Long
-        get() = prefs.getLong(KEY_CLOCK_LEFT, NO_CLOCK_SAVED)
-        set(value) = prefs.edit { putLong(KEY_CLOCK_LEFT, value) }
+    fun clockRemainingMs(color: Stone): Long {
+        val stored = prefs.getLong(clockKey(color), NO_CLOCK_SAVED)
+        if (stored != NO_CLOCK_SAVED) return stored
+        val legacy = prefs.getLong(KEY_CLOCK_LEFT, NO_CLOCK_SAVED)
+        return if (color == playerColor) legacy else NO_CLOCK_SAVED
+    }
+
+    /** Stores both clocks of the running game. */
+    fun saveClockRemaining(blackMs: Long, whiteMs: Long) {
+        prefs.edit {
+            putLong(KEY_CLOCK_BLACK, blackMs)
+            putLong(KEY_CLOCK_WHITE, whiteMs)
+        }
+    }
 
     fun saveGame(game: GomokuGame) {
         prefs.edit { putString(KEY_GAME, game.encode()) }
@@ -108,7 +131,7 @@ class AppSettings(context: Context) {
     }
 
     fun newGame(): GomokuGame =
-        GomokuGame(GomokuGame.BOARD_SIZE, playerColor, forbiddenMoves)
+        GomokuGame(GomokuGame.BOARD_SIZE, playerColor, forbiddenMoves, hotseat)
 
     /** Cumulative wins / losses / draws, one set per difficulty level. */
     fun loadScores(): ScoreBoard =
@@ -144,6 +167,9 @@ class AppSettings(context: Context) {
         /** [language] before anything was chosen: follow the language of the device. */
         const val LANGUAGE_SYSTEM = ""
 
+        private fun clockKey(color: Stone): String =
+            if (color == Stone.BLACK) KEY_CLOCK_BLACK else KEY_CLOCK_WHITE
+
         private const val PREFS_NAME = "gomoku_prefs"
         private const val KEY_COLOR = "player_color"
         private const val KEY_FORBIDDEN = "forbidden_moves"
@@ -152,9 +178,14 @@ class AppSettings(context: Context) {
         private const val KEY_SEND_CRASHES = "send_crash_reports"
         private const val KEY_VOLUME = "sound_volume_step"
         private const val KEY_LEVEL = "ai_level"
+        private const val KEY_HOTSEAT = "two_players"
         private const val KEY_THEME = "theme"
         private const val KEY_MODE = "game_mode"
         private const val KEY_LANGUAGE = "language"
+        private const val KEY_CLOCK_BLACK = "clock_black_ms"
+        private const val KEY_CLOCK_WHITE = "clock_white_ms"
+
+        /** The human's clock in the format used before both clocks were stored. */
         private const val KEY_CLOCK_LEFT = "clock_remaining_ms"
         private const val KEY_GAME = "game_state"
         private const val KEY_STATS = "stats_by_level"

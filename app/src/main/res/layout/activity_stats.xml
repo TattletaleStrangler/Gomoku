@@ -47,6 +47,15 @@
                 android:layout_height="wrap_content"
                 android:text="@string/stats_subtitle"
                 android:textSize="12sp" />
+
+            <!-- Two people on one device play for fun: their result is nobody's
+                 record, so it is not counted here either. -->
+            <TextView
+                android:id="@+id/tvStatsNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/stats_hotseat_note"
+                android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>
 

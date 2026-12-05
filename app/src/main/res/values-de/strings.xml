@@ -329,4 +329,13 @@
     <string name="online_lobby_sub">Räume, die auf einen Gegner warten</string>
     <string name="online_create_sub">Raum erstellen und Code weitergeben</string>
     <string name="online_join_sub">Vier Ziffern von einem Freund</string>
+    <!-- Gegner: der Computer oder zwei Spieler abwechselnd an einem Gerät. -->
+    <string name="opponent">Gegner</string>
+    <string name="opponent_computer">Gegen den Computer</string>
+    <string name="opponent_hotseat">Zwei Spieler, ein Gerät</string>
+    <string name="hotseat_turn_black">Schwarz ist am Zug</string>
+    <string name="hotseat_turn_white">Weiß ist am Zug</string>
+    <string name="time_loss_black">Schwarz hat keine Zeit mehr — Weiß gewinnt</string>
+    <string name="time_loss_white">Weiß hat keine Zeit mehr — Schwarz gewinnt</string>
+    <string name="stats_hotseat_note">Eine Partie zu zweit auf einem Gerät wird nicht gezählt.</string>
 </resources>

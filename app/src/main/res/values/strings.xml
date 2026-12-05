@@ -371,4 +371,17 @@
     <string name="online_lobby_sub">Rooms waiting for an opponent</string>
     <string name="online_create_sub">Create a room and pass the code</string>
     <string name="online_join_sub">Four digits from a friend</string>
+    <!--
+        Opponent: the computer, or two people taking turns on one device. The second
+        mode has no engine, so it has its own turn line and its own end-of-clock text.
+        Its games are played for fun and do not reach the statistics.
+    -->
+    <string name="opponent">Opponent</string>
+    <string name="opponent_computer">Computer</string>
+    <string name="opponent_hotseat">Two players, one device</string>
+    <string name="hotseat_turn_black">Black\'s turn</string>
+    <string name="hotseat_turn_white">White\'s turn</string>
+    <string name="time_loss_black">Black ran out of time — white wins</string>
+    <string name="time_loss_white">White ran out of time — black wins</string>
+    <string name="stats_hotseat_note">A game for two on one device is not counted.</string>
 </resources>

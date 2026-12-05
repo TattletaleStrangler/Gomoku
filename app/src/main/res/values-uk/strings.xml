@@ -327,4 +327,13 @@
     <string name="online_lobby_sub">Кімнати, що чекають на суперника</string>
     <string name="online_create_sub">Створити кімнату й передати код</string>
     <string name="online_join_sub">Чотири цифри від друга</string>
+    <!-- Суперник: комп'ютер або двоє гравців на одному пристрої. -->
+    <string name="opponent">Суперник</string>
+    <string name="opponent_computer">З комп\'ютером</string>
+    <string name="opponent_hotseat">Удвох на одному пристрої</string>
+    <string name="hotseat_turn_black">Хід чорних</string>
+    <string name="hotseat_turn_white">Хід білих</string>
+    <string name="time_loss_black">У чорних вийшов час — перемагають білі</string>
+    <string name="time_loss_white">У білих вийшов час — перемагають чорні</string>
+    <string name="stats_hotseat_note">Партія удвох на одному пристрої не зараховується до статистики.</string>
 </resources>

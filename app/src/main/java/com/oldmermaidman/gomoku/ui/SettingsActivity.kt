@@ -41,6 +41,7 @@ class SettingsActivity : AppCompatActivity() {
 
     companion object {
         private const val EXTRA_PLAYER_COLOR = "player_color"
+        private const val EXTRA_HOTSEAT = "hotseat"
         private const val EXTRA_FORBIDDEN = "forbidden"
         private const val EXTRA_SHOW_NUMBERS = "show_numbers"
         private const val EXTRA_AI_LEVEL = "ai_level"
@@ -63,6 +64,7 @@ class SettingsActivity : AppCompatActivity() {
                 } else {
                     Stone.BLACK
                 },
+                hotseat = data.getBooleanExtra(EXTRA_HOTSEAT, false),
                 forbidden = data.getBooleanExtra(EXTRA_FORBIDDEN, false),
                 showNumbers = data.getBooleanExtra(EXTRA_SHOW_NUMBERS, true),
                 aiLevel = data.getIntExtra(EXTRA_AI_LEVEL, AppSettings.LEVEL_NORMAL),
@@ -118,8 +120,11 @@ class SettingsActivity : AppCompatActivity() {
 
         val rgColor = findViewById<RadioGroup>(R.id.rgColor)
         val rgLevel = findViewById<RadioGroup>(R.id.rgLevel)
+        val rgOpponent = findViewById<RadioGroup>(R.id.rgOpponent)
         val rgTheme = findViewById<RadioGroup>(R.id.rgTheme)
         val rgMode = findViewById<RadioGroup>(R.id.rgMode)
+        val groupColor = findViewById<View>(R.id.groupColor)
+        val groupLevel = findViewById<View>(R.id.groupLevel)
         val rbModeNone = findViewById<RadioButton>(R.id.rbModeNone)
         val rbModeClassic = findViewById<RadioButton>(R.id.rbModeClassic)
         val rbModeRapid = findViewById<RadioButton>(R.id.rbModeRapid)
@@ -177,6 +182,21 @@ class SettingsActivity : AppCompatActivity() {
             else -> TimeControl.NONE.ordinal
         }
 
+        /** Two people on this device instead of a game against the computer. */
+        fun hotseatSelected(): Boolean =
+            rgOpponent.checkedRadioButtonId == R.id.rbOpponentHuman
+
+        /**
+         * The colour and the difficulty belong to the computer game only, so they are
+         * hidden while two people play: an option that cannot change anything would
+         * only invite taps. The chosen values stay stored for the computer game.
+         */
+        fun showOpponentGroups() {
+            val visibility = if (hotseatSelected()) View.GONE else View.VISIBLE
+            groupColor.visibility = visibility
+            groupLevel.visibility = visibility
+        }
+
         // The theme applies the moment it is picked — there is nothing left to confirm.
         fun previewTheme() {
             val theme = selectedTheme()
@@ -200,6 +220,7 @@ class SettingsActivity : AppCompatActivity() {
                     if (rgColor.checkedRadioButtonId == R.id.rbColorWhite) Stone.WHITE.name
                     else Stone.BLACK.name
                 )
+                putExtra(EXTRA_HOTSEAT, hotseatSelected())
                 putExtra(EXTRA_FORBIDDEN, swForbidden.isChecked)
                 putExtra(EXTRA_SHOW_NUMBERS, swNumbers.isChecked)
                 putExtra(EXTRA_AI_LEVEL, checkedLevel())
@@ -214,6 +235,10 @@ class SettingsActivity : AppCompatActivity() {
         // ---- initial values ------------------------------------------------
 
         rgColor.check(if (settings.playerColor == Stone.WHITE) R.id.rbColorWhite else R.id.rbColorBlack)
+        rgOpponent.check(
+            if (settings.hotseat) R.id.rbOpponentHuman else R.id.rbOpponentComputer
+        )
+        showOpponentGroups()
         rgLevel.check(
             when (settings.aiLevel) {
                 AppSettings.LEVEL_EASY -> R.id.rbLevelEasy
@@ -287,6 +312,10 @@ class SettingsActivity : AppCompatActivity() {
                 if (checkedId == R.id.rbColorWhite) Stone.WHITE else Stone.BLACK
         }
         rgLevel.setOnCheckedChangeListener { _, _ -> settings.aiLevel = checkedLevel() }
+        rgOpponent.setOnCheckedChangeListener { _, _ ->
+            settings.hotseat = hotseatSelected()
+            showOpponentGroups()
+        }
         rgMode.setOnCheckedChangeListener { _, _ -> settings.gameMode = checkedMode() }
         swForbidden.setOnCheckedChangeListener { _, checked -> settings.forbiddenMoves = checked }
         swNumbers.setOnCheckedChangeListener { _, checked -> settings.showMoveNumbers = checked }

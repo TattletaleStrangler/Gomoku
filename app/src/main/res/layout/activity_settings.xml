@@ -70,61 +70,105 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp" />
 
+            <!--
+                Who plays: the computer, or two people taking turns on this device.
+                The colour and the difficulty below belong to the computer game only,
+                so the screen hides them while "Two players" is chosen.
+            -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="@string/play_as" />
+                android:text="@string/opponent" />
 
             <RadioGroup
-                android:id="@+id/rgColor"
+                android:id="@+id/rgOpponent"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
                 <RadioButton
-                    android:id="@+id/rbColorBlack"
+                    android:id="@+id/rbOpponentComputer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/play_black" />
+                    android:text="@string/opponent_computer" />
 
                 <RadioButton
-                    android:id="@+id/rbColorWhite"
+                    android:id="@+id/rbOpponentHuman"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/play_white" />
+                    android:text="@string/opponent_hotseat" />
             </RadioGroup>
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="@string/difficulty" />
-
-            <RadioGroup
-                android:id="@+id/rgLevel"
+            <LinearLayout
+                android:id="@+id/groupColor"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <RadioButton
-                    android:id="@+id/rbLevelEasy"
-                    android:layout_width="match_parent"
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/level_easy" />
+                    android:layout_marginTop="12dp"
+                    android:text="@string/play_as" />
 
-                <RadioButton
-                    android:id="@+id/rbLevelNormal"
+                <RadioGroup
+                    android:id="@+id/rgColor"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/level_normal" />
+                    android:orientation="vertical">
 
-                <RadioButton
-                    android:id="@+id/rbLevelStrong"
+                    <RadioButton
+                        android:id="@+id/rbColorBlack"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/play_black" />
+
+                    <RadioButton
+                        android:id="@+id/rbColorWhite"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/play_white" />
+                </RadioGroup>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/groupLevel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/difficulty" />
+
+                <RadioGroup
+                    android:id="@+id/rgLevel"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/level_strong" />
-            </RadioGroup>
+                    android:orientation="vertical">
+
+                    <RadioButton
+                        android:id="@+id/rbLevelEasy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/level_easy" />
+
+                    <RadioButton
+                        android:id="@+id/rbLevelNormal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/level_normal" />
+
+                    <RadioButton
+                        android:id="@+id/rbLevelStrong"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/level_strong" />
+                </RadioGroup>
+            </LinearLayout>
 
             <!--
                 Labels are built from TimeControl in code, so the numbers shown here

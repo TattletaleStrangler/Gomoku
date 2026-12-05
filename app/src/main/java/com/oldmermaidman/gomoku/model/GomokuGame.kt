@@ -18,11 +18,17 @@ enum class PlaceOutcome {
  * `playerColor` is the human's stone; the computer plays `aiColor` (its opponent).
  * `forbiddenMoves` enables renju forbidden moves for black (overline, double-four,
  * double-three all mean black loses).
+ *
+ * In a [hotseat] game two people share the device and simply take turns: there is no
+ * computer, so `aiColor` is never asked for a move, either side may place a stone,
+ * and both sides have their own clock. The rules themselves — five in a row, the
+ * draw, the renju bans for black — are the same in both modes.
  */
 class GomokuGame(
     val size: Int,
     val playerColor: Stone,
-    var forbiddenMoves: Boolean = false
+    var forbiddenMoves: Boolean = false,
+    val hotseat: Boolean = false
 ) {
     /** Board indexed as board[y][x]. */
     val board: Array<Array<Stone>> = Array(size) { Array(size) { Stone.EMPTY } }
@@ -56,6 +62,7 @@ class GomokuGame(
     var winningLine: List<Move> = emptyList()
         private set
 
+    /** The computer's colour. Unused in a [hotseat] game, where nobody plays it. */
     val aiColor: Stone get() = playerColor.opponent()
 
     fun inBounds(x: Int, y: Int): Boolean = x in 0 until size && y in 0 until size
@@ -118,11 +125,15 @@ class GomokuGame(
      * Undo a full round: the AI's last stone and, if present, the player's stone before it.
      * Returns false when there is nothing to undo.
      *
+     * With two people on one device a turn is a single stone, so exactly one stone is
+     * taken back — the one played last, whoever played it.
+     *
      * Undo also clears a finished game, so a player who lost to a surprise five
      * can take the move back and play on.
      */
     fun undo(): Boolean {
         if (history.isEmpty()) return false
+        if (hotseat) return rollbackTo(history.size - 1)
 
         // A full round is the AI's stone plus the player's stone before it. The
         // rollback below clears the finished state, so a game that ended on the
@@ -171,7 +182,7 @@ class GomokuGame(
     fun positionAfter(moveCount: Int): GomokuGame {
         val count = moveCount.coerceIn(0, history.size)
 
-        val copy = GomokuGame(size, playerColor, forbiddenMoves)
+        val copy = GomokuGame(size, playerColor, forbiddenMoves, hotseat)
         for (i in 0 until count) {
             val m = history[i]
             copy.replay(m.x, m.y, m.color)
@@ -188,21 +199,23 @@ class GomokuGame(
         return copy
     }
 
-    /** The human resigns: the computer wins. */
-    fun humanResigns() {
+    /** [side] gives up, so the other side wins. */
+    fun resign(side: Stone) {
         if (gameOver) return
-        winner = aiColor
+        winner = side.opponent()
         gameOver = true
         winningLine = emptyList()
     }
 
     /**
-     * The player's clock ran out: the computer wins, exactly as in chess. This is
-     * not a forbidden move, so [forbiddenLoss] stays false.
+     * [side]'s clock ran out: the other side wins, exactly as in chess. Against the
+     * computer the human is always the timed side, so the default names the player;
+     * with two people on one device it is whoever was to move. This is not a
+     * forbidden move, so [forbiddenLoss] stays false.
      */
-    fun timeExpired() {
+    fun timeExpired(side: Stone = playerColor) {
         if (gameOver) return
-        winner = aiColor
+        winner = side.opponent()
         gameOver = true
         timeLoss = true
         winningLine = emptyList()
@@ -260,9 +273,10 @@ class GomokuGame(
      * Compact persistence format (see README.md, "State persistence").
      *
      * Fields: size, player colour, forbidden moves, winner, finished, forbidden
-     * loss, format marker, timeout flag, then the moves. The marker keeps a game
-     * saved by an earlier build readable — without it the moves start immediately
-     * after the forbidden-loss field.
+     * loss, format marker, timeout flag, two-player flag, then the moves. The marker
+     * keeps a game saved by an earlier build readable — without it the moves start
+     * immediately after the forbidden-loss field, and `V2` marks a save that has a
+     * timeout flag but no two-player flag.
      */
     fun encode(): String {
         val sb = StringBuilder()
@@ -272,8 +286,9 @@ class GomokuGame(
         sb.append(winner?.name ?: "NONE").append(';')
         sb.append(if (gameOver) 1 else 0).append(';')
         sb.append(if (forbiddenLoss) 1 else 0).append(';')
-        sb.append(MARKER_V2).append(';')
+        sb.append(MARKER_V3).append(';')
         sb.append(if (timeLoss) 1 else 0).append(';')
+        sb.append(if (hotseat) 1 else 0).append(';')
         sb.append(history.joinToString(";") { "${it.x},${it.y},${it.color.name}" })
         return sb.toString()
     }
@@ -285,7 +300,10 @@ class GomokuGame(
          */
         const val BOARD_SIZE = 15
 
-        /** Marks the persistence format that carries the timeout flag. */
+        /** Marks the format that carries the timeout flag and the two-player flag. */
+        private const val MARKER_V3 = "V3"
+
+        /** Marks the format that carries the timeout flag but no two-player flag. */
         private const val MARKER_V2 = "V2"
 
         private val LINE_DIRS = arrayOf(
@@ -312,15 +330,21 @@ class GomokuGame(
                 val forbiddenLoss = parts[5] == "1"
 
                 // A game saved before the clock existed has no marker; its moves
-                // start right after the forbidden-loss field.
+                // start right after the forbidden-loss field. V2 added the timeout
+                // flag, V3 appended the two-player flag.
                 var firstMove = 6
                 var timeLoss = false
-                if (parts.size > 6 && parts[6] == MARKER_V2) {
+                var hotseat = false
+                if (parts.size > 6 && parts[6] == MARKER_V3) {
+                    timeLoss = parts.size > 7 && parts[7] == "1"
+                    hotseat = parts.size > 8 && parts[8] == "1"
+                    firstMove = 9
+                } else if (parts.size > 6 && parts[6] == MARKER_V2) {
                     timeLoss = parts.size > 7 && parts[7] == "1"
                     firstMove = 8
                 }
 
-                val game = GomokuGame(size, playerColor, forbidden)
+                val game = GomokuGame(size, playerColor, forbidden, hotseat)
                 for (i in firstMove until parts.size) {
                     if (parts[i].isEmpty()) continue
                     val t = parts[i].split(',')

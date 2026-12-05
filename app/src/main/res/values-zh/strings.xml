@@ -328,4 +328,13 @@
     <string name="online_lobby_sub">等待对手的房间</string>
     <string name="online_create_sub">创建房间并传递房号</string>
     <string name="online_join_sub">朋友发来的四位数字</string>
+    <!-- 对手：电脑，或同一设备上轮流落子的两位玩家。 -->
+    <string name="opponent">对手</string>
+    <string name="opponent_computer">与电脑对弈</string>
+    <string name="opponent_hotseat">双人同机</string>
+    <string name="hotseat_turn_black">黑方走棋</string>
+    <string name="hotseat_turn_white">白方走棋</string>
+    <string name="time_loss_black">黑方超时 — 白方胜</string>
+    <string name="time_loss_white">白方超时 — 黑方胜</string>
+    <string name="stats_hotseat_note">同一设备上的双人对局不计入统计。</string>
 </resources>

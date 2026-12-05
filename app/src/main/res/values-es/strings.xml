@@ -328,4 +328,13 @@
     <string name="online_lobby_sub">Salas esperando rival</string>
     <string name="online_create_sub">Crear una sala y pasar el código</string>
     <string name="online_join_sub">Cuatro dígitos de un amigo</string>
+    <!-- Rival: el ordenador o dos jugadores por turnos en un mismo dispositivo. -->
+    <string name="opponent">Rival</string>
+    <string name="opponent_computer">Contra el ordenador</string>
+    <string name="opponent_hotseat">Dos jugadores, un dispositivo</string>
+    <string name="hotseat_turn_black">Turno de las negras</string>
+    <string name="hotseat_turn_white">Turno de las blancas</string>
+    <string name="time_loss_black">Las negras se quedaron sin tiempo: ganan las blancas</string>
+    <string name="time_loss_white">Las blancas se quedaron sin tiempo: ganan las negras</string>
+    <string name="stats_hotseat_note">La partida de dos jugadores en un dispositivo no cuenta.</string>
 </resources>
