@@ -31,6 +31,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.oldmermaidman.gomoku.R
 import com.oldmermaidman.gomoku.model.TimeControl
 import com.google.android.material.button.MaterialButton
+import kotlin.math.roundToInt
 
 /**
  * Shared theme plumbing for the two screens.
@@ -255,6 +256,23 @@ object ThemeSupport {
         Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color))
 
     /**
+     * [color] at [ratio] over an opaque [base] — the *solid* cousin of [dimmed].
+     * Button faces must be solid: a translucent fill lets the widget's own
+     * elevation shadow bleed through and paints a dark ring around the label
+     * (the «text inside a differently-filled rectangle» artifact of 1.43).
+     */
+    @ColorInt
+    fun blend(@ColorInt base: Int, @ColorInt color: Int, ratio: Float): Int {
+        fun mix(from: Int, to: Int): Int =
+            (from + (to - from) * ratio).roundToInt()
+        return Color.rgb(
+            mix(Color.red(base), Color.red(color)),
+            mix(Color.green(base), Color.green(color)),
+            mix(Color.blue(base), Color.blue(color)),
+        )
+    }
+
+    /**
      * A rounded panel in the theme's colours: one place for the shape the cards, cells,
      * badges and the panels over the board all use. [strokeDp] of zero means no outline;
      * filled with the panel colour unless [fill] says otherwise (an avatar circle sits
@@ -290,7 +308,7 @@ object ThemeSupport {
         styleFace(
             button, theme,
             fill = theme.accentText,
-            disabledFill = dimmed(theme.accentText, 110),
+            disabledFill = blend(theme.panelBackground, theme.accentText, 0.30f),
             strokeDp = 0f,
             stroke = Color.TRANSPARENT,
             disabledStroke = Color.TRANSPARENT,
@@ -308,11 +326,11 @@ object ThemeSupport {
     fun styleDanger(button: Button, theme: GomokuTheme) {
         styleFace(
             button, theme,
-            // ~5,5 % tint, not the review's 10 %: the loss label on its own fill is
-            // what has to clear 4,5:1, and 26/255 pushed the light theme to 4,24.
-            // ThemeContrastTest reads this number from the source — keep it honest.
-            fill = dimmed(theme.loss, 14),
-            disabledFill = Color.TRANSPARENT,
+            // ~5 % of the loss colour blended solidly into the panel — the review's
+            // 10 % was not reached on purpose: the loss label must clear 4,5:1 on
+            // its own face (ThemeContrastTest reads this number from the source).
+            fill = blend(theme.panelBackground, theme.loss, 0.05f),
+            disabledFill = blend(theme.panelBackground, theme.loss, 0.02f),
             strokeDp = 1f,
             stroke = theme.loss,
             disabledStroke = dimmed(theme.loss, 90),
@@ -327,8 +345,12 @@ object ThemeSupport {
     fun styleButton(button: Button, theme: GomokuTheme) {
         styleFace(
             button, theme,
-            fill = dimmed(theme.accent, 26),
-            disabledFill = Color.TRANSPARENT,
+            // Solid ~10 % accent over the panel (the review's blend): a translucent
+            // fill let the widget's own elevation shadow bleed through and framed
+            // the label with a darker ring — the "button with a second rectangle
+            // inside" artifact the owner reported.
+            fill = blend(theme.panelBackground, theme.accent, 0.10f),
+            disabledFill = blend(theme.panelBackground, theme.accent, 0.04f),
             strokeDp = 1f,
             stroke = dimmed(theme.accent, 130),
             disabledStroke = dimmed(theme.accent, 60),
@@ -365,6 +387,11 @@ object ThemeSupport {
         button.minimumHeight = (48 * d).toInt()
         button.gravity = Gravity.CENTER
         if (bold) button.setTypeface(button.typeface, Typeface.BOLD)
+        // No tile floats above the page: the face itself carries fill, outline and
+        // ripple, so the filled MaterialButton's default 2 dp elevation gets removed
+        // along with the animator that would push it back up on press.
+        button.elevation = 0f
+        button.stateListAnimator = null
 
         button.setTextColor(
             ColorStateList(

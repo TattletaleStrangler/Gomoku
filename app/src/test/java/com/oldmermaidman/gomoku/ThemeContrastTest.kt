@@ -141,12 +141,13 @@ class ThemeContrastTest {
 
     @Test
     fun `danger labels and status text clear the normal-text bar`() {
-        // The theme code fills the danger button with a loss tint of this strength;
-        // read from the source so the test follows the palette, not the other way round.
-        val tint = Regex("fill = dimmed\\(theme\\.loss, (\\d+)\\)").find(themeSupport())!!
-            .groupValues[1].toInt()
+        // The danger face is a solid blend of the loss colour into the panel at this
+        // ratio; read from the source so the test follows the palette, not the reverse.
+        val ratio = Regex("theme\\.panelBackground, theme\\.loss, (0\\.\\d+)f\\)")
+            .find(themeSupport())!!.groupValues[1].toFloat()
+        val alpha = (ratio * 255).toInt()
         assertAll(4.5, { _, c -> "loss on the danger fill is $c" }) {
-            contrast(it.loss, over(it.loss, it.panelBackground, tint))
+            contrast(it.loss, over(it.loss, it.panelBackground, alpha))
         }
         assertAll(4.5, { _, c -> "status text on background is $c" }) {
             contrast(it.statusText, it.background)
