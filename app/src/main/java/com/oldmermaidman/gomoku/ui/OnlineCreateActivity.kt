@@ -8,6 +8,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.oldmermaidman.gomoku.R
 import com.oldmermaidman.gomoku.databinding.ActivityOnlineCreateBinding
+import com.oldmermaidman.gomoku.model.TimeControl
 import com.oldmermaidman.gomoku.online.RoomForm
 import com.oldmermaidman.gomoku.online.RoomSetup
 import com.oldmermaidman.gomoku.prefs.AppSettings
@@ -114,5 +115,13 @@ class OnlineCreateActivity : AppCompatActivity() {
         binding.createTopBar.setBackgroundColor(theme.background)
         binding.tvCreateTitle.setTextColor(theme.statusText)
         binding.btnCreateBack.imageTintList = ColorStateList.valueOf(theme.statusText)
+        // The time control as cards — the same pattern and the same numbers as in
+        // the settings and the hub (UI_REVIEW §3.5).
+        binding.rbCreateUntimed.text = ThemeSupport.timeChoice(this, TimeControl.NONE, theme)
+        binding.rbCreateClassic.text = ThemeSupport.timeChoice(this, TimeControl.CLASSIC, theme)
+        binding.rbCreateRapid.text = ThemeSupport.timeChoice(this, TimeControl.RAPID, theme)
+        binding.rbCreateBlitz.text = ThemeSupport.timeChoice(this, TimeControl.BLITZ, theme)
+        // The room is what this screen is for: one main action, filled.
+        ThemeSupport.stylePrimary(binding.btnCreateRoom, theme)
     }
 }

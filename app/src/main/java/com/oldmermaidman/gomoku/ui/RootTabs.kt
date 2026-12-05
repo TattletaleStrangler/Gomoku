@@ -78,7 +78,10 @@ object RootTabs {
         val views = rows(binding)
         for ((id, row) in views) {
             val active = id == current
-            val tint = if (active) theme.accent else ThemeSupport.dimmed(theme.statusText)
+            // The active tab takes accentText, not the raw accent: the bar sits on the
+            // panel, where the mid-tone accent read 3,34:1 — worse than the dimmed
+            // inactive label, an inversion UI_REVIEW §6.2 calls out.
+            val tint = if (active) theme.accentText else ThemeSupport.dimmed(theme.statusText)
             tintTree(row, tint, active)
         }
     }

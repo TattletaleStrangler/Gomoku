@@ -32,8 +32,11 @@
     <string name="play_white">White (second move)</string>
     <string name="difficulty">Difficulty</string>
     <string name="level_normal">Normal</string>
+    <string name="level_normal_hint">built-in AI</string>
     <string name="level_easy">Easy</string>
+    <string name="level_easy_hint">depth 3, quicker</string>
     <string name="level_strong">Hard</string>
+    <string name="level_strong_hint">Rapfi engine, stronger</string>
     <string name="forbidden_moves">Forbidden moves for black (renju)</string>
     <string name="show_numbers">Show move numbers</string>
     <string name="sound_enabled">Move sound</string>
@@ -70,10 +73,11 @@
     -->
     <string name="game_mode">Game mode</string>
     <string name="mode_none">No clock</string>
+    <string name="mode_none_hint">no time pressure</string>
     <string name="mode_classic">Classical</string>
     <string name="mode_rapid">Rapid</string>
     <string name="mode_blitz">Blitz</string>
-    <string name="mode_timing">%1$s — %2$d min + %3$d s</string>
+    <string name="mode_hint_timing">%1$d min + %2$d s</string>
 
     <!-- Statistics table: cumulative, per difficulty level, stored between launches -->
     <string name="stats_title">Statistics</string>
@@ -379,6 +383,9 @@
     <string name="opponent">Opponent</string>
     <string name="opponent_computer">Computer</string>
     <string name="opponent_hotseat">Two players, one device</string>
+    <string name="opponent_hint_hotseat">taking turns on one device, no statistics</string>
+    <string name="opponent_hint_computer">against the AI or Rapfi</string>
+    <string name="opponent_hotseat_short">Two players</string>
     <string name="hotseat_turn_black">Black\'s turn</string>
     <string name="hotseat_turn_white">White\'s turn</string>
     <string name="time_loss_black">Black ran out of time — white wins</string>

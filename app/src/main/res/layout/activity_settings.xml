@@ -74,6 +74,11 @@
                 Who plays: the computer, or two people taking turns on this device.
                 The colour and the difficulty below belong to the computer game only,
                 so the screen hides them while "Two players" is chosen.
+
+                Two short choices make a segment track (UI_REVIEW §3.1): the radios
+                keep RadioGroup semantics (TalkBack, keyboard, tests) but drop the
+                dot for a filled segment. The line under the track spells out the
+                choice the short label had to shorten.
             -->
             <TextView
                 android:layout_width="wrap_content"
@@ -85,20 +90,34 @@
                 android:id="@+id/rgOpponent"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal">
 
                 <RadioButton
                     android:id="@+id/rbOpponentComputer"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:button="@null"
+                    android:gravity="center"
                     android:text="@string/opponent_computer" />
 
                 <RadioButton
                     android:id="@+id/rbOpponentHuman"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="@string/opponent_hotseat" />
+                    android:layout_weight="1"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:text="@string/opponent_hotseat_short" />
             </RadioGroup>
+
+            <TextView
+                android:id="@+id/tvOpponentHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textSize="13sp" />
 
             <LinearLayout
                 android:id="@+id/groupColor"
@@ -268,7 +287,10 @@
                     android:textSize="14sp" />
             </LinearLayout>
 
-            <!-- Section: the look of the app; picking a theme applies it at once. -->
+            <!-- Section: the look of the app; picking a theme applies it at once.
+                 Three short names fit one segment track; a horizontal RadioGroup
+                 never wraps, so free-width buttons would clip on long translations
+                 (UI_REVIEW R5). -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -280,26 +302,34 @@
                 android:id="@+id/rgTheme"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
                 android:orientation="horizontal">
 
                 <RadioButton
                     android:id="@+id/rbThemeLight"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:button="@null"
+                    android:gravity="center"
                     android:text="@string/theme_light" />
 
                 <RadioButton
                     android:id="@+id/rbThemeDark"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:button="@null"
+                    android:gravity="center"
                     android:text="@string/theme_dark" />
 
                 <RadioButton
                     android:id="@+id/rbThemeWarm"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:button="@null"
+                    android:gravity="center"
                     android:text="@string/theme_warm" />
             </RadioGroup>
 

@@ -166,7 +166,7 @@ class HistoryActivity : AppCompatActivity() {
             val index = row.findViewById<TextView>(R.id.tvMoveIndex)
             index.text = getString(R.string.move_index, position + 1)
             // The accent marks the move the game currently stands on.
-            index.setTextColor(if (position == moves.size - 1) theme.accent else theme.statusText)
+            index.setTextColor(if (position == moves.size - 1) theme.accentText else theme.statusText)
 
             row.findViewById<View>(R.id.stoneDot).background =
                 if (move.color == Stone.BLACK) blackDot else whiteDot

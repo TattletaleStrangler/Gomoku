@@ -28,8 +28,11 @@
     <string name="play_white">Білими (другий хід)</string>
     <string name="difficulty">Складність</string>
     <string name="level_normal">Нормальний</string>
+    <string name="level_normal_hint">вбудований ШІ</string>
     <string name="level_easy">Легкий</string>
+    <string name="level_easy_hint">глибина 3, швидший</string>
     <string name="level_strong">Складний</string>
+    <string name="level_strong_hint">рушій Rapfi, сильніший</string>
     <string name="forbidden_moves">Заборонені ходи чорних (рендзю)</string>
     <string name="show_numbers">Показувати номери ходів</string>
     <string name="sound_enabled">Звук ходу</string>
@@ -47,10 +50,11 @@
     <!-- Game mode -->
     <string name="game_mode">Режим гри</string>
     <string name="mode_none">Без годинника</string>
+    <string name="mode_none_hint">час не тисне</string>
     <string name="mode_classic">Класика</string>
     <string name="mode_rapid">Рапід</string>
     <string name="mode_blitz">Бліц</string>
-    <string name="mode_timing">%1$s — %2$d хв + %3$d с</string>
+    <string name="mode_hint_timing">%1$d хв + %2$d с</string>
 
     <!-- Statistics table -->
     <string name="stats_title">Статистика</string>
@@ -329,8 +333,11 @@
     <string name="online_join_sub">Чотири цифри від друга</string>
     <!-- Суперник: комп'ютер або двоє гравців на одному пристрої. -->
     <string name="opponent">Суперник</string>
-    <string name="opponent_computer">З комп\'ютером</string>
+    <string name="opponent_computer">Комп\'ютер</string>
     <string name="opponent_hotseat">Удвох на одному пристрої</string>
+    <string name="opponent_hint_hotseat">по черзі на одному пристрої, без статистики</string>
+    <string name="opponent_hint_computer">проти ШІ або Rapfi</string>
+    <string name="opponent_hotseat_short">Удвох</string>
     <string name="hotseat_turn_black">Хід чорних</string>
     <string name="hotseat_turn_white">Хід білих</string>
     <string name="time_loss_black">У чорних вийшов час — перемагають білі</string>

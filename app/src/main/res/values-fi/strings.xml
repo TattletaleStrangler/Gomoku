@@ -28,8 +28,11 @@
     <string name="play_white">Valkoisella (toinen siirto)</string>
     <string name="difficulty">Vaikeustaso</string>
     <string name="level_normal">Normaali</string>
+    <string name="level_normal_hint">sisäänrakennettu tekoäly</string>
     <string name="level_easy">Helppo</string>
+    <string name="level_easy_hint">syvyys 3, nopeampi</string>
     <string name="level_strong">Vaikea</string>
+    <string name="level_strong_hint">Rapfi-moottori, vahvempi</string>
     <string name="forbidden_moves">Mustan kielletyt siirrot (renju)</string>
     <string name="show_numbers">Näytä siirtonumerot</string>
     <string name="sound_enabled">Siirtoääni</string>
@@ -45,10 +48,11 @@
 
     <string name="game_mode">Pelimuoto</string>
     <string name="mode_none">Ei kelloa</string>
+    <string name="mode_none_hint">ei aikapainetta</string>
     <string name="mode_classic">Klassinen</string>
     <string name="mode_rapid">Rapid</string>
     <string name="mode_blitz">Blitz</string>
-    <string name="mode_timing">%1$s — %2$d min + %3$d s</string>
+    <string name="mode_hint_timing">%1$d min + %2$d s</string>
 
     <string name="stats_title">Tilastot</string>
     <string name="stats_subtitle">Tietokonetta vastaan — vaikeustasoittain</string>
@@ -320,8 +324,11 @@
     <string name="online_join_sub">Neljä numeroa ystävältä</string>
     <!-- Vastustaja: tietokone tai kaksi pelaajaa vuorotellen samalla laitteella. -->
     <string name="opponent">Vastustaja</string>
-    <string name="opponent_computer">Tietokonetta vastaan</string>
+    <string name="opponent_computer">Tietokone</string>
     <string name="opponent_hotseat">Kaksi pelaajaa, yksi laite</string>
+    <string name="opponent_hint_hotseat">vuorotellen samalla laitteella, ei tilastoja</string>
+    <string name="opponent_hint_computer">tekoälyä tai Rapfia vastaan</string>
+    <string name="opponent_hotseat_short">Kaksi pelaajaa</string>
     <string name="hotseat_turn_black">Mustan vuoro</string>
     <string name="hotseat_turn_white">Valkean vuoro</string>
     <string name="time_loss_black">Mustalta loppui aika — valkea voittaa</string>

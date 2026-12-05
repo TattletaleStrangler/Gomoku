@@ -32,8 +32,11 @@
     <string name="play_white">Белыми (второй ход)</string>
     <string name="difficulty">Сложность</string>
     <string name="level_normal">Нормальный</string>
+    <string name="level_normal_hint">встроенный ИИ</string>
     <string name="level_easy">Легкий</string>
+    <string name="level_easy_hint">глубина 3, быстрее</string>
     <string name="level_strong">Сложный</string>
+    <string name="level_strong_hint">движок Rapfi, сильнее</string>
     <string name="forbidden_moves">Запрещённые ходы чёрных (рендзю)</string>
     <string name="show_numbers">Показывать номера ходов</string>
     <string name="sound_enabled">Звук хода</string>
@@ -55,10 +58,11 @@
     -->
     <string name="game_mode">Режим игры</string>
     <string name="mode_none">Без таймера</string>
+    <string name="mode_none_hint">на раздумья не давят</string>
     <string name="mode_classic">Классика</string>
     <string name="mode_rapid">Рапид</string>
     <string name="mode_blitz">Блиц</string>
-    <string name="mode_timing">%1$s — %2$d мин + %3$d с</string>
+    <string name="mode_hint_timing">%1$d мин + %2$d с</string>
 
     <!-- Statistics table: cumulative, per difficulty level, stored between launches -->
     <string name="stats_title">Статистика</string>
@@ -360,8 +364,11 @@
         играются ради интереса и в статистику не идут.
     -->
     <string name="opponent">Соперник</string>
-    <string name="opponent_computer">С компьютером</string>
+    <string name="opponent_computer">Компьютер</string>
     <string name="opponent_hotseat">Вдвоём на одном устройстве</string>
+    <string name="opponent_hint_hotseat">по очереди на одном устройстве, без статистики</string>
+    <string name="opponent_hint_computer">против ИИ или Rapfi</string>
+    <string name="opponent_hotseat_short">Вдвоём</string>
     <string name="hotseat_turn_black">Ход чёрных</string>
     <string name="hotseat_turn_white">Ход белых</string>
     <string name="time_loss_black">У чёрных вышло время — побеждают белые</string>

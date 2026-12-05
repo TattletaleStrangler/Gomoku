@@ -268,7 +268,7 @@ class OnlineGameActivity : AppCompatActivity() {
     private fun clockColor(remainingMs: Long?, running: Boolean): Int = when {
         remainingMs == null -> theme.statusText
         remainingMs <= RemoteClock.LOW_TIME_MS -> theme.timeLow
-        running -> theme.accent
+        running -> theme.accentText
         else -> theme.statusText
     }
 
@@ -558,7 +558,7 @@ class OnlineGameActivity : AppCompatActivity() {
 
         binding.gameTopBar.setBackgroundColor(theme.background)
         binding.tvGameTitle.setTextColor(theme.statusText)
-        binding.tvOpponent.setTextColor(theme.accent)
+        binding.tvOpponent.setTextColor(theme.accentText)
         binding.tvConnection.setTextColor(theme.timeLow)
         binding.tvGameStatus.setTextColor(theme.statusText)
         binding.btnGameBack.imageTintList = ColorStateList.valueOf(theme.statusText)

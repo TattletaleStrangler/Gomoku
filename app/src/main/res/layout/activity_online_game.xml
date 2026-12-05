@@ -340,12 +340,15 @@
     <!--
             Contextual action bar (the sample): during the game — undo, draw and
             resign, after it — the rematch; the code, report and block live behind
-            «Ещё», so the bar never shows five equal buttons.
+            «Ещё», so the bar never shows five equal buttons. The buttons take the
+            row height (match_parent): a label that wraps at a large font scale —
+            «Отмена (3)» in German, say — does not ragged the row (UI_REVIEW B3).
         -->
     <LinearLayout
         android:id="@+id/gameBottomBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:baselineAligned="false"
         android:gravity="center"
         android:orientation="horizontal"
         android:padding="8dp"
@@ -354,7 +357,7 @@
         <Button
             android:id="@+id/btnRematch"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_marginEnd="6dp"
             android:layout_weight="1"
             android:text="@string/online_rematch"
@@ -363,7 +366,7 @@
         <Button
             android:id="@+id/btnUndo"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_marginEnd="6dp"
             android:layout_weight="1"
             android:text="@string/undo" />
@@ -371,7 +374,7 @@
         <Button
             android:id="@+id/btnDraw"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_marginEnd="6dp"
             android:layout_weight="1"
             android:text="@string/online_draw" />
@@ -379,7 +382,7 @@
         <Button
             android:id="@+id/btnResign"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:text="@string/resign" />
 

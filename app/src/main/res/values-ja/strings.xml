@@ -27,8 +27,11 @@
     <string name="play_white">白（後手）</string>
     <string name="difficulty">難易度</string>
     <string name="level_normal">普通</string>
+    <string name="level_normal_hint">内蔵AI</string>
     <string name="level_easy">簡単</string>
+    <string name="level_easy_hint">深さ3、軽め</string>
     <string name="level_strong">難しい</string>
+    <string name="level_strong_hint">Rapfiエンジン、強め</string>
     <string name="forbidden_moves">黒の禁じ手（連珠）</string>
     <string name="show_numbers">手数を表示</string>
     <string name="sound_enabled">着手音</string>
@@ -46,10 +49,11 @@
     <!-- Game mode -->
     <string name="game_mode">対局モード</string>
     <string name="mode_none">時間制限なし</string>
+    <string name="mode_none_hint">時間に追われません</string>
     <string name="mode_classic">クラシカル</string>
     <string name="mode_rapid">ラピッド</string>
     <string name="mode_blitz">ブリッツ</string>
-    <string name="mode_timing">%1$s — %2$d分 + %3$d秒</string>
+    <string name="mode_hint_timing">%1$d分 + %2$d秒</string>
 
     <!-- Statistics -->
     <string name="stats_title">戦績</string>
@@ -329,8 +333,11 @@
     <string name="online_join_sub">友だちからの4桁</string>
     <!-- 対戦相手：コンピュータ、または同じ端末で交互に打つ二人。 -->
     <string name="opponent">対戦相手</string>
-    <string name="opponent_computer">コンピュータと</string>
+    <string name="opponent_computer">コンピュータ</string>
     <string name="opponent_hotseat">同じ端末で二人</string>
+    <string name="opponent_hint_hotseat">1台で交互に着手、統計には残りません</string>
+    <string name="opponent_hint_computer">AIまたはRapfiと対戦</string>
+    <string name="opponent_hotseat_short">2人で</string>
     <string name="hotseat_turn_black">黒の手番</string>
     <string name="hotseat_turn_white">白の手番</string>
     <string name="time_loss_black">黒が時間切れ — 白の勝ち</string>

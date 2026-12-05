@@ -41,7 +41,7 @@ class CrashLogActivity : AppCompatActivity() {
         // Runs before the text is filled in, so the report keeps its own colour.
         ThemeSupport.tintHierarchy(binding.root, theme)
         binding.tvCrashText.setTextColor(theme.statusText)
-        binding.tvCrashSummary.setTextColor(theme.accent)
+        binding.tvCrashSummary.setTextColor(theme.accentText)
 
         binding.btnCrashSend.setOnClickListener { send() }
         binding.btnCrashClear.setOnClickListener { confirmClear() }

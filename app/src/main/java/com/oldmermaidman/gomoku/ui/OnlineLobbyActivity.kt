@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.oldmermaidman.gomoku.R
 import com.oldmermaidman.gomoku.databinding.ActivityOnlineLobbyBinding
 import com.oldmermaidman.gomoku.databinding.ItemLobbyGameBinding
+import com.oldmermaidman.gomoku.model.TimeControl
 import com.oldmermaidman.gomoku.online.LobbyFilters
 import com.oldmermaidman.gomoku.online.LobbyRow
 import com.oldmermaidman.gomoku.online.LobbyUi
@@ -198,20 +199,23 @@ class OnlineLobbyActivity : AppCompatActivity() {
 
     /**
      * Colours one row for the current theme: the avatar and the badges sit on a tint
-     * of the accent, the action is a small accent button. Painted per row because the
-     * rows are inflated fresh on every render, like everywhere else in the app.
+     * of the accent, the action is a small accent pill. The labels take
+     * [GomokuTheme.accentText], not the raw accent: accent on its own 14 % tint read
+     * 2,87:1, and the «Войти» outline at alpha 140 was barely a line (UI_REVIEW §4).
+     * Painted per row because the rows are inflated fresh on every render, like
+     * everywhere else in the app.
      */
     private fun styleRow(item: ItemLobbyGameBinding) {
         val d = resources.displayMetrics.density
         val tint = ThemeSupport.dimmed(theme.accent, 36)
 
         item.rowAvatar.background = ThemeSupport.rounded(theme, d, 20f, fill = tint)
-        item.rowAvatar.setTextColor(theme.accent)
+        item.rowAvatar.setTextColor(theme.accentText)
         item.rowTitle.setTextColor(theme.statusText)
 
         listOf(item.badgeRule, item.badgeTime, item.badgeColor).forEach { badge ->
             badge.background = ThemeSupport.rounded(theme, d, 11f, fill = tint)
-            badge.setTextColor(theme.accent)
+            badge.setTextColor(theme.accentText)
         }
 
         item.rowAction.background = ThemeSupport.rounded(
@@ -219,9 +223,9 @@ class OnlineLobbyActivity : AppCompatActivity() {
             d,
             16f,
             strokeDp = 1f,
-            strokeColor = ThemeSupport.dimmed(theme.accent, 140),
+            strokeColor = theme.accent,
         )
-        item.rowAction.setTextColor(theme.accent)
+        item.rowAction.setTextColor(theme.accentText)
     }
 
     private fun applyTheme() {
@@ -232,9 +236,16 @@ class OnlineLobbyActivity : AppCompatActivity() {
 
         binding.lobbyTopBar.setBackgroundColor(theme.background)
         binding.tvLobbyScreenTitle.setTextColor(theme.statusText)
-        binding.tvFilterTitle.setTextColor(theme.accent)
+        binding.tvFilterTitle.setTextColor(theme.accentText)
         binding.tvFilterSummary.setTextColor(theme.statusText)
         binding.ivFilterArrow.imageTintList = ColorStateList.valueOf(theme.accent)
         binding.filterPanel.background = ThemeSupport.rounded(theme, resources.displayMetrics.density, 8f)
+
+        // The filter time options become the same two-line cards as everywhere else
+        // (UI_REVIEW §3.5); «Все» keeps its single line — there is nothing to hint.
+        binding.rbFilterUntimed.text = ThemeSupport.timeChoice(this, TimeControl.NONE, theme)
+        binding.rbFilterClassic.text = ThemeSupport.timeChoice(this, TimeControl.CLASSIC, theme)
+        binding.rbFilterRapid.text = ThemeSupport.timeChoice(this, TimeControl.RAPID, theme)
+        binding.rbFilterBlitz.text = ThemeSupport.timeChoice(this, TimeControl.BLITZ, theme)
     }
 }

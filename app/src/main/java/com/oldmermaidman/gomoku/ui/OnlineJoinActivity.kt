@@ -107,6 +107,9 @@ class OnlineJoinActivity : AppCompatActivity() {
         binding.joinTopBar.setBackgroundColor(theme.background)
         binding.tvJoinTitle.setTextColor(theme.statusText)
         binding.btnJoinBack.imageTintList = ColorStateList.valueOf(theme.statusText)
+        // «Войти» is the screen's only action: filled when live, visibly dimmed until
+        // the fourth digit.
+        ThemeSupport.stylePrimary(binding.btnJoinGo, theme)
         // The cells are big targets, not labels: keep their text readable on both themes.
         cells.forEach { it.setTextColor(theme.statusText) }
     }

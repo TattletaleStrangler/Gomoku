@@ -129,6 +129,10 @@ class SettingsActivity : AppCompatActivity() {
         val rbModeClassic = findViewById<RadioButton>(R.id.rbModeClassic)
         val rbModeRapid = findViewById<RadioButton>(R.id.rbModeRapid)
         val rbModeBlitz = findViewById<RadioButton>(R.id.rbModeBlitz)
+        val rbLevelEasy = findViewById<RadioButton>(R.id.rbLevelEasy)
+        val rbLevelNormal = findViewById<RadioButton>(R.id.rbLevelNormal)
+        val rbLevelStrong = findViewById<RadioButton>(R.id.rbLevelStrong)
+        val tvOpponentHint = findViewById<TextView>(R.id.tvOpponentHint)
         val swForbidden = findViewById<SwitchCompat>(R.id.swForbidden)
         val swNumbers = findViewById<SwitchCompat>(R.id.swNumbers)
         val swSound = findViewById<SwitchCompat>(R.id.swSound)
@@ -156,23 +160,27 @@ class SettingsActivity : AppCompatActivity() {
 
         fun selectedTheme(): GomokuTheme = Themes.byId(selectedThemeId())
 
-        fun controlName(control: TimeControl): Int = when (control) {
-            TimeControl.CLASSIC -> R.string.mode_classic
-            TimeControl.RAPID -> R.string.mode_rapid
-            TimeControl.BLITZ -> R.string.mode_blitz
-            TimeControl.NONE -> R.string.mode_none
-        }
-
-        /** «Классика — 30 мин + 30 с»: the numbers come from the control itself. */
-        fun modeLabel(control: TimeControl): String = if (!control.timed) {
-            getString(R.string.mode_none)
-        } else {
-            getString(
-                R.string.mode_timing,
-                getString(controlName(control)),
-                (control.mainTimeMs / TimeControl.MINUTE_MS).toInt(),
-                (control.incrementMs / TimeControl.SECOND_MS).toInt()
+        /**
+         * The long choices are two lines: the name of the option and its numbers or
+         * explanation under it (UI_REVIEW R3). One text on one radio — one target,
+         * one TalkBack announcement. The hint is tinted by the theme, so the labels
+         * are rebuilt on every theming pass.
+         */
+        fun refreshChoiceLabels(theme: GomokuTheme) {
+            // (radio) to (title, hint): the three difficulty rows; the time controls
+            // come from the shared card label, built from TimeControl itself.
+            val levels = listOf(
+                rbLevelEasy to (R.string.level_easy to R.string.level_easy_hint),
+                rbLevelNormal to (R.string.level_normal to R.string.level_normal_hint),
+                rbLevelStrong to (R.string.level_strong to R.string.level_strong_hint),
             )
+            for ((radio, pair) in levels) {
+                radio.text = ThemeSupport.choiceText(getString(pair.first), getString(pair.second), theme)
+            }
+            rbModeNone.text = ThemeSupport.timeChoice(this, TimeControl.NONE, theme)
+            rbModeClassic.text = ThemeSupport.timeChoice(this, TimeControl.CLASSIC, theme)
+            rbModeRapid.text = ThemeSupport.timeChoice(this, TimeControl.RAPID, theme)
+            rbModeBlitz.text = ThemeSupport.timeChoice(this, TimeControl.BLITZ, theme)
         }
 
         fun checkedMode(): Int = when (rgMode.checkedRadioButtonId) {
@@ -197,6 +205,15 @@ class SettingsActivity : AppCompatActivity() {
             groupLevel.visibility = visibility
         }
 
+        /** The line under the opponent segments: what the short label shortened. */
+        fun refreshOpponentHint(theme: GomokuTheme) {
+            tvOpponentHint.setText(
+                if (hotseatSelected()) R.string.opponent_hint_hotseat
+                else R.string.opponent_hint_computer
+            )
+            tvOpponentHint.setTextColor(ThemeSupport.dimmed(theme.statusText))
+        }
+
         // The theme applies the moment it is picked — there is nothing left to confirm.
         fun previewTheme() {
             val theme = selectedTheme()
@@ -204,6 +221,8 @@ class SettingsActivity : AppCompatActivity() {
             ThemeSupport.tintHierarchy(root, theme)
             findViewById<TextView>(R.id.tvSettingsHint)
                 .setTextColor(ThemeSupport.dimmed(theme.statusText))
+            refreshChoiceLabels(theme)
+            refreshOpponentHint(theme)
         }
 
         fun checkedLevel(): Int = when (rgLevel.checkedRadioButtonId) {
@@ -253,10 +272,7 @@ class SettingsActivity : AppCompatActivity() {
                 else -> R.id.rbThemeLight
             }
         )
-        rbModeNone.text = modeLabel(TimeControl.NONE)
-        rbModeClassic.text = modeLabel(TimeControl.CLASSIC)
-        rbModeRapid.text = modeLabel(TimeControl.RAPID)
-        rbModeBlitz.text = modeLabel(TimeControl.BLITZ)
+        // The two-line mode and level labels come from previewTheme below.
         rgMode.check(
             when (TimeControl.byId(settings.gameMode)) {
                 TimeControl.CLASSIC -> R.id.rbModeClassic
@@ -315,6 +331,7 @@ class SettingsActivity : AppCompatActivity() {
         rgOpponent.setOnCheckedChangeListener { _, _ ->
             settings.hotseat = hotseatSelected()
             showOpponentGroups()
+            refreshOpponentHint(selectedTheme())
         }
         rgMode.setOnCheckedChangeListener { _, _ -> settings.gameMode = checkedMode() }
         swForbidden.setOnCheckedChangeListener { _, checked -> settings.forbiddenMoves = checked }

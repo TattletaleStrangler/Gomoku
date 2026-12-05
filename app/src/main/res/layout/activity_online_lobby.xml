@@ -124,31 +124,40 @@
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
+                <!-- Three short names: a segment track (UI_REVIEW §3.1). -->
                 <RadioGroup
                     android:id="@+id/rgFilterRule"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
                     android:orientation="horizontal">
 
                     <RadioButton
                         android:id="@+id/rbFilterRuleAll"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:button="@null"
                         android:checked="true"
+                        android:gravity="center"
                         android:text="@string/filter_all" />
 
                     <RadioButton
                         android:id="@+id/rbFilterFreestyle"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="4dp"
+                        android:layout_weight="1"
+                        android:button="@null"
+                        android:gravity="center"
                         android:text="@string/online_rule_freestyle" />
 
                     <RadioButton
                         android:id="@+id/rbFilterRenju"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="4dp"
+                        android:layout_weight="1"
+                        android:button="@null"
+                        android:gravity="center"
                         android:text="@string/online_rule_renju" />
                 </RadioGroup>
 
@@ -161,41 +170,44 @@
                     android:textStyle="bold" />
 
                 <!-- Five options: a row would overflow on a narrow screen in some
-                     languages, so the list stands. -->
+                     languages, so the list stands — and every option spans the full
+                     width: a wrap_content radio leaves a dead zone to the right of
+                     the label, where a tap does nothing (UI_REVIEW R4). -->
                 <RadioGroup
                     android:id="@+id/rgFilterTime"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
                     android:orientation="vertical">
 
                     <RadioButton
                         android:id="@+id/rbFilterTimeAll"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:checked="true"
                         android:text="@string/filter_all" />
 
                     <RadioButton
                         android:id="@+id/rbFilterUntimed"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/online_time_untimed" />
 
                     <RadioButton
                         android:id="@+id/rbFilterClassic"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/online_time_classic" />
 
                     <RadioButton
                         android:id="@+id/rbFilterRapid"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/online_time_rapid" />
 
                     <RadioButton
                         android:id="@+id/rbFilterBlitz"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/online_time_blitz" />
                 </RadioGroup>
@@ -214,30 +226,31 @@
                     android:id="@+id/rgFilterColor"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
                     android:orientation="vertical">
 
                     <RadioButton
                         android:id="@+id/rbFilterColorAll"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:checked="true"
                         android:text="@string/filter_all" />
 
                     <RadioButton
                         android:id="@+id/rbFilterColorBlack"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/filter_black" />
 
                     <RadioButton
                         android:id="@+id/rbFilterColorWhite"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/filter_white" />
 
                     <RadioButton
                         android:id="@+id/rbFilterColorOpen"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/filter_open" />
                 </RadioGroup>

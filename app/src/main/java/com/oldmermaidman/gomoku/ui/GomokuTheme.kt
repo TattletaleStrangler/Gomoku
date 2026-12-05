@@ -15,6 +15,13 @@ data class GomokuTheme(
     @param:ColorInt val whiteStone: Int,
     @param:ColorInt val whiteStoneBorder: Int,
     @param:ColorInt val accent: Int,
+    /**
+     * The accent darkened enough to carry text on the light and warm backgrounds
+     * (UI_REVIEW §4): [accent] stays for fills, dots and icons (≥3:1 as UI), while
+     * labels, the clock and the active tab use [accentText] (≥4,5:1 as text), and a
+     * filled button tinted with it keeps its white label at ≥4,5:1 too.
+     */
+    @param:ColorInt val accentText: Int,
     @param:ColorInt val statusText: Int,
     @param:ColorInt val panelBackground: Int,
     @param:ColorInt val buttonText: Int,
@@ -40,6 +47,7 @@ object Themes {
         whiteStone = "#FFFFFF".toColorInt(),
         whiteStoneBorder = "#9A9A9A".toColorInt(),
         accent = "#4A90D9".toColorInt(),
+        accentText = "#2F6FB0".toColorInt(),
         statusText = "#1A1A1A".toColorInt(),
         panelBackground = "#FFFFFF".toColorInt(),
         buttonText = "#1A1A1A".toColorInt(),
@@ -61,6 +69,9 @@ object Themes {
         whiteStone = "#2C2C2E".toColorInt(),
         whiteStoneBorder = "#8E8E93".toColorInt(),
         accent = "#5AC8FA".toColorInt(),
+        // On the dark background the accent already reads as text (8,97:1), so it
+        // doubles as its own accentText.
+        accentText = "#5AC8FA".toColorInt(),
         statusText = "#FFFFFF".toColorInt(),
         panelBackground = "#2C2C2E".toColorInt(),
         buttonText = "#FFFFFF".toColorInt(),
@@ -82,6 +93,7 @@ object Themes {
         whiteStone = "#FDFBF7".toColorInt(),
         whiteStoneBorder = "#C8B89A".toColorInt(),
         accent = "#C0693E".toColorInt(),
+        accentText = "#9A4E2B".toColorInt(),
         statusText = "#2B2118".toColorInt(),
         panelBackground = "#FDFBF7".toColorInt(),
         buttonText = "#2B2118".toColorInt(),

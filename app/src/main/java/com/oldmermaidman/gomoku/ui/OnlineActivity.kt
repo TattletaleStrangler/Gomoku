@@ -13,6 +13,7 @@ import com.oldmermaidman.gomoku.GomokuApp
 import com.oldmermaidman.gomoku.R
 import com.oldmermaidman.gomoku.databinding.ActivityOnlineBinding
 import com.oldmermaidman.gomoku.databinding.ViewListRowBinding
+import com.oldmermaidman.gomoku.model.TimeControl
 import com.oldmermaidman.gomoku.online.OnlineUi
 import com.oldmermaidman.gomoku.online.OnlineViewModel
 import com.oldmermaidman.gomoku.online.RoomForm
@@ -287,13 +288,21 @@ class OnlineActivity : AppCompatActivity() {
 
         binding.onlineTopBar.setBackgroundColor(theme.background)
         binding.tvOnlineTitle.setTextColor(theme.statusText)
-        binding.tvOnlineNickname.setTextColor(theme.accent)
+        binding.tvOnlineNickname.setTextColor(theme.accentText)
         binding.tvOnlineError.setTextColor(theme.timeLow)
-        binding.tvWaitingCode.setTextColor(theme.accent)
-        binding.tvFilterTitle.setTextColor(theme.accent)
+        binding.tvWaitingCode.setTextColor(theme.accentText)
+        binding.tvFilterTitle.setTextColor(theme.accentText)
         binding.tvFilterSummary.setTextColor(theme.statusText)
 
         binding.filterPanel.setBackgroundColor(theme.panelBackground)
+
+        // The time control as cards (UI_REVIEW §3.5): the name above, its numbers as
+        // the hint — built from TimeControl so the label and the played clock cannot
+        // drift apart, exactly like in the settings.
+        binding.rbUntimed.text = ThemeSupport.timeChoice(this, TimeControl.NONE, theme)
+        binding.rbClassic.text = ThemeSupport.timeChoice(this, TimeControl.CLASSIC, theme)
+        binding.rbRapid.text = ThemeSupport.timeChoice(this, TimeControl.RAPID, theme)
+        binding.rbBlitz.text = ThemeSupport.timeChoice(this, TimeControl.BLITZ, theme)
 
         // The one main action of the screen: accent fill, like in the sample.
         ThemeSupport.stylePrimary(binding.btnQuick, theme)

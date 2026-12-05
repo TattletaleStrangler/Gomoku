@@ -196,10 +196,10 @@ class MainActivity : AppCompatActivity() {
         return getString(R.string.clock_format, seconds / 60, seconds % 60)
     }
 
-    /** Accent normally, warning colour in the last seconds. */
+    /** Accent colour normally (readable as text now), warning colour in the last seconds. */
     private fun styleClock() {
         val theme = Themes.byId(viewModel.currentSettings.theme)
-        binding.tvClock.setTextColor(if (clockLow) theme.timeLow else theme.accent)
+        binding.tvClock.setTextColor(if (clockLow) theme.timeLow else theme.accentText)
     }
 
     /**
@@ -211,7 +211,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.tvTitle.setTextColor(theme.statusText)
         binding.tvStatus.setTextColor(theme.statusText)
-        binding.tvDifficulty.setTextColor(theme.accent)
+        binding.tvDifficulty.setTextColor(theme.accentText)
 
         val tint = ColorStateList.valueOf(theme.statusText)
         binding.btnHistory.imageTintList = tint
@@ -219,7 +219,7 @@ class MainActivity : AppCompatActivity() {
         binding.btnSettings.imageTintList = tint
         // The name is a label, not a control: it takes the accent so it reads as
         // "who is playing" rather than as another heading.
-        binding.tvNickname.setTextColor(theme.accent)
+        binding.tvNickname.setTextColor(theme.accentText)
         binding.tabs?.let { RootTabs.apply(it, R.id.tabGame, theme) }
 
         styleButtons(theme)

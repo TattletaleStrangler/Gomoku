@@ -1,21 +1,35 @@
 package com.oldmermaidman.gomoku.ui
 
+import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
+import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.RippleDrawable
+import android.graphics.drawable.StateListDrawable
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
+import android.text.style.RelativeSizeSpan
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.LinearLayout
 import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.annotation.ColorInt
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import com.oldmermaidman.gomoku.R
+import com.oldmermaidman.gomoku.model.TimeControl
 import com.google.android.material.button.MaterialButton
 
 /**
@@ -65,16 +79,20 @@ object ThemeSupport {
     }
 
     /**
-     * Applies [theme] to every view below [root]: text colour for labels, accent
-     * for sliders and switches, panel colour for buttons.
+     * Applies [theme] to every view below [root]: radio rows and segment tracks,
+     * text colours for labels, accent for sliders and switches, a tonal face for
+     * buttons.
      *
      * The order of the branches matters: `RadioButton` and `SwitchCompat` both
      * extend `Button`, so they must be matched before it — otherwise a radio
-     * button would be painted as a panel-coloured button.
+     * button would be painted as a panel-coloured button. A group is matched
+     * before its children because the track behind the segments belongs to the
+     * group, not to a button.
      */
     fun tintHierarchy(root: View, theme: GomokuTheme) {
         when (root) {
-            is RadioButton -> root.setTextColor(theme.statusText)
+            is RadioButton -> styleRadio(root, theme)
+            is RadioGroup -> styleRadioTrack(root, theme)
             is SwitchCompat -> {
                 root.setTextColor(theme.statusText)
                 val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
@@ -95,10 +113,145 @@ object ThemeSupport {
     }
 
     /**
-     * The same colour at a lower opacity: secondary text (captions, section labels)
-     * reads as quieter without introducing a second palette per theme.
+     * One radio button in the theme's colours (UI_REVIEW R1/R2/B3):
+     *
+     *  - the dot is the **accent of the theme** when checked and a readable grey
+     *    otherwise — before this it kept the Material turquoise at 1,7:1, less
+     *    visible than the unchecked dot;
+     *  - a checked *row* also fills with a light accent tint and sets its label in
+     *    [GomokuTheme.accentText], so the choice is visible without the dot at all;
+     *  - a *segment* (`android:button="@null"`, centred) fills with [GomokuTheme.accentText]
+     *    and switches its label to [onAccent] — the same single-choice semantics,
+     *    no new widget;
+     *  - 48 dp minimum and no ALL CAPS, so a row of choices keeps one height.
      */
-    fun dimmed(@ColorInt color: Int, alpha: Int = 160): Int =
+    fun styleRadio(radio: RadioButton, theme: GomokuTheme) {
+        val d = radio.resources.displayMetrics.density
+        val status = theme.statusText
+        val disabled = dimmed(status, 120)
+
+        radio.isAllCaps = false
+        radio.minHeight = (48 * d).toInt()
+        radio.setLineSpacing(2 * d, 1f)
+
+        radio.buttonTintList = ColorStateList(
+            arrayOf(DISABLED_STATE, CHECKED_STATE, ANY_STATE),
+            // The checked dot is accentText rather than the plain accent (the review
+            // suggested accent): it sits on the tinted fill of the selected row, and
+            // there the mid-tone accent fell to 2,9:1. ThemeContrastTest guards it.
+            intArrayOf(disabled, theme.accentText, dimmed(status, 180)),
+        )
+
+        val segment = isSegment(radio)
+        val checkedLabel = if (segment) onAccent(theme) else theme.accentText
+        radio.setTextColor(
+            ColorStateList(
+                arrayOf(DISABLED_STATE, CHECKED_STATE, ANY_STATE),
+                intArrayOf(disabled, checkedLabel, status),
+            )
+        )
+
+        val fill = if (segment) theme.accentText else dimmed(theme.accent, ROW_TINT_ALPHA)
+        radio.background = StateListDrawable().apply {
+            addState(CHECKED_STATE, rounded(theme, d, if (segment) 9f else 10f, fill = fill))
+            addState(ANY_STATE, Color.TRANSPARENT.toDrawable())
+        }
+
+        if (segment) {
+            radio.gravity = Gravity.CENTER
+            radio.setPadding((8 * d).toInt(), (12 * d).toInt(), (8 * d).toInt(), (12 * d).toInt())
+            return
+        }
+
+        radio.setPadding((12 * d).toInt(), (8 * d).toInt(), (12 * d).toInt(), (8 * d).toInt())
+        // Stacked rows need air between their fills; a horizontal row does not.
+        val group = radio.parent as? RadioGroup
+        val params = radio.layoutParams as? LinearLayout.LayoutParams ?: return
+        params.topMargin =
+            if (group != null && group.orientation == RadioGroup.VERTICAL && group.indexOfChild(radio) > 0) {
+                (2 * d).toInt()
+            } else {
+                0
+            }
+        radio.layoutParams = params
+    }
+
+    /** A segment is a choice with its native dot traded for a filled background. */
+    private fun isSegment(radio: RadioButton): Boolean = radio.buttonDrawable == null
+
+    /**
+     * The track behind a group of segments: a rounded plate in a faint accent
+     * tint (UI_REVIEW §3.1). Groups of rows keep no background — each row paints
+     * its own, so the fills do not merge.
+     */
+    fun styleRadioTrack(group: RadioGroup, theme: GomokuTheme) {
+        val d = group.resources.displayMetrics.density
+        val segments = (0 until group.childCount).any {
+            (group.getChildAt(it) as? RadioButton)?.let(::isSegment) == true
+        }
+        if (!segments) {
+            group.background = null
+            return
+        }
+        group.background = rounded(theme, d, 12f, fill = dimmed(theme.accent, 22))
+        val pad = (3 * d).toInt()
+        group.setPadding(pad, pad, pad, pad)
+    }
+
+    /**
+     * A two-line choice label (UI_REVIEW §3.2): the title in the radio's own colour
+     * and the hint dimmed and smaller below it — in ONE text, so the row stays one
+     * target and one TalkBack announcement. Rebuild it whenever the theme changes:
+     * a span colour, unlike the text colour list, does not follow the theme itself.
+     */
+    fun choiceText(title: String, hint: String?, theme: GomokuTheme): CharSequence {
+        val full = ChoiceLabel.text(title, hint)
+        val start = ChoiceLabel.hintStart(title, hint) ?: return full
+        return SpannableString(full).apply {
+            setSpan(
+                ForegroundColorSpan(dimmed(theme.statusText)),
+                start, full.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE,
+            )
+            setSpan(
+                RelativeSizeSpan(ChoiceLabel.HINT_SIZE_RATIO),
+                start, full.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE,
+            )
+        }
+    }
+
+    /**
+     * The time-control label as a card (UI_REVIEW §3.5): the name of the control and
+     * its numbers — taken from the control itself, so the screen can never promise a
+     * clock it does not play — as the hint line. Used by the settings, the hub and
+     * the create-room form; `online_time_*` stays for the compact badges.
+     */
+    fun timeChoice(context: Context, control: TimeControl, theme: GomokuTheme): CharSequence {
+        val title = context.getString(controlTitleRes(control))
+        if (!control.timed) return choiceText(title, context.getString(R.string.mode_none_hint), theme)
+        val hint = context.getString(
+            R.string.mode_hint_timing,
+            (control.mainTimeMs / TimeControl.MINUTE_MS).toInt(),
+            (control.incrementMs / TimeControl.SECOND_MS).toInt(),
+        )
+        return choiceText(title, hint, theme)
+    }
+
+    /** The short name of a control: «Классика», not «Classical 30 + 30». */
+    @StringRes
+    fun controlTitleRes(control: TimeControl): Int = when (control) {
+        TimeControl.CLASSIC -> R.string.mode_classic
+        TimeControl.RAPID -> R.string.mode_rapid
+        TimeControl.BLITZ -> R.string.mode_blitz
+        TimeControl.NONE -> R.string.mode_none
+    }
+
+    /**
+     * The same colour at a lower opacity: secondary text (captions, section labels)
+     * reads as quieter without introducing a second palette per theme. 176, not the
+     * old 160: the warm theme's dimmed-on-background caption sat at 4,42:1 — under
+     * the text bar — at 160 (UI_REVIEW §4); at 176 every theme clears 4,5.
+     */
+    fun dimmed(@ColorInt color: Int, alpha: Int = 176): Int =
         Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color))
 
     /**
@@ -129,53 +282,137 @@ object ThemeSupport {
 
     /**
      * The screen's main action (the sample: «Играть рейтинг», «Новая игра»,
-     * «Сыграть ещё»): accent fill, label in [onAccent], dimmed when disabled.
+     * «Сыграть ещё»). The fill is [GomokuTheme.accentText] rather than the plain
+     * accent: white on the old mid-tone read 3,34:1 (UI_REVIEW §4), on the darkened
+     * one it is ≥4,5:1 on every light theme.
      */
     fun stylePrimary(button: Button, theme: GomokuTheme) {
-        val on = onAccent(theme)
-        val disabled = Color.argb(90, Color.red(on), Color.green(on), Color.blue(on))
-        button.setTextColor(
-            ColorStateList(
-                arrayOf(intArrayOf(-android.R.attr.state_enabled), intArrayOf()),
-                intArrayOf(disabled, on),
-            )
+        styleFace(
+            button, theme,
+            fill = theme.accentText,
+            disabledFill = dimmed(theme.accentText, 110),
+            strokeDp = 0f,
+            stroke = Color.TRANSPARENT,
+            disabledStroke = Color.TRANSPARENT,
+            label = onAccent(theme),
+            bold = true,
         )
-        if (button is MaterialButton) {
-            button.backgroundTintList = ColorStateList.valueOf(theme.accent)
-        } else {
-            button.setBackgroundColor(theme.accent)
-        }
     }
 
     /**
-     * A risky action that stays in the bar (the sample: resign): the label carries the
-     * loss colour, the button itself stays a plain themed one.
+     * A risky action that stays in the bar (the sample: resign, delete): a faint
+     * loss-tinted face with a loss outline and the label in the loss colour. The
+     * old style only recoloured the text, so the button kept the grey default
+     * surface — a third look in the same row (UI_REVIEW B1/B4).
      */
     fun styleDanger(button: Button, theme: GomokuTheme) {
-        val on = theme.loss
-        val disabled = Color.argb(90, Color.red(on), Color.green(on), Color.blue(on))
-        button.setTextColor(
-            ColorStateList(
-                arrayOf(intArrayOf(-android.R.attr.state_enabled), intArrayOf()),
-                intArrayOf(disabled, on),
-            )
+        styleFace(
+            button, theme,
+            // ~5,5 % tint, not the review's 10 %: the loss label on its own fill is
+            // what has to clear 4,5:1, and 26/255 pushed the light theme to 4,24.
+            // ThemeContrastTest reads this number from the source — keep it honest.
+            fill = dimmed(theme.loss, 14),
+            disabledFill = Color.TRANSPARENT,
+            strokeDp = 1f,
+            stroke = theme.loss,
+            disabledStroke = dimmed(theme.loss, 90),
+            label = theme.loss,
         )
     }
 
-    /** Buttons keep the panel colour of the theme and dim their label when disabled. */
+    /**
+     * A normal action: a tonal accent face with an accent outline. The old plain
+     * panel fill was #FFFFFF on #FAFAFA — invisible as a surface (UI_REVIEW B1).
+     */
     fun styleButton(button: Button, theme: GomokuTheme) {
-        val enabled = theme.buttonText
-        val disabled = Color.argb(90, Color.red(enabled), Color.green(enabled), Color.blue(enabled))
+        styleFace(
+            button, theme,
+            fill = dimmed(theme.accent, 26),
+            disabledFill = Color.TRANSPARENT,
+            strokeDp = 1f,
+            stroke = dimmed(theme.accent, 130),
+            disabledStroke = dimmed(theme.accent, 60),
+            label = theme.buttonText,
+        )
+    }
+
+    /**
+     * The one implementation of the three button faces. Labels are not ALL CAPS,
+     * every button is at least 48 dp tall and centres its text, so one row of
+     * buttons keeps one height at any font scale (UI_REVIEW B3).
+     *
+     * `Theme.MaterialComponents` swaps every `<Button>` for a [MaterialButton]
+     * (the accessibility class stays `android.widget.Button`), and that widget owns
+     * its background: the face must go through its API — `backgroundTintList`,
+     * stroke, radius — the way the old `stylePrimary` already knew (its branch was
+     * not decoration). The Material ripple survives there; for a plain button the
+     * face is a rounded drawable and the press feedback is put back as a ripple in
+     * the foreground over it (UI_REVIEW B2).
+     */
+    private fun styleFace(
+        button: Button,
+        theme: GomokuTheme,
+        @ColorInt fill: Int,
+        @ColorInt disabledFill: Int,
+        strokeDp: Float,
+        @ColorInt stroke: Int,
+        @ColorInt disabledStroke: Int,
+        @ColorInt label: Int,
+        bold: Boolean = false,
+    ) {
+        val d = button.resources.displayMetrics.density
+        button.isAllCaps = false
+        button.minimumHeight = (48 * d).toInt()
+        button.gravity = Gravity.CENTER
+        if (bold) button.setTypeface(button.typeface, Typeface.BOLD)
+
         button.setTextColor(
             ColorStateList(
-                arrayOf(intArrayOf(-android.R.attr.state_enabled), intArrayOf()),
-                intArrayOf(disabled, enabled)
+                arrayOf(DISABLED_STATE, ANY_STATE),
+                intArrayOf(dimmed(label, 130), label),
             )
         )
+
         if (button is MaterialButton) {
-            button.backgroundTintList = ColorStateList.valueOf(theme.panelBackground)
-        } else {
-            button.setBackgroundColor(theme.panelBackground)
+            button.backgroundTintList =
+                ColorStateList(arrayOf(DISABLED_STATE, ANY_STATE), intArrayOf(disabledFill, fill))
+            button.insetTop = 0
+            button.insetBottom = 0
+            button.cornerRadius = (BUTTON_RADIUS_DP * d).toInt()
+            button.strokeWidth = if (strokeDp > 0f) (strokeDp * d).toInt().coerceAtLeast(1) else 0
+            button.setStrokeColor(
+                ColorStateList(
+                    arrayOf(DISABLED_STATE, ANY_STATE),
+                    intArrayOf(disabledStroke, stroke),
+                )
+            )
+            button.rippleColor = ColorStateList.valueOf(dimmed(label, 64))
+            return
         }
+
+        button.background = StateListDrawable().apply {
+            addState(
+                DISABLED_STATE,
+                rounded(theme, d, BUTTON_RADIUS_DP, fill = disabledFill, strokeDp = strokeDp, strokeColor = disabledStroke),
+            )
+            addState(
+                ANY_STATE,
+                rounded(theme, d, BUTTON_RADIUS_DP, fill = fill, strokeDp = strokeDp, strokeColor = stroke),
+            )
+        }
+        button.foreground = RippleDrawable(
+            ColorStateList.valueOf(dimmed(label, 64)),
+            null,
+            rounded(theme, d, BUTTON_RADIUS_DP),
+        )
     }
+
+    private const val BUTTON_RADIUS_DP = 8f
+
+    /** ~11 % of the accent over the surface: the dot still reads ≥3:1 on it. */
+    private const val ROW_TINT_ALPHA = 28
+
+    private val DISABLED_STATE = intArrayOf(-android.R.attr.state_enabled)
+    private val CHECKED_STATE = intArrayOf(android.R.attr.state_checked)
+    private val ANY_STATE = intArrayOf()
 }

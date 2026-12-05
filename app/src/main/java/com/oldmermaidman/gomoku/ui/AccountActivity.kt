@@ -354,7 +354,7 @@ class AccountActivity : AppCompatActivity() {
         binding.tvAvatar.setBackgroundColor(
             ThemeSupport.dimmed(theme.accent, 40)
         )
-        binding.tvAvatar.setTextColor(theme.accent)
+        binding.tvAvatar.setTextColor(theme.accentText)
         binding.tvProfileNick.setTextColor(theme.statusText)
         binding.tvAccountRating.setTextColor(ThemeSupport.dimmed(theme.statusText))
         binding.tvRankedLabel.setTextColor(ThemeSupport.dimmed(theme.statusText))

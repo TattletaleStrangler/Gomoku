@@ -28,8 +28,11 @@
     <string name="play_white">白棋（后手）</string>
     <string name="difficulty">难度</string>
     <string name="level_normal">普通</string>
+    <string name="level_normal_hint">内置 AI</string>
     <string name="level_easy">简单</string>
+    <string name="level_easy_hint">深度 3，更快</string>
     <string name="level_strong">困难</string>
+    <string name="level_strong_hint">Rapfi 引擎，更强</string>
     <string name="forbidden_moves">黑棋禁手（连珠）</string>
     <string name="show_numbers">显示手数</string>
     <string name="sound_enabled">落子音效</string>
@@ -47,10 +50,11 @@
     <!-- Game mode -->
     <string name="game_mode">对局模式</string>
     <string name="mode_none">不限时</string>
+    <string name="mode_none_hint">无时间压力</string>
     <string name="mode_classic">慢棋</string>
     <string name="mode_rapid">快棋</string>
     <string name="mode_blitz">超快棋</string>
-    <string name="mode_timing">%1$s — %2$d 分钟 + %3$d 秒</string>
+    <string name="mode_hint_timing">%1$d 分 + %2$d 秒</string>
 
     <!-- Statistics -->
     <string name="stats_title">统计</string>
@@ -330,8 +334,11 @@
     <string name="online_join_sub">朋友发来的四位数字</string>
     <!-- 对手：电脑，或同一设备上轮流落子的两位玩家。 -->
     <string name="opponent">对手</string>
-    <string name="opponent_computer">与电脑对弈</string>
+    <string name="opponent_computer">电脑</string>
     <string name="opponent_hotseat">双人同机</string>
+    <string name="opponent_hint_hotseat">同机轮流对弈，不计入统计</string>
+    <string name="opponent_hint_computer">对阵 AI 或 Rapfi</string>
+    <string name="opponent_hotseat_short">双人同屏</string>
     <string name="hotseat_turn_black">黑方走棋</string>
     <string name="hotseat_turn_white">白方走棋</string>
     <string name="time_loss_black">黑方超时 — 白方胜</string>

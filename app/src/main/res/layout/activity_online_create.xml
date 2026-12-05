@@ -68,10 +68,12 @@
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
+            <!-- Two short names: a segment track (UI_REVIEW §3.1). -->
             <RadioGroup
                 android:id="@+id/rgCreateRule"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
                 android:orientation="horizontal">
 
                 <RadioButton
@@ -79,7 +81,9 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:button="@null"
                     android:checked="true"
+                    android:gravity="center"
                     android:text="@string/online_rule_freestyle" />
 
                 <RadioButton
@@ -87,6 +91,8 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:button="@null"
+                    android:gravity="center"
                     android:text="@string/online_rule_renju" />
             </RadioGroup>
 

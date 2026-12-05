@@ -85,10 +85,10 @@ class LeaderboardActivity : AppCompatActivity() {
             20f,
             fill = ThemeSupport.dimmed(theme.accent, if (mine) 90 else 36),
         )
-        item.rowAvatar.setTextColor(theme.accent)
-        item.rowTitle.setTextColor(if (mine) theme.accent else theme.statusText)
+        item.rowAvatar.setTextColor(theme.accentText)
+        item.rowTitle.setTextColor(if (mine) theme.accentText else theme.statusText)
         item.rowRecord.setTextColor(ThemeSupport.dimmed(theme.statusText))
-        item.rowRating.setTextColor(if (mine) theme.accent else theme.statusText)
+        item.rowRating.setTextColor(if (mine) theme.accentText else theme.statusText)
     }
 
     private fun applyTheme() {
