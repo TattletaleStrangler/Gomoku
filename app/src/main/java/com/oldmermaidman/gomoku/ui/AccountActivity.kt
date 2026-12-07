@@ -279,6 +279,7 @@ class AccountActivity : AppCompatActivity() {
         val password = EditText(dialogContext).apply {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             hint = getString(R.string.account_delete_password)
+            ThemeSupport.styleField(this, theme)
         }
 
         val dialog = AlertDialog.Builder(dialogContext)
@@ -302,6 +303,7 @@ class AccountActivity : AppCompatActivity() {
         val password = EditText(dialogContext).apply {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             hint = getString(R.string.account_current_password)
+            ThemeSupport.styleField(this, theme)
         }
 
         val dialog = AlertDialog.Builder(dialogContext)
@@ -330,11 +332,13 @@ class AccountActivity : AppCompatActivity() {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             hint = getString(R.string.account_current_password)
             filters = arrayOf(InputFilter.LengthFilter(PASSWORD_MAX))
+            ThemeSupport.styleField(this, theme)
         }
         val next = EditText(dialogContext).apply {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             hint = getString(R.string.reset_new_password)
             filters = arrayOf(InputFilter.LengthFilter(PASSWORD_MAX))
+            ThemeSupport.styleField(this, theme)
         }
         val fields = LinearLayout(dialogContext).apply {
             orientation = LinearLayout.VERTICAL

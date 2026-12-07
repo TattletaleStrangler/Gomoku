@@ -5,6 +5,8 @@ import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
+import android.widget.EditText
 import android.graphics.drawable.RippleDrawable
 import android.graphics.drawable.StateListDrawable
 import android.text.SpannableString
@@ -85,7 +87,7 @@ object ThemeSupport {
     /**
      * Applies [theme] to every view below [root]: radio rows and segment tracks,
      * text colours for labels, accent for sliders and switches, a tonal face for
-     * buttons.
+     * buttons, readable hints and underlines for input fields.
      *
      * The order of the branches matters: `RadioButton` and `SwitchCompat` both
      * extend `Button`, so they must be matched before it — otherwise a radio
@@ -108,6 +110,7 @@ object ThemeSupport {
                 root.progressTintList = ColorStateList.valueOf(theme.accent)
                 root.thumbTintList = ColorStateList.valueOf(theme.accent)
             }
+            is EditText -> styleField(root, theme)
             is Button -> styleButton(root, theme)
             is TextView ->
                 // A view tagged "section" is a settings header: it takes the
@@ -264,6 +267,24 @@ object ThemeSupport {
      */
     fun dimmed(@ColorInt color: Int, alpha: Int = 176): Int =
         Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color))
+
+    /**
+     * An input field in the chosen theme (owner report, 1.46): the DayNight base
+     * paints the hint, the underline and the cursor for the *system's* light/dark
+     * mode, while every screen is repainted to the theme the player picked — with
+     * the system dark and «Светлая» in the app, the fields were near-white marks
+     * on a white page: nothing said where to type. Every colour a field shows
+     * comes from [theme]: text [GomokuTheme.statusText], hint [dimmed] at the
+     * caption weight, underline a solid-read grey, cursor the accent.
+     */
+    fun styleField(field: EditText, theme: GomokuTheme) {
+        field.setTextColor(theme.statusText)
+        field.setHintTextColor(dimmed(theme.statusText))
+        field.backgroundTintList = ColorStateList.valueOf(dimmed(theme.statusText, 150))
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            field.textCursorDrawable?.setTint(theme.accentText)
+        }
+    }
 
     /**
      * [color] at [ratio] over an opaque [base] — the *solid* cousin of [dimmed].
