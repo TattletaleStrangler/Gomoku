@@ -1,33 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One row of the online history: the result badge first, then two lines —
-     «nick · rating» above, the facts of the game and its date below (UI_REVIEW §9.4:
-     six facts in one line wrapped as they pleased). The same layout is included at
-     the top of the replay, so both read identically (the owner's item 7). The badge
-     background and its type colour are painted in code from the theme; the ripple
-     sits in `foreground`, so the row does not paint a second background. The row is
-     a tap target: at least 48 dp tall. -->
+<!-- One game of the online history (approved mockup B «Шпунт» of history.html):
+     a card with a coloured spine at its left edge — the spine, not the word, is the
+     outcome, so no result label can shift the text next to it any more. The head
+     line carries the opponent and the result word; facts are chips; the day of the
+     game sits bottom-right. The same layout is included at the top of the replay,
+     so both read identically (the owner's item 7). The card face, the spine colour
+     and the chip outlines are painted in code from the theme; the ripple sits in
+     `foreground`, so the row paints no second background. Tap target ≥48 dp. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginTop="6dp"
+    android:layout_marginBottom="6dp"
     android:foreground="?attr/selectableItemBackground"
-    android:gravity="center_vertical"
     android:minHeight="48dp"
     android:orientation="horizontal"
-    android:paddingTop="10dp"
-    android:paddingBottom="10dp">
+    android:paddingStart="14dp"
+    android:paddingTop="11dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="9dp">
 
-    <TextView
-        android:id="@+id/tvHistoryResult"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="8dp"
-        android:maxLines="1"
-        android:paddingStart="8dp"
-        android:paddingTop="2dp"
-        android:paddingEnd="8dp"
-        android:paddingBottom="2dp"
-        android:textSize="13sp"
-        android:textStyle="bold" />
+    <View
+        android:id="@+id/vHistorySpine"
+        android:layout_width="3dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="12dp" />
 
     <LinearLayout
         android:layout_width="0dp"
@@ -35,20 +32,98 @@
         android:layout_weight="1"
         android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/tvHistoryTitle"
+        <!-- Who played, and the word for how it ended, right-aligned at the corner. -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:textSize="15sp" />
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvHistoryTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/tvHistoryResult"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:maxLines="1"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Rule, clock, rating change — chips; the move count is pushed to the edge. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvHistoryRule"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:maxLines="1"
+                android:paddingStart="9dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="9dp"
+                android:paddingBottom="3dp"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/tvHistoryTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:maxLines="1"
+                android:paddingStart="9dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="9dp"
+                android:paddingBottom="3dp"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/tvHistoryDelta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:maxLines="1"
+                android:paddingStart="9dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="9dp"
+                android:paddingBottom="3dp"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvHistoryMoves"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="start"
+                android:gravity="end"
+                android:maxLines="1"
+                android:textSize="11sp" />
+        </LinearLayout>
 
         <TextView
-            android:id="@+id/tvHistoryDetails"
-            android:layout_width="match_parent"
+            android:id="@+id/tvHistoryDate"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:textSize="13sp" />
+            android:layout_gravity="end"
+            android:layout_marginTop="4dp"
+            android:maxLines="1"
+            android:textSize="11sp" />
     </LinearLayout>
 
 </LinearLayout>
