@@ -62,7 +62,7 @@
     <string name="stats_wins">胜</string>
     <string name="stats_losses">负</string>
     <string name="stats_draws">和</string>
-    <string name="stats_level_title">%1$s级别：</string>
+    <string name="stats_no_games">暂无对局</string>
     <string name="stats_level_total">小计</string>
     <string name="stats_total_games">总对局</string>
     <string name="stats_value">%1$d</string>

@@ -76,12 +76,16 @@
             android:paddingBottom="16dp" />
     </ScrollView>
 
-    <!-- Clearing moves to this screen: the numbers it clears are the ones shown here. -->
+    <!-- Clearing moves to this screen: the numbers it clears are the ones shown here.
+         Ghost-styled in code (accent words, no third face), so it reads as an action
+         and not as another button panel. -->
     <Button
         android:id="@+id/btnResetStats"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="8dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="8dp"
         android:text="@string/reset_stats" />
 
 </LinearLayout>

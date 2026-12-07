@@ -85,7 +85,7 @@
     <string name="stats_wins">Wins</string>
     <string name="stats_losses">Losses</string>
     <string name="stats_draws">Draws</string>
-    <string name="stats_level_title">%1$s level:</string>
+    <string name="stats_no_games">no games yet</string>
     <string name="stats_level_total">Total</string>
     <string name="stats_total_games">Total games</string>
     <!-- A bare number, formatted through a resource so the digits follow the locale. -->

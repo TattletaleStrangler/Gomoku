@@ -60,7 +60,7 @@
     <string name="stats_wins">जीत</string>
     <string name="stats_losses">हार</string>
     <string name="stats_draws">ड्रॉ</string>
-    <string name="stats_level_title">%1$s स्तर:</string>
+    <string name="stats_no_games">अभी कोई खेल नहीं</string>
     <string name="stats_level_total">कुल</string>
     <string name="stats_total_games">कुल खेल</string>
     <string name="stats_value">%1$d</string>

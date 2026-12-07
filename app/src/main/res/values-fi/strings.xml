@@ -59,7 +59,7 @@
     <string name="stats_wins">Voitot</string>
     <string name="stats_losses">Häviöt</string>
     <string name="stats_draws">Tasapelit</string>
-    <string name="stats_level_title">%1$s taso:</string>
+    <string name="stats_no_games">ei vielä pelejä</string>
     <string name="stats_level_total">Yhteensä</string>
     <string name="stats_total_games">Peliä yhteensä</string>
     <string name="stats_value">%1$d</string>

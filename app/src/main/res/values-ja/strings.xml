@@ -61,7 +61,7 @@
     <string name="stats_wins">勝ち</string>
     <string name="stats_losses">負け</string>
     <string name="stats_draws">引き分け</string>
-    <string name="stats_level_title">%1$sレベル：</string>
+    <string name="stats_no_games">まだ対局なし</string>
     <string name="stats_level_total">合計</string>
     <string name="stats_total_games">全試合</string>
     <string name="stats_value">%1$d</string>

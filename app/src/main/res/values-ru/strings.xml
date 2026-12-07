@@ -70,7 +70,7 @@
     <string name="stats_wins">Победы</string>
     <string name="stats_losses">Поражения</string>
     <string name="stats_draws">Ничьи</string>
-    <string name="stats_level_title">%1$s уровень:</string>
+    <string name="stats_no_games">партий ещё нет</string>
     <string name="stats_level_total">Всего</string>
     <string name="stats_total_games">Всего игр</string>
     <!-- A bare number, formatted through a resource so the digits follow the locale. -->

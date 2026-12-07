@@ -62,7 +62,7 @@
     <string name="stats_wins">Victorias</string>
     <string name="stats_losses">Derrotas</string>
     <string name="stats_draws">Empates</string>
-    <string name="stats_level_title">%1$s nivel:</string>
+    <string name="stats_no_games">aún no hay partidas</string>
     <string name="stats_level_total">Total</string>
     <string name="stats_total_games">Partidas totales</string>
     <string name="stats_value">%1$d</string>

@@ -62,7 +62,7 @@
     <string name="stats_wins">Siege</string>
     <string name="stats_losses">Niederlagen</string>
     <string name="stats_draws">Remis</string>
-    <string name="stats_level_title">%1$s Stufe:</string>
+    <string name="stats_no_games">noch keine Partien</string>
     <string name="stats_level_total">Gesamt</string>
     <string name="stats_total_games">Spiele gesamt</string>
     <string name="stats_value">%1$d</string>

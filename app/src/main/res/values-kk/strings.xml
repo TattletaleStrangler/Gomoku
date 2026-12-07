@@ -59,7 +59,7 @@
     <string name="stats_wins">Жеңістер</string>
     <string name="stats_losses">Жеңілістер</string>
     <string name="stats_draws">Тең ойындар</string>
-    <string name="stats_level_title">%1$s деңгей:</string>
+    <string name="stats_no_games">әлі ойын жоқ</string>
     <string name="stats_level_total">Барлығы</string>
     <string name="stats_total_games">Барлық ойындар</string>
     <string name="stats_value">%1$d</string>

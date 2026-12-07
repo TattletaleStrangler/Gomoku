@@ -62,7 +62,7 @@
     <string name="stats_wins">Перемоги</string>
     <string name="stats_losses">Поразки</string>
     <string name="stats_draws">Нічиї</string>
-    <string name="stats_level_title">%1$s рівень:</string>
+    <string name="stats_no_games">партій ще немає</string>
     <string name="stats_level_total">Разом</string>
     <string name="stats_total_games">Усього ігор</string>
     <string name="stats_value">%1$d</string>

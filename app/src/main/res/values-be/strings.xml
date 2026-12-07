@@ -62,7 +62,7 @@
     <string name="stats_wins">Перамогі</string>
     <string name="stats_losses">Паражэнні</string>
     <string name="stats_draws">Нічыі</string>
-    <string name="stats_level_title">%1$s узровень:</string>
+    <string name="stats_no_games">партый яшчэ няма</string>
     <string name="stats_level_total">Усяго</string>
     <string name="stats_total_games">Усяго гульняў</string>
     <!-- A bare number, formatted through a resource so the digits follow the locale. -->
