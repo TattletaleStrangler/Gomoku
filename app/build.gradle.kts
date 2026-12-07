@@ -19,21 +19,25 @@ val releaseApiUrl: String = (project.findProperty("gomoku.apiBaseUrl") as String
 
 val placeholderHost = "api.gomoku.invalid"
 
-// A bundle is what goes to Play: refuse to build one that cannot work.
+// What goes to the stores must actually be able to reach a server: refuse to
+// build a bundle or a release APK while the address is still the placeholder.
+// The guard covers both artifacts — an APK assembled without the flag used to
+// ship silently and then fail on the phone with "the server did not answer in
+// time", with empty server logs (the request never left the device).
 val verifyReleaseApiUrl = tasks.register("verifyReleaseApiUrl") {
     doLast {
         if (releaseApiUrl.contains(placeholderHost) && !project.hasProperty("gomoku.allowPlaceholderApi")) {
             throw GradleException(
                 "gomoku.apiBaseUrl is still the placeholder ($releaseApiUrl).\n" +
-                    "Build the bundle with the real address, for example:\n" +
-                    "  ./gradlew bundleRelease -Pgomoku.apiBaseUrl=https://api.example.com\n" +
-                    "(add -Pgomoku.allowPlaceholderApi to build a test bundle anyway)"
+                    "Build with the real address, for example:\n" +
+                    "  ./gradlew assembleRelease bundleRelease -Pgomoku.apiBaseUrl=https://api.example.com\n" +
+                    "(add -Pgomoku.allowPlaceholderApi to build a test artifact anyway)"
             )
         }
     }
 }
 
-tasks.matching { it.name == "bundleRelease" }.configureEach {
+tasks.matching { it.name == "bundleRelease" || it.name == "assembleRelease" }.configureEach {
     dependsOn(verifyReleaseApiUrl)
 }
 
