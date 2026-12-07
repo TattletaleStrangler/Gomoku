@@ -62,17 +62,20 @@
         android:layout_height="0dp"
         android:layout_weight="2" />
 
-    <!-- Browsing changes nothing; only this button rolls the game back. -->
+    <!-- Browsing changes nothing; only this button rolls the game back.
+         Same alignment as the replay row: one height for both buttons, the short
+         label centred against the wrapped one. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:baselineAligned="false"
         android:orientation="horizontal"
         android:padding="8dp">
 
         <Button
             android:id="@+id/btnContinue"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_marginEnd="6dp"
             android:layout_weight="2"
             android:text="@string/history_continue" />
@@ -80,7 +83,7 @@
         <Button
             android:id="@+id/btnClose"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_marginStart="6dp"
             android:layout_weight="1"
             android:text="@string/close" />

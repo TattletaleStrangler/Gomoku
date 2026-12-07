@@ -72,10 +72,13 @@
         android:layout_marginEnd="16dp"
         android:paddingBottom="8dp" />
 
-    <!-- Moderation of the player this game was against (FEATURES.md). -->
+    <!-- Moderation of the player this game was against (FEATURES.md).
+         Long labels wrap in portrait; the buttons share one height so the row reads
+         as aligned (match_parent + no baseline alignment), the short one centred. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:baselineAligned="false"
         android:orientation="horizontal"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
@@ -84,7 +87,7 @@
         <Button
             android:id="@+id/btnBlock"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_marginEnd="6dp"
             android:layout_weight="1"
             android:text="@string/online_block" />
@@ -92,7 +95,7 @@
         <Button
             android:id="@+id/btnReport"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_marginStart="6dp"
             android:layout_weight="1"
             android:text="@string/online_report" />
