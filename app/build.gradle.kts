@@ -8,29 +8,38 @@ plugins {
 
 // ─── Release configuration that must not live in the source ──────────────────
 //
-// The production address and the signing key are supplied at build time; neither
-// belongs in git. Without keystore.properties the release build is unsigned, which
-// Google Play rejects, so the file has to exist before the first upload
-// (see PLAY_RELEASE.md).
+// The signing key is supplied at build time and belongs nowhere in git: without
+// keystore.properties the release build is unsigned, which Google Play rejects,
+// so the file has to exist before the first upload (see PLAY_RELEASE.md).
+//
+// The server address is no longer a build-time secret: the «prod» flavor states
+// the production URL in the open, the «dev» flavor states the emulator's view of
+// the host (10.0.2.2). -Pgomoku.apiBaseUrl still overrides whichever flavor is
+// built — that is how a phone on USB gets http://127.0.0.1:8080 with adb reverse.
 
-/** Where the release build points. The placeholder is caught before a bundle is built. */
-val releaseApiUrl: String = (project.findProperty("gomoku.apiBaseUrl") as String?)
-    ?: "https://api.gomoku.invalid"
+/** The production address: what stores and phones must reach. */
+val prodApiUrl: String = (project.findProperty("gomoku.apiBaseUrl") as String?)
+    ?: "https://mermaidman.duckdns.org"
+
+/** The development address: the host machine as the emulator sees it. */
+val devApiUrl: String = (project.findProperty("gomoku.apiBaseUrl") as String?)
+    ?: "http://10.0.2.2:8080"
 
 val placeholderHost = "api.gomoku.invalid"
 
-// What goes to the stores must actually be able to reach a server: refuse to
-// build a bundle or a release APK while the address is still the placeholder.
-// The guard covers both artifacts — an APK assembled without the flag used to
-// ship silently and then fail on the phone with "the server did not answer in
-// time", with empty server logs (the request never left the device).
+// A release must reach a real server: refuse to build a bundle or a release APK
+// while the address is still the placeholder. The guard covers both artifacts —
+// an APK assembled without the flag used to ship silently and then fail on the
+// phone with "the server did not answer in time", with empty server logs (the
+// request never left the device). With the prod flavor it passes on its own; it
+// fires again only if someone points -Pgomoku.apiBaseUrl at the placeholder.
 val verifyReleaseApiUrl = tasks.register("verifyReleaseApiUrl") {
     doLast {
-        if (releaseApiUrl.contains(placeholderHost) && !project.hasProperty("gomoku.allowPlaceholderApi")) {
+        if (prodApiUrl.contains(placeholderHost) && !project.hasProperty("gomoku.allowPlaceholderApi")) {
             throw GradleException(
-                "gomoku.apiBaseUrl is still the placeholder ($releaseApiUrl).\n" +
-                    "Build with the real address, for example:\n" +
-                    "  ./gradlew assembleRelease bundleRelease -Pgomoku.apiBaseUrl=https://api.example.com\n" +
+                "gomoku.apiBaseUrl was overridden with the placeholder ($prodApiUrl).\n" +
+                    "Build the prod flavor without that override, for example:\n" +
+                    "  ./gradlew assembleProdRelease bundleProdRelease\n" +
                     "(add -Pgomoku.allowPlaceholderApi to build a test artifact anyway)"
             )
         }
@@ -87,22 +96,34 @@ android {
         }
     }
 
+    // Where the app looks for its server. Emulator work and phone work are
+    // separate variants, so one build never surprises the other:
+    //   devDebug    — «Run» onto the emulator, talks to the host's Backend;
+    //   prodDebug   — debuggable build for a phone, talks to the real server;
+    //   prodRelease — the store artifact (devRelease is disabled below).
+    // -Pgomoku.apiBaseUrl overrides whichever flavor is built (a phone on USB
+    // reaches the host through `adb reverse tcp:8080 tcp:8080` and then wants
+    // http://127.0.0.1:8080).
+    flavorDimensions += "server"
+    productFlavors {
+        create("dev") {
+            dimension = "server"
+            buildConfigField("String", "API_BASE_URL", "\"$devApiUrl\"")
+        }
+        create("prod") {
+            dimension = "server"
+            // Release builds only speak HTTPS: cleartext is allowed in
+            // src/debug/AndroidManifest.xml and nowhere else.
+            buildConfigField("String", "API_BASE_URL", "\"$prodApiUrl\"")
+        }
+    }
+
     buildTypes {
         debug {
-            // 10.0.2.2 is the host machine as seen from the Android emulator. A phone
-            // on USB reaches the host through `adb reverse tcp:8080 tcp:8080` and then
-            // needs 127.0.0.1; override without touching the source:
-            //   ./gradlew assembleDebug -Pgomoku.apiBaseUrl=http://127.0.0.1:8080
-            val debugApi = (project.findProperty("gomoku.apiBaseUrl") as String?)
-                ?: "http://10.0.2.2:8080"
-            buildConfigField("String", "API_BASE_URL", "\"$debugApi\"")
         }
         release {
-            // The address comes from the command line (see the top of this file) and is
-            // caught by verifyReleaseApiUrl before a bundle is produced. Release builds
-            // only speak HTTPS: cleartext is allowed in src/debug/AndroidManifest.xml
-            // and nowhere else.
-            buildConfigField("String", "API_BASE_URL", "\"$releaseApiUrl\"")
+            // The address comes from the flavor (see above); the guard at the top
+            // of this file keeps a placeholder out of any store artifact.
             if (hasReleaseKeystore) {
                 signingConfig = signingConfigs.getByName("release")
             }
@@ -146,6 +167,15 @@ android {
         jniLibs {
             useLegacyPackaging = true
         }
+    }
+}
+
+// A dev release would be a signed APK aimed at the emulator's host: nobody
+// should be able to build it. Excluding the variant leaves assembleRelease
+// and bundleRelease with the single store artifact, prodRelease.
+androidComponents {
+    beforeVariants(selector().withFlavor("server" to "dev")) { variant ->
+        variant.enable = variant.buildType == "debug"
     }
 }
 

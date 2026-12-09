@@ -65,9 +65,9 @@ cd Gomoku
 
 ```powershell
 ipconfig                     # найдите IPv4, например 192.168.1.42
-.\gradlew.bat assembleDebug -Pgomoku.apiBaseUrl=http://192.168.1.42:8080
-adb -s emulator-5554 install -r app\build\outputs\apk\debug\app-debug.apk
-adb -s <серийный-номер-телефона> install -r app\build\outputs\apk\debug\app-debug.apk
+.\gradlew.bat assembleDevDebug "-Pgomoku.apiBaseUrl=http://192.168.1.42:8080"
+adb -s emulator-5554 install -r app\build\outputs\apk\dev\debug\app-dev-debug.apk
+adb -s <серийный-номер-телефона> install -r app\build\outputs\apk\dev\debug\app-dev-debug.apk
 ```
 
 Порт 8080 должен быть разрешён в брандмауэре Windows, телефон — в той же сети.
@@ -79,8 +79,8 @@ adb -s <серийный-номер-телефона> install -r app\build\outpu
 
 ```powershell
 adb reverse tcp:8080 tcp:8080
-.\gradlew.bat assembleDebug -Pgomoku.apiBaseUrl=http://127.0.0.1:8080
-adb -s <серийный-номер-телефона> install -r app\build\outputs\apk\debug\app-debug.apk
+.\gradlew.bat assembleDevDebug "-Pgomoku.apiBaseUrl=http://127.0.0.1:8080"
+adb -s <серийный-номер-телефона> install -r app\build\outputs\apk\dev\debug\app-dev-debug.apk
 ```
 
 Не ставьте эту сборку на эмулятор: `127.0.0.1` внутри эмулятора — это он сам.

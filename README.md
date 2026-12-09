@@ -22,7 +22,15 @@
 
 Краткая сводка, чтобы не восстанавливать контекст по истории коммитов.
 
-**Реализовано** (241 JVM-тест, `./gradlew testDebugUnitTest`):
+**Реализовано** (241 JVM-тест, `./gradlew testProdDebugUnitTest`):
+
+- **флейворы `dev`/`prod`** (1.48): адрес сервера больше не зависит от флагов
+  сборки — `dev` (`http://10.0.2.2:8080`, только эмулятор) и `prod`
+  (`https://mermaidman.duckdns.org`); артефакты лежат по адресам:
+  `outputs/apk/dev/debug`, `outputs/apk/prod/debug` (debuggable для телефона) и
+  `outputs/apk/prod/release` (подписанный); `devRelease` отключён фильтром
+  вариантов, `-Pgomoku.apiBaseUrl` переопределяет любой флейвор, защита от
+  плейсхолдера в release осталась;
 
 - **история партий — «Шпунт»** (1.48, утверждённый макет B из `history.html`):
   карточка партии вместо голой строки: слева **шпунт 3 dp цвета исхода** — побед/
@@ -335,35 +343,42 @@ Gomoku/
 4. Сборка из командной строки:
 
 ```bash
-./gradlew assembleDebug     # → app/build/outputs/apk/debug/app-debug.apk
-./gradlew bundleRelease     # → app/build/outputs/bundle/release/app-release.aab (для Play)
-./gradlew lintDebug         # статический анализ
-./gradlew testDebugUnitTest # JVM-тесты встроенного движка
+./gradlew assembleDevDebug    # → app/build/outputs/apk/dev/debug/   (эмулятор)
+./gradlew assembleProdDebug   # → app/build/outputs/apk/prod/debug/  (телефон, прод)
+./gradlew assembleProdRelease # → app/build/outputs/apk/prod/release/ (подписанный)
+./gradlew bundleProdRelease   # → app/build/outputs/bundle/prodRelease/ (для Play)
+./gradlew lintProdDebug       # статический анализ
+./gradlew testProdDebugUnitTest # JVM-тесты встроенного движка
 ```
 
 Обёртка `gradlew` входит в репозиторий и использует Gradle 9.6.0.
 
-Адрес сервера задаётся типом сборки: **debug** — `http://10.0.2.2:8080`,
-**release** — заглушка `https://api.gomoku.invalid`. Важные следствия:
+Адрес сервера задаётся **флейвором**, а не флагами (с 1.48): `dev` —
+`http://10.0.2.2:8080`, `prod` — `https://mermaidman.duckdns.org`. Важные
+следствия:
 
-- `10.0.2.2` существует **только в эмуляторе**. На физическом телефоне debug-сборка
-  с адресом по умолчанию не найдёт сервер: вход закончится ошибкой
-  «Сервер не ответил вовремя», а в логах сервера не будет ни одного запроса —
-  пакет с телефона никуда не уходит. Для телефона адрес передают явно:
-  `-Pgomoku.apiBaseUrl=http://<LAN-IP>:8080` (тот же сервер в локальной сети) или
+- **в эмуляторе** живёт только `devDebug`: это вариант по умолчанию в Studio,
+  кнопка Run собирает именно его; на нём же проверяется Backend, поднятый рядом;
+- **на телефоне** — `prodDebug`: debuggable-сборка с реальным адресом, ставится
+  поверх продакшен-приложения той же debug-подписью, логи через `adb logcat`
+  доступны. Старый flat-путь `outputs/apk/debug` с флейворами исчез — там больше
+  нет файла, который однажды оказался «новым, но с локальным адресом»;
+- `devRelease` **отключён**: подписанный upload-ключом артефакт не может смотреть
+  в эмулятор; `assembleRelease`/`bundleRelease` теперь всегда дают единственный
+  release — `prodRelease`;
+- защита от заглушки осталась: `bundleRelease` и `assembleRelease` падают, если
+  адрес указан плейсхолдерный (выключатель `-Pgomoku.allowPlaceholderApi`);
+- `10.0.2.2` существует **только в эмуляторе**; телефону, подключённому по USB к
+  локальному серверу, адрес переключают так же, как и любой другой:
   `-Pgomoku.apiBaseUrl=http://127.0.0.1:8080` вместе с
-  `adb reverse tcp:8080 tcp:8080` (USB). Открытый HTTP разрешён **только в debug**
-  (`src/debug/AndroidManifest.xml`); для прода — HTTPS-адрес.
-- Release-артефакты без адреса **не собираются**: `bundleRelease` и `assembleRelease`
-  падают с подсказкой (раньше проверка была только у бандла, и APK с плейсхолдером
-  уезжал на телефон молча — с тем же симптомом таймаута). Для тестовой сборки без
-  адреса существует выключатель `-Pgomoku.allowPlaceholderApi`.
+  `adb reverse tcp:8080 tcp:8080` (или `http://<LAN-IP>:8080`). Открытый HTTP
+  разрешён **только в debug** (`src/debug/AndroidManifest.xml`).
 
 Другой адрес — без правки исходников:
 
 ```bash
-./gradlew assembleDebug -Pgomoku.apiBaseUrl=http://127.0.0.1:8080
-./gradlew bundleRelease assembleRelease -Pgomoku.apiBaseUrl=https://api.example.com
+./gradlew assembleDevDebug  -Pgomoku.apiBaseUrl=http://127.0.0.1:8080
+./gradlew assembleProdRelease -Pgomoku.apiBaseUrl=https://api.example.com
 ```
 
 ---
@@ -757,8 +772,9 @@ GPL не мешает распространять приложение бесп
 
 Что нужно сделать перед публикацией:
 
-1. **Release keystore** + включить Play App Signing; собирать `bundleRelease` (Play
-   принимает только AAB). Ключ хранить с резервной копией.
+1. **Release keystore** + включить Play App Signing; собирать `bundleProdRelease`
+   (адрес прода уже в prod-флейворе; Play принимает только AAB). Ключ хранить с
+   резервной копией.
 2. **Материалы карточки:** иконка 512×512, feature graphic 1024×500, минимум
    2 скриншота, короткое и полное описание, контактный e-mail.
 3. **Data Safety** и анкета content rating (IARC).
@@ -775,7 +791,7 @@ GPL не мешает распространять приложение бесп
 
 ## 16. Известные предупреждения сборки
 
-Код компилируется без предупреждений Kotlin; `lintDebug` даёт **0 ошибок** и
+Код компилируется без предупреждений Kotlin; `lintProdDebug` даёт **0 ошибок** и
 **15 предупреждений**, все осознанные:
 
 | Предупреждение | Почему оставлено |
